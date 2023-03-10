@@ -252,6 +252,7 @@ void PM_dodging(entity this)
 	if (this.dodging_single_action == 1)
 	{
 		UNSET_ONGROUND(this);
+		UNSET_ONSLICK(this);
 		this.groundentity = NULL;
 		this.groundplane_normal = '0 0 0';
 

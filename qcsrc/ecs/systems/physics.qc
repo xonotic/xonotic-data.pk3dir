@@ -85,8 +85,6 @@ void sys_phys_update(entity this, float dt)
 		return;
 	}
 
-	PM_check_slick(this);
-
 	if (IS_SVQC && !PHYS_FIXANGLE(this))
 		this.angles = eY * this.v_angle.y;
 
@@ -207,6 +205,7 @@ void sys_phys_simulate(entity this, float dt)
 		// swimming in spawnfunc_func_water
 		// swimming
 		UNSET_ONGROUND(this);
+		UNSET_ONSLICK(this);
 		if (this.com_phys_ladder || !this.com_phys_water)
 		{
 			this.groundentity = NULL;
