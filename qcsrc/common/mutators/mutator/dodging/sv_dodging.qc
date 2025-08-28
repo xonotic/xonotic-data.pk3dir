@@ -253,6 +253,7 @@ void PM_dodging(entity this)
 	{
 		UNSET_ONGROUND(this);
 		this.groundentity = NULL;
+		this.groundplane_normal = '0 0 0';
 
 		this.velocity += PHYS_DODGING_UP_SPEED * up;
 
