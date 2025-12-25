@@ -45,7 +45,7 @@ test_compilation_units:
 test_sv_game:
   stage: test
   script:
-    - export EXPECT=cc6cea068237302dc401a12c9c724c8abe4d10b1594cfb9a703a4bf7c948016e492efa4256fadc93e8771b2a8c2e9f407b87801399d2f6d042fd01ec142e50a5
+    - export EXPECT=75568779ee7a85e045146d2ac83e10cde4908953844754c2d1daaa2a3b495f6b15a56a0f196092ec4f129b92aea2d8e12e5f6a6b72254ca1d0db0ee8e3ce8556
     - qcsrc/tools/sv_game-hashtest.sh
     - exit $?
 
