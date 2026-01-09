@@ -35,7 +35,7 @@ void HUD_Mod_NexBall(vector myPos, vector mySize, bool should_draw)
 		return;
 
 	mod_active = playerslots[player_currententnum - 1].nb_status;
-	if (!mod_active && (time - ball_change_time) * 2 < 1)
+	if (!mod_active && autocvar_hud_panel_modicons_animations && (time - ball_change_time) * 2 < 1)
 		mod_active = true; // still need to draw the expanding icons
 
 	if (!mod_active)
@@ -62,7 +62,7 @@ void HUD_Mod_NexBall(vector myPos, vector mySize, bool should_draw)
 	}
 
 	float f;
-	if (mod_placeholder)
+	if (mod_placeholder || !autocvar_hud_panel_modicons_animations)
 		f = 1;
 	else
 	{
