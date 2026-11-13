@@ -120,6 +120,15 @@ vector HUD_GetFontsize(string cvarname)
 	return v;
 }
 
+vector HUD_Panel_GetBgColor(string s)
+{
+	if (s == "shirt")
+		return colormapPaletteColor(floor(entcs_GetClientColors(current_player) / 16), 0);
+	else if (s == "pants")
+		return colormapPaletteColor(entcs_GetClientColors(current_player) % 16, 1);
+	return stov(s);
+}
+
 vector HUD_Get_Num_Color(float hp, float maxvalue, bool blink)
 {
 	const vector COLOR100  = '0 1 0'; // green
