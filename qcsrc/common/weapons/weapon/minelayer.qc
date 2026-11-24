@@ -213,7 +213,7 @@ void W_MineLayer_Think(entity this)
 	}
 
 	// a player's mines shall explode if they disconnect or die
-	if (!IS_PLAYER(this.realowner) || IS_DEAD(this.realowner) || STAT(FROZEN, this.realowner))
+	if (!IS_PLAYER(this.realowner) || IS_DEAD(this.realowner))
 	{
 		this.projectiledeathtype |= HITTYPE_BOUNCE;
 		W_MineLayer_Explode(this, NULL);
