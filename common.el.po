@@ -22,7 +22,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-22 07:22+0100\n"
+"POT-Creation-Date: 2026-11-29 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
 "Last-Translator: Γιώργος Καρδάμης <kardamisgiorgos@gmail.com>, 2021\n"
 "Language-Team: Greek (http://app.transifex.com/team-xonotic/xonotic/language/"
@@ -602,7 +602,7 @@ msgstr ""
 #: qcsrc/client/hud/panel/scoreboard.qc:2447 qcsrc/client/main.qc:1536
 #: qcsrc/client/main.qc:1541 qcsrc/common/mapvoting/cl_mapvoting.qc:41
 #: qcsrc/common/notifications/all.inc:373 qcsrc/common/notifications/all.qh:640
-#: qcsrc/menu/xonotic/serverlist.qc:1058
+#: qcsrc/menu/xonotic/serverlist.qc:1071
 #: qcsrc/menu/xonotic/slider_resolution.qc:128
 #, c-format
 msgid " (%s)"
@@ -1087,11 +1087,11 @@ msgstr ""
 #: qcsrc/client/hud/panel/scoreboard.qc:1084
 #: qcsrc/client/hud/panel/scoreboard.qc:1155
 #: qcsrc/client/hud/panel/scoreboard.qc:1164 qcsrc/common/util.qc:433
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:50
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:51
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:194
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:199
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:52
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:141
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:184
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:189
 msgid "N/A"
 msgstr "N/A"
 
@@ -1200,7 +1200,7 @@ msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "Πέθανες, πάτα ^2%s^7 για να ξαναγεννηθείς"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:56
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
 #: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:28
 #, c-format
 msgid "%s°"
@@ -1280,8 +1280,8 @@ msgstr "Διεξαγωγή ψηφοφορίας για:"
 msgid "^1Configure the HUD"
 msgstr "^1Διαμόρφωση του HUD"
 
-#: qcsrc/client/hud/panel/vote.qc:152 qcsrc/menu/xonotic/dialog_firstrun.qc:88
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:30
+#: qcsrc/client/hud/panel/vote.qc:152 qcsrc/menu/xonotic/dialog_firstrun.qc:87
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:36
 #: qcsrc/menu/xonotic/dialog_media_demo_startconfirm.qc:18
 #: qcsrc/menu/xonotic/dialog_media_demo_timeconfirm.qc:18
 #: qcsrc/menu/xonotic/dialog_quit.qc:15
@@ -1292,8 +1292,8 @@ msgstr "^1Διαμόρφωση του HUD"
 msgid "Yes"
 msgstr "Ναι"
 
-#: qcsrc/client/hud/panel/vote.qc:154 qcsrc/menu/xonotic/dialog_firstrun.qc:89
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:33
+#: qcsrc/client/hud/panel/vote.qc:154 qcsrc/menu/xonotic/dialog_firstrun.qc:88
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:39
 #: qcsrc/menu/xonotic/dialog_media_demo_startconfirm.qc:21
 #: qcsrc/menu/xonotic/dialog_media_demo_timeconfirm.qc:21
 #: qcsrc/menu/xonotic/dialog_quit.qc:16
@@ -1320,23 +1320,23 @@ msgstr "Μη διαθέσιμο"
 msgid "Trying to remove a team which is not in the teamlist!"
 msgstr ""
 
-#: qcsrc/client/main.qc:1129 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:85
+#: qcsrc/client/main.qc:1129 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:89
 msgid "qu/s"
 msgstr ""
 
-#: qcsrc/client/main.qc:1130 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:86
+#: qcsrc/client/main.qc:1130 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:90
 msgid "m/s"
 msgstr "μέτρα/δευτερόλεπτο"
 
-#: qcsrc/client/main.qc:1131 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:87
+#: qcsrc/client/main.qc:1131 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:91
 msgid "km/h"
 msgstr "χλμ/ώρα"
 
-#: qcsrc/client/main.qc:1132 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:88
+#: qcsrc/client/main.qc:1132 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:92
 msgid "mph"
 msgstr "μίλια/ώρα"
 
-#: qcsrc/client/main.qc:1133 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:89
+#: qcsrc/client/main.qc:1133 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:93
 msgid "knots"
 msgstr "κόμβοι"
 
@@ -2382,7 +2382,7 @@ msgid "@!#%'n Tuba Throwing"
 msgstr ""
 
 #: qcsrc/common/mapinfo.qh:89
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:106
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:113
 msgid "Frag limit:"
 msgstr ""
 
@@ -2846,7 +2846,7 @@ msgstr "Αιμορραγία"
 #: qcsrc/common/mutators/mutator/bloodloss/ui_bloodloss.qc:21
 #: qcsrc/common/mutators/mutator/buffs/ui_buffs.qc:24
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:18
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:33
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:36
 #: qcsrc/menu/xonotic/dialog_hudpanel_timer.qc:24
 #: qcsrc/menu/xonotic/mutatortab.qc:30 qcsrc/menu/xonotic/mutatortab.qc:302
 #: qcsrc/menu/xonotic/util.qc:736
@@ -3064,13 +3064,13 @@ msgstr ""
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:17
 #: qcsrc/menu/xonotic/dialog_hudpanel_pressedkeys.qc:15
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:16
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:32
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:35
 #: qcsrc/menu/xonotic/dialog_hudpanel_timer.qc:23
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:78
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:90
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:103
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:137
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:95
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:84
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:96
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:109
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:143
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:99
 #: qcsrc/menu/xonotic/mutatortab.qc:202 qcsrc/menu/xonotic/mutatortab.qc:298
 #: qcsrc/menu/xonotic/util.qc:749 qcsrc/menu/xonotic/util.qc:766
 #: qcsrc/menu/xonotic/util.qc:784
@@ -3152,8 +3152,8 @@ msgid "Font size maximum:"
 msgstr "Μέγιστο μέγεθος γραμματοσειράς:"
 
 #: qcsrc/common/mutators/mutator/damagetext/ui_damagetext.qc:41
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:83
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:124
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:89
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:130
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:67
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:137
 #: qcsrc/menu/xonotic/util.qc:754
@@ -3948,14 +3948,6 @@ msgid ""
 "so you can continue flying around for longer."
 msgstr ""
 
-#: qcsrc/common/mutators/mutator/powerups/powerup/fuelregen.qc:21
-#: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qc:56
-#: qcsrc/common/mutators/mutator/powerups/powerup/shield.qc:60
-#: qcsrc/common/mutators/mutator/powerups/powerup/speed.qc:44
-#: qcsrc/common/mutators/mutator/powerups/powerup/strength.qc:62
-msgid "Since it is a powerup, it will drop if you die while holding it."
-msgstr ""
-
 #: qcsrc/common/mutators/mutator/powerups/powerup/fuelregen.qh:33
 msgid "Fuel regenerator"
 msgstr ""
@@ -3970,6 +3962,13 @@ msgid ""
 "The %s powerup increases your translucency while the powerup is active, "
 "making it more difficult for enemies to see you. This powerup is often "
 "present in %s."
+msgstr ""
+
+#: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qc:56
+#: qcsrc/common/mutators/mutator/powerups/powerup/shield.qc:60
+#: qcsrc/common/mutators/mutator/powerups/powerup/speed.qc:44
+#: qcsrc/common/mutators/mutator/powerups/powerup/strength.qc:62
+msgid "Since it is a powerup, it will drop if you die while holding it."
 msgstr ""
 
 #: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qh:47
@@ -4174,7 +4173,7 @@ msgid "An explosion occurs when two players collide."
 msgstr ""
 
 #: qcsrc/common/mutators/mutator/vampire/ui_vampire.qc:21
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:67
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:71
 msgid "Factor:"
 msgstr ""
 
@@ -7347,375 +7346,375 @@ msgstr ""
 msgid "Offhand Blaster"
 msgstr ""
 
-#: qcsrc/common/util.qc:1571
+#: qcsrc/common/util.qc:1576
 msgid "Male"
 msgstr "Άντρας"
 
-#: qcsrc/common/util.qc:1572
+#: qcsrc/common/util.qc:1577
 msgid "Female"
 msgstr "Γυναίκα"
 
-#: qcsrc/common/util.qc:1573
+#: qcsrc/common/util.qc:1578
 msgid "Undisclosed"
 msgstr "Μυστικό"
 
-#: qcsrc/common/util.qc:1626
+#: qcsrc/common/util.qc:1631
 msgid "<KEY NOT FOUND>"
 msgstr ""
 
-#: qcsrc/common/util.qc:1627
+#: qcsrc/common/util.qc:1632
 msgid "<UNKNOWN KEYNUM>"
 msgstr ""
 
-#: qcsrc/common/util.qc:1632
+#: qcsrc/common/util.qc:1637
 msgid "TAB"
 msgstr ""
 
-#: qcsrc/common/util.qc:1633 qcsrc/common/util.qc:1704
+#: qcsrc/common/util.qc:1638 qcsrc/common/util.qc:1709
 #, c-format
 msgid "ENTER"
 msgstr ""
 
-#: qcsrc/common/util.qc:1634
+#: qcsrc/common/util.qc:1639
 msgid "ESCAPE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1635
+#: qcsrc/common/util.qc:1640
 msgid "SPACE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1637
+#: qcsrc/common/util.qc:1642
 msgid "BACKSPACE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1638 qcsrc/common/util.qc:1695
+#: qcsrc/common/util.qc:1643 qcsrc/common/util.qc:1700
 #, c-format
 msgid "UPARROW"
 msgstr ""
 
-#: qcsrc/common/util.qc:1639 qcsrc/common/util.qc:1690
+#: qcsrc/common/util.qc:1644 qcsrc/common/util.qc:1695
 #, c-format
 msgid "DOWNARROW"
 msgstr ""
 
-#: qcsrc/common/util.qc:1640 qcsrc/common/util.qc:1692
+#: qcsrc/common/util.qc:1645 qcsrc/common/util.qc:1697
 #, c-format
 msgid "LEFTARROW"
 msgstr ""
 
-#: qcsrc/common/util.qc:1641 qcsrc/common/util.qc:1693
+#: qcsrc/common/util.qc:1646 qcsrc/common/util.qc:1698
 #, c-format
 msgid "RIGHTARROW"
 msgstr ""
 
-#: qcsrc/common/util.qc:1643
+#: qcsrc/common/util.qc:1648
 msgid "ALT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1644
+#: qcsrc/common/util.qc:1649
 msgid "CTRL"
 msgstr ""
 
-#: qcsrc/common/util.qc:1645
+#: qcsrc/common/util.qc:1650
 msgid "SHIFT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1647 qcsrc/common/util.qc:1688
+#: qcsrc/common/util.qc:1652 qcsrc/common/util.qc:1693
 #, c-format
 msgid "INS"
 msgstr ""
 
-#: qcsrc/common/util.qc:1648 qcsrc/common/util.qc:1698
+#: qcsrc/common/util.qc:1653 qcsrc/common/util.qc:1703
 #, c-format
 msgid "DEL"
 msgstr ""
 
-#: qcsrc/common/util.qc:1649 qcsrc/common/util.qc:1691
+#: qcsrc/common/util.qc:1654 qcsrc/common/util.qc:1696
 #, c-format
 msgid "PGDN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1650 qcsrc/common/util.qc:1696
+#: qcsrc/common/util.qc:1655 qcsrc/common/util.qc:1701
 #, c-format
 msgid "PGUP"
 msgstr ""
 
-#: qcsrc/common/util.qc:1651 qcsrc/common/util.qc:1694
+#: qcsrc/common/util.qc:1656 qcsrc/common/util.qc:1699
 #, c-format
 msgid "HOME"
 msgstr ""
 
-#: qcsrc/common/util.qc:1652 qcsrc/common/util.qc:1689
+#: qcsrc/common/util.qc:1657 qcsrc/common/util.qc:1694
 #, c-format
 msgid "END"
 msgstr ""
 
-#: qcsrc/common/util.qc:1654
+#: qcsrc/common/util.qc:1659
 msgid "PAUSE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1656
+#: qcsrc/common/util.qc:1661
 msgid "NUMLOCK"
 msgstr ""
 
-#: qcsrc/common/util.qc:1657
+#: qcsrc/common/util.qc:1662
 msgid "CAPSLOCK"
 msgstr ""
 
-#: qcsrc/common/util.qc:1658
+#: qcsrc/common/util.qc:1663
 msgid "SCROLLOCK"
 msgstr ""
 
-#: qcsrc/common/util.qc:1660
+#: qcsrc/common/util.qc:1665
 msgid "SEMICOLON"
 msgstr ""
 
-#: qcsrc/common/util.qc:1661
+#: qcsrc/common/util.qc:1666
 msgid "TILDE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1662
+#: qcsrc/common/util.qc:1667
 msgid "BACKQUOTE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1663
+#: qcsrc/common/util.qc:1668
 msgid "QUOTE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1664
+#: qcsrc/common/util.qc:1669
 msgid "APOSTROPHE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1665
+#: qcsrc/common/util.qc:1670
 msgid "BACKSLASH"
 msgstr ""
 
-#: qcsrc/common/util.qc:1673
+#: qcsrc/common/util.qc:1678
 #, c-format
 msgid "F%d"
 msgstr ""
 
-#: qcsrc/common/util.qc:1683
+#: qcsrc/common/util.qc:1688
 #, c-format
 msgid "KP_%d"
 msgstr ""
 
-#: qcsrc/common/util.qc:1688 qcsrc/common/util.qc:1689
-#: qcsrc/common/util.qc:1690 qcsrc/common/util.qc:1691
-#: qcsrc/common/util.qc:1692 qcsrc/common/util.qc:1693
-#: qcsrc/common/util.qc:1694 qcsrc/common/util.qc:1695
-#: qcsrc/common/util.qc:1696 qcsrc/common/util.qc:1697
-#: qcsrc/common/util.qc:1698 qcsrc/common/util.qc:1699
-#: qcsrc/common/util.qc:1700 qcsrc/common/util.qc:1701
-#: qcsrc/common/util.qc:1702 qcsrc/common/util.qc:1703
-#: qcsrc/common/util.qc:1704 qcsrc/common/util.qc:1705
+#: qcsrc/common/util.qc:1693 qcsrc/common/util.qc:1694
+#: qcsrc/common/util.qc:1695 qcsrc/common/util.qc:1696
+#: qcsrc/common/util.qc:1697 qcsrc/common/util.qc:1698
+#: qcsrc/common/util.qc:1699 qcsrc/common/util.qc:1700
+#: qcsrc/common/util.qc:1701 qcsrc/common/util.qc:1702
+#: qcsrc/common/util.qc:1703 qcsrc/common/util.qc:1704
+#: qcsrc/common/util.qc:1705 qcsrc/common/util.qc:1706
+#: qcsrc/common/util.qc:1707 qcsrc/common/util.qc:1708
+#: qcsrc/common/util.qc:1709 qcsrc/common/util.qc:1710
 #, c-format
 msgid "KP_%s"
 msgstr ""
 
-#: qcsrc/common/util.qc:1697
+#: qcsrc/common/util.qc:1702
 #, c-format
 msgid "PERIOD"
 msgstr ""
 
-#: qcsrc/common/util.qc:1699
+#: qcsrc/common/util.qc:1704
 #, c-format
 msgid "DIVIDE"
 msgstr ""
 
-#: qcsrc/common/util.qc:1700
+#: qcsrc/common/util.qc:1705
 #, c-format
 msgid "SLASH"
 msgstr ""
 
-#: qcsrc/common/util.qc:1701
+#: qcsrc/common/util.qc:1706
 #, c-format
 msgid "MULTIPLY"
 msgstr ""
 
-#: qcsrc/common/util.qc:1702
+#: qcsrc/common/util.qc:1707
 #, c-format
 msgid "MINUS"
 msgstr ""
 
-#: qcsrc/common/util.qc:1703
+#: qcsrc/common/util.qc:1708
 #, c-format
 msgid "PLUS"
 msgstr ""
 
-#: qcsrc/common/util.qc:1705
+#: qcsrc/common/util.qc:1710
 #, c-format
 msgid "EQUALS"
 msgstr ""
 
-#: qcsrc/common/util.qc:1710
+#: qcsrc/common/util.qc:1715
 msgid "PRINTSCREEN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1713
+#: qcsrc/common/util.qc:1718
 #, c-format
 msgid "MOUSE%d"
 msgstr ""
 
-#: qcsrc/common/util.qc:1715
+#: qcsrc/common/util.qc:1720
 msgid "MWHEELUP"
 msgstr ""
 
-#: qcsrc/common/util.qc:1716
+#: qcsrc/common/util.qc:1721
 msgid "MWHEELDOWN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1719
+#: qcsrc/common/util.qc:1724
 #, c-format
 msgid "JOY%d"
 msgstr ""
 
-#: qcsrc/common/util.qc:1722
+#: qcsrc/common/util.qc:1727
 #, c-format
 msgid "AUX%d"
 msgstr ""
 
-#: qcsrc/common/util.qc:1729
+#: qcsrc/common/util.qc:1734
 #, c-format
 msgid "DPAD_UP"
 msgstr ""
 
-#: qcsrc/common/util.qc:1729 qcsrc/common/util.qc:1730
-#: qcsrc/common/util.qc:1731 qcsrc/common/util.qc:1732
-#: qcsrc/common/util.qc:1733 qcsrc/common/util.qc:1734
-#: qcsrc/common/util.qc:1735 qcsrc/common/util.qc:1736
-#: qcsrc/common/util.qc:1737 qcsrc/common/util.qc:1738
-#: qcsrc/common/util.qc:1739 qcsrc/common/util.qc:1740
-#: qcsrc/common/util.qc:1741 qcsrc/common/util.qc:1742
-#: qcsrc/common/util.qc:1743 qcsrc/common/util.qc:1744
-#: qcsrc/common/util.qc:1745 qcsrc/common/util.qc:1746
-#: qcsrc/common/util.qc:1747 qcsrc/common/util.qc:1748
+#: qcsrc/common/util.qc:1734 qcsrc/common/util.qc:1735
+#: qcsrc/common/util.qc:1736 qcsrc/common/util.qc:1737
+#: qcsrc/common/util.qc:1738 qcsrc/common/util.qc:1739
+#: qcsrc/common/util.qc:1740 qcsrc/common/util.qc:1741
+#: qcsrc/common/util.qc:1742 qcsrc/common/util.qc:1743
+#: qcsrc/common/util.qc:1744 qcsrc/common/util.qc:1745
+#: qcsrc/common/util.qc:1746 qcsrc/common/util.qc:1747
+#: qcsrc/common/util.qc:1748 qcsrc/common/util.qc:1749
+#: qcsrc/common/util.qc:1750 qcsrc/common/util.qc:1751
+#: qcsrc/common/util.qc:1752 qcsrc/common/util.qc:1753
 #, c-format
 msgid "X360_%s"
 msgstr ""
 
-#: qcsrc/common/util.qc:1730
+#: qcsrc/common/util.qc:1735
 #, c-format
 msgid "DPAD_DOWN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1731
+#: qcsrc/common/util.qc:1736
 #, c-format
 msgid "DPAD_LEFT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1732
+#: qcsrc/common/util.qc:1737
 #, c-format
 msgid "DPAD_RIGHT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1733
+#: qcsrc/common/util.qc:1738
 #, c-format
 msgid "START"
 msgstr ""
 
-#: qcsrc/common/util.qc:1734
+#: qcsrc/common/util.qc:1739
 #, c-format
 msgid "BACK"
 msgstr ""
 
-#: qcsrc/common/util.qc:1735
+#: qcsrc/common/util.qc:1740
 #, c-format
 msgid "LEFT_THUMB"
 msgstr ""
 
-#: qcsrc/common/util.qc:1736
+#: qcsrc/common/util.qc:1741
 #, c-format
 msgid "RIGHT_THUMB"
 msgstr ""
 
-#: qcsrc/common/util.qc:1737
+#: qcsrc/common/util.qc:1742
 #, c-format
 msgid "LEFT_SHOULDER"
 msgstr ""
 
-#: qcsrc/common/util.qc:1738
+#: qcsrc/common/util.qc:1743
 #, c-format
 msgid "RIGHT_SHOULDER"
 msgstr ""
 
-#: qcsrc/common/util.qc:1739
+#: qcsrc/common/util.qc:1744
 #, c-format
 msgid "LEFT_TRIGGER"
 msgstr ""
 
-#: qcsrc/common/util.qc:1740
+#: qcsrc/common/util.qc:1745
 #, c-format
 msgid "RIGHT_TRIGGER"
 msgstr ""
 
-#: qcsrc/common/util.qc:1741
+#: qcsrc/common/util.qc:1746
 #, c-format
 msgid "LEFT_THUMB_UP"
 msgstr ""
 
-#: qcsrc/common/util.qc:1742
+#: qcsrc/common/util.qc:1747
 #, c-format
 msgid "LEFT_THUMB_DOWN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1743
+#: qcsrc/common/util.qc:1748
 #, c-format
 msgid "LEFT_THUMB_LEFT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1744
+#: qcsrc/common/util.qc:1749
 #, c-format
 msgid "LEFT_THUMB_RIGHT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1745
+#: qcsrc/common/util.qc:1750
 #, c-format
 msgid "RIGHT_THUMB_UP"
 msgstr ""
 
-#: qcsrc/common/util.qc:1746
+#: qcsrc/common/util.qc:1751
 #, c-format
 msgid "RIGHT_THUMB_DOWN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1747
+#: qcsrc/common/util.qc:1752
 #, c-format
 msgid "RIGHT_THUMB_LEFT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1748
+#: qcsrc/common/util.qc:1753
 #, c-format
 msgid "RIGHT_THUMB_RIGHT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1758 qcsrc/common/util.qc:1759
-#: qcsrc/common/util.qc:1760 qcsrc/common/util.qc:1761
+#: qcsrc/common/util.qc:1763 qcsrc/common/util.qc:1764
+#: qcsrc/common/util.qc:1765 qcsrc/common/util.qc:1766
 #, c-format
 msgid "JOY_%s"
 msgstr ""
 
-#: qcsrc/common/util.qc:1758
+#: qcsrc/common/util.qc:1763
 #, c-format
 msgid "UP"
 msgstr ""
 
-#: qcsrc/common/util.qc:1759
+#: qcsrc/common/util.qc:1764
 #, c-format
 msgid "DOWN"
 msgstr ""
 
-#: qcsrc/common/util.qc:1760
+#: qcsrc/common/util.qc:1765
 #, c-format
 msgid "LEFT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1761
+#: qcsrc/common/util.qc:1766
 #, c-format
 msgid "RIGHT"
 msgstr ""
 
-#: qcsrc/common/util.qc:1767
+#: qcsrc/common/util.qc:1772
 #, c-format
 msgid "MIDINOTE%d"
 msgstr ""
@@ -8295,7 +8294,7 @@ msgstr ""
 msgid "MachineGun"
 msgstr "Πολυβόλο"
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:561
+#: qcsrc/common/weapons/weapon/minelayer.qc:562
 #, c-format
 msgid ""
 "The %s places mines on the ground when fired, which detonate and damage "
@@ -8303,18 +8302,18 @@ msgid ""
 "after some time they will self-detonate."
 msgstr ""
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:563
+#: qcsrc/common/weapons/weapon/minelayer.qc:564
 msgid ""
 "Uniquely, the mines explode sooner the closer an enemy comes to them. The "
 "secondary fire can be used to detonate all mines placed by the primary fire."
 msgstr ""
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:565
+#: qcsrc/common/weapons/weapon/minelayer.qc:566
 #, c-format
 msgid "It consumes %s ammo for each mine laid."
 msgstr ""
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:566
+#: qcsrc/common/weapons/weapon/minelayer.qc:567
 #, c-format
 msgid ""
 "The mines are not launched very far before they hit the ground, so the %s "
@@ -9279,9 +9278,9 @@ msgstr "μόνο για ανάγνωση"
 
 #: qcsrc/menu/xonotic/dialog_credits.qc:13
 #: qcsrc/menu/xonotic/dialog_monstertools.qc:37
-#: qcsrc/menu/xonotic/dialog_multiplayer_create_mutators.qc:255
+#: qcsrc/menu/xonotic/dialog_multiplayer_create_mutators.qc:266
 #: qcsrc/menu/xonotic/dialog_sandboxtools.qc:91
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:84
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:91
 #: qcsrc/menu/xonotic/dialog_singleplayer_winner.qc:14
 msgid "OK"
 msgstr "Εντάξει"
@@ -9306,32 +9305,32 @@ msgstr ""
 msgid "Name:"
 msgstr "Όνομα:"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:59
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:62
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:58
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:55
 msgid "Name under which you will appear in the game"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:75
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:74
 msgid "Text language:"
 msgstr "Γλώσσα κειμένου:"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:84
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:83
 msgid "Allow player statistics to use your nickname at stats.xonotic.org?"
 msgstr ""
 "Θέλετε τα στατιστικά παιχτών να χρησιμοποιούν το όνομά σας στο "
 "stats.xonotic.org;"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:90
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:89
 msgid "Undecided"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:92
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:91
 msgid ""
 "Player statistics are enabled by default, you can change this in the Profile "
 "menu"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:96
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:95
 msgid "Save settings"
 msgstr "Αποθήκευση ρυθμίσεων"
 
@@ -9345,8 +9344,8 @@ msgstr "Καλωσορίσατε"
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:30
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:67
 #: qcsrc/menu/xonotic/dialog_multiplayer_join.qc:92
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:227
-#: qcsrc/menu/xonotic/dialog_welcome.qc:131
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:217
+#: qcsrc/menu/xonotic/dialog_welcome.qc:135
 msgid "Join!"
 msgstr "Σύνδεση!"
 
@@ -9384,7 +9383,7 @@ msgid "Quick menu"
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:69
-#: qcsrc/menu/xonotic/dialog_welcome.qc:133
+#: qcsrc/menu/xonotic/dialog_welcome.qc:137
 msgid "Spectate"
 msgstr "Παρακολούθησε"
 
@@ -9421,7 +9420,7 @@ msgstr "Ευθυγράμμιση εικονιδίου:"
 #: qcsrc/menu/xonotic/dialog_hudpanel_powerups.qc:24
 #: qcsrc/menu/xonotic/dialog_hudpanel_powerups.qc:37
 #: qcsrc/menu/xonotic/dialog_hudpanel_quickmenu.qc:21
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:55
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:59
 msgid "Left"
 msgstr "Αριστερά"
 
@@ -9436,7 +9435,7 @@ msgstr "Αριστερά"
 #: qcsrc/menu/xonotic/dialog_hudpanel_powerups.qc:26
 #: qcsrc/menu/xonotic/dialog_hudpanel_powerups.qc:38
 #: qcsrc/menu/xonotic/dialog_hudpanel_quickmenu.qc:23
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:57
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:61
 msgid "Right"
 msgstr "Δεξιά"
 
@@ -9651,12 +9650,12 @@ msgid "Notification Panel"
 msgstr "Πίνακας Ανακοινώσεων"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:19
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:34
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:37
 msgid "Enable even observing"
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:20
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:35
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:38
 msgid "Enable only in Race/CTS"
 msgstr ""
 
@@ -9665,7 +9664,7 @@ msgid "Flip speed/acceleration positions"
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:28
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:49
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:52
 msgid "Status bar"
 msgstr "Γραμμή κατάστασης"
 
@@ -9767,12 +9766,12 @@ msgid "Enable in team games"
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:24
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:95
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:129
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:101
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:135
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:60
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:105
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:128
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:41
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:42
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:73
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:103
@@ -9867,7 +9866,7 @@ msgid "Rankings:"
 msgstr "Κατατάξεις:"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_score.qc:18
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:56
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:60
 msgid "Off"
 msgstr "Ανενεργό"
 
@@ -9883,92 +9882,92 @@ msgstr ""
 msgid "Score Panel"
 msgstr "Πίνακας Βαθμολογίας"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:41
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:44
 msgid "Centered on:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:42
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:45
 msgid "View angle"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:43
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:46
 msgid "Velocity angle"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:45
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:48
 msgid "Style:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:48
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:51
 msgid "STYL^Basic"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:50
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:53
 msgid "Gradient"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:53
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:56
 msgid "Range:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:57
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:60
 #: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qh:7
 msgid "Dynamic"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:61
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:64
 msgid "Strafe bar:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:65
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:68
 msgid "Angle indicator:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:67
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:75
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:70
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:78
 msgid "Neutral:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:69
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:77
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:72
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:80
 msgid "Good:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:71
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:79
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:74
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:82
 msgid "Overturn:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:119
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:122
 msgid "Switch:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:120
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:123
 msgid "Indicator on the angle to aim at when switching strafing direction"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:124
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:127
 msgid "W-turn:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:125
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:128
 msgid ""
 "Indicator on the angle to aim at when W-turning to rotate as fast as possible"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:129
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:132
 msgid "Best angle:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:130
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:133
 msgid "Indicator on the angle to aim at for maximal acceleration"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:165
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:168
 msgid "Demo mode"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:169
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:172
 msgid "Reset colors"
 msgstr ""
 
@@ -10041,7 +10040,7 @@ msgid "Bind"
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:64
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:50
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:43
 msgid "Name"
 msgstr "Όνομα"
 
@@ -10065,127 +10064,127 @@ msgstr "Χρώμα γραμμής πυρομαχικών"
 msgid "Weapons Panel"
 msgstr "Πίνακας Οπλισμού"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:27
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:33
 msgid "Are you sure you want to reset your HUD to this skin?"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:46
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:52
 msgid "HUD skins"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:49
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:55
 #: qcsrc/menu/xonotic/dialog_media_demo.qc:41
 #: qcsrc/menu/xonotic/dialog_media_guide.qc:34
 #: qcsrc/menu/xonotic/dialog_media_musicplayer.qc:24
 #: qcsrc/menu/xonotic/dialog_media_screenshot.qc:30
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:166
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:171
 #: qcsrc/menu/xonotic/dialog_multiplayer_join.qc:35
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:32
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:39
 msgid "Filter:"
 msgstr "Φίλτρο:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:57
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:63
 #: qcsrc/menu/xonotic/dialog_media_demo.qc:48
 #: qcsrc/menu/xonotic/dialog_media_screenshot.qc:40
 #: qcsrc/menu/xonotic/dialog_multiplayer_join.qc:58
 msgid "Refresh"
 msgstr "Ανανέωση"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:60
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:66
 #: qcsrc/menu/xonotic/dialog_settings_user.qc:27
 msgid "Set skin"
 msgstr "Ρύθμισε το σχεδιό σου"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:64
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:70
 msgid "Save current skin"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:65
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:71
 msgid ""
 "Note: HUD skins are saved in the data/data/ directory and can be manually "
 "renamed/deleted from there"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:73
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:79
 msgid "Panel background defaults:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:75 qcsrc/menu/xonotic/util.qc:745
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:81 qcsrc/menu/xonotic/util.qc:745
 msgid "Background:"
 msgstr "Φόντο:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:88 qcsrc/menu/xonotic/util.qc:763
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:94 qcsrc/menu/xonotic/util.qc:763
 msgid "Border size:"
 msgstr "Μέγεθος περιθωρίου:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:100
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:134
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:106
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:140
 #: qcsrc/menu/xonotic/util.qc:780
 msgid "Team color:"
 msgstr "Χρώμα ομάδας:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:108
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:114
 #: qcsrc/menu/xonotic/util.qc:791
 msgid "Test team color in configure mode"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:111
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:117
 #: qcsrc/menu/xonotic/util.qc:794
 msgid "Padding:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:115
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:121
 msgid "HUD Dock:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:117
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:123
 msgid "DOCK^Disabled"
 msgstr "DOCK^Απενεργοποιημένο"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:118
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:124
 msgid "DOCK^Small"
 msgstr "DOCK^Μικρό"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:119
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:125
 msgid "DOCK^Medium"
 msgstr "DOCK^Μεσαίο"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:120
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:126
 msgid "DOCK^Large"
 msgstr "DOCK^Μεγάλο"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:141
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:147
 msgid "Grid settings:"
 msgstr "Ρυθμίσεις πλέγματος:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:142
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:148
 msgid "Snap panels to grid"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:145
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:151
 msgid "Grid size:"
 msgstr "Μέγεθος πλέγματος:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:147
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:153
 msgid "X:"
 msgstr "Χ:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:153
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:159
 msgid "Y:"
 msgstr "Ψ:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:162
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:168
 msgid "Center line"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:163
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:169
 #, c-format
 msgid ""
 "Show a vertical centerline to help align panels. It's possible to show more "
 "vertical lines by editing %s in the console"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:166
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:172
 msgid "Exit setup"
 msgstr "Έξοδος ρύθμισης"
 
@@ -10254,7 +10253,7 @@ msgid "Timing a demo will disconnect you from the current match."
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_media_guide.qc:33
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:168
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:173
 msgid ""
 "Click here or CTRL+F to provide a keyword to narrow down the list; CTRL+DEL "
 "to clear; ENTER when done."
@@ -10320,19 +10319,19 @@ msgstr ""
 msgid "Open in the viewer"
 msgstr "Άνοιγμα στο πρόγραμμα προβολής"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:139
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:141
 msgid "Reset"
 msgstr "Επαναφορά"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:144
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:146
 msgid "Previous"
 msgstr "Προηγούμενο"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:147
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:149
 msgid "Next"
 msgstr "Επόμενο"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:152
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:154
 msgid "Slide show"
 msgstr ""
 
@@ -10399,7 +10398,8 @@ msgid "Play online, against your friends in LAN, or change player settings"
 msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:37
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:112
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:119
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:44
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:69
 #: qcsrc/menu/xonotic/skinlist.qc:87 qcsrc/menu/xonotic/util.qc:748
 #: qcsrc/menu/xonotic/util.qc:760 qcsrc/menu/xonotic/util.qc:765
@@ -10413,174 +10413,174 @@ msgstr "Προεπιλογή"
 msgid "Unlimited"
 msgstr "Απεριόριστο"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:86
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:93
 msgid "Gametype"
 msgstr "Τύπος παιχνιδιού"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:92
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:99
 msgid "Show all"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:93
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:100
 msgid "Show all available gametypes"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:95
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:102
 msgid "Time limit:"
 msgstr "Χρονικό όριο:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:97
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:104
 msgid "Time limit in minutes that when hit, will end the match"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:99
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:106
 msgid "TIMLIM^Default"
 msgstr "TIMLIM^Προεπιλογή"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:103
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:110
 msgid "TIMLIM^Infinite"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:110
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:117
 msgid "Teams:"
 msgstr "Ομάδες:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:113
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:120
 msgid "2 teams"
 msgstr "2 ομάδες"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:114
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:121
 msgid "3 teams"
 msgstr "3 ομάδες"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:115
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:122
 msgid "4 teams"
 msgstr "4 ομάδες"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:118
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:125
 msgid "Player slots:"
 msgstr "Θέσεις παικτών:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:120
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:127
 msgid ""
 "The maximum number of players or bots that can be connected to your server "
 "at once"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:122
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:129
 msgid "Number of bots:"
 msgstr "Αριθμός ρομπότ:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:126
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:132
 msgid "Number of bots on your server"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:130
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:135
 msgid "Bot skill:"
 msgstr "Ικανότητα bot:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:133
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:138
 msgid "Specify how experienced the bots will be"
 msgstr "Ορίστε πόσο έμπειρα θα είναι τα bots"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:134
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:139
 msgid "Botlike"
 msgstr "Χαζό ρομπότ"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:135
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:140
 msgid "Beginner"
 msgstr "Αρχάριο"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:136
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:141
 msgid "You will win"
 msgstr "Θα νικήσεις"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:137
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:142
 msgid "You can win"
 msgstr "Μπορείς να νικήσεις"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:138
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:143
 msgid "You might win"
 msgstr "Θα μπορούσες να νικήσεις"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:139
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:144
 msgid "Advanced"
 msgstr "Προχωρημένο"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:140
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:145
 msgid "Expert"
 msgstr "Ειδικό"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:141
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:146
 msgid "Pro"
 msgstr "Εππαγγελματικό"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:142
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:147
 msgid "Assassin"
 msgstr "Δολοφονικό"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:143
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:148
 msgid "Unhuman"
 msgstr "Απάνθρωπο"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:144
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:149
 msgid "Godlike"
 msgstr "Θεικό"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:149
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:154
 msgid "Bots against humans"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:150
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:155
 msgid ""
 "Force humans to play on the same team against an equal-sized team of bots"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:158
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:163
 msgid "Maplist"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:177
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:182
 msgid "Add shown"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:178
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:183
 msgid "Add the maps shown in the list to your selection"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:181
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:186
 msgid "Remove shown"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:182
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:187
 msgid "Remove the maps shown in the list from your selection"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:187
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:192
 msgid "Add all"
 msgstr "Προσθήκη όλων"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:188
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:193
 msgid "Add every available map to your selection"
 msgstr "Προσθήκη όλων των διαθέσιμων χαρτών στις επιλογές σας"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:191
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:196
 msgid "Remove all"
 msgstr "Αφαίρεση όλων"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:192
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:197
 msgid "Remove all the maps from your selection"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:200
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:205
 msgid "Mutators..."
 msgstr "Επιπλέον Ρυθμίσεις..."
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:201
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:206
 msgid "Mutators and weapon arenas"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:211
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:216
 msgid "Start multiplayer!"
 msgstr ""
 
@@ -10597,7 +10597,7 @@ msgid "Gametypes:"
 msgstr "Τύποι παιχνιδιού: "
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create_mapinfo.qc:86
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:220
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:210
 msgid "Close"
 msgstr "Κλείσιμο"
 
@@ -10676,89 +10676,88 @@ msgstr "Πληροφορίες..."
 msgid "Show more information about the currently highlighted server"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:93
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:105
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:94
 msgid "No Terms of Service specified"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:144
-#: qcsrc/menu/xonotic/serverlist.qc:1056
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:134
+#: qcsrc/menu/xonotic/serverlist.qc:1069
 msgid "MOD^Default"
 msgstr "MOD^Πρόεπιλεγμενο"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:141
 #, c-format
 msgid "%d modified"
 msgstr "%d τροποποιημένες ρυθμίσεις"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:141
 msgid "Official"
 msgstr "Επίσημες ρυθμίσεις"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:159
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:149
 msgid "N/A (auth library missing, can't connect)"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:161
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
 msgid "N/A (auth library missing)"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:167
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:157
 msgid "Not supported (can't connect)"
 msgstr "δεν υποστηρίζεται (δεν συνδέεται)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:169
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:159
 msgid "Not supported (won't encrypt)"
 msgstr "δεν υποστηρίζεται (δεν κρυπτογραφείζεται)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:173
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:163
 msgid "Supported (will encrypt)"
 msgstr "υποστηρίζεται (θα κρυπτογραφειθεί)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:175
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:165
 msgid "Supported (won't encrypt)"
 msgstr "υποστηρίζεται (δεν κρυπτογραφίζεται)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:179
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:169
 msgid "Requested (will encrypt)"
 msgstr "απαιτήται (θα κρυπτογραφειθεί)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:181
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:171
 msgid "Requested (won't encrypt)"
 msgstr "υποστηρίζεται (δεν κρυπτογραφίζεται)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:185
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:175
 msgid "Required (can't connect)"
 msgstr "απαιτήται (δεν συνδέεται)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:187
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:177
 msgid "Required (will encrypt)"
 msgstr "απαιτήται (θα κρυπτογραφειθεί)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:191
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:181
 msgid "Use the `crypto_aeslevel` cvar to change your preferences"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
-#: qcsrc/menu/xonotic/serverlist.qc:1060
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:193
+#: qcsrc/menu/xonotic/serverlist.qc:1073
 msgid "custom stats server"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
-#: qcsrc/menu/xonotic/serverlist.qc:1060
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:193
+#: qcsrc/menu/xonotic/serverlist.qc:1073
 msgid "stats disabled"
 msgstr "Στατιστικά απενεργοποιήθηκαν"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
-#: qcsrc/menu/xonotic/serverlist.qc:1060
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:193
+#: qcsrc/menu/xonotic/serverlist.qc:1073
 msgid "stats enabled"
 msgstr "Στατιστικά ενεργοποιήθηκαν"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:213
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
 msgid "Status"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:214
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:204
 #: qcsrc/menu/xonotic/dialog_termsofservice.qh:11
 msgid "Terms of Service"
 msgstr ""
@@ -10812,7 +10811,12 @@ msgstr "Κωδικός:"
 msgid "Stats:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:37
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_termsofservice.qc:36
+#: qcsrc/menu/xonotic/dialog_termsofservice.qc:40
+msgid "Error reading terms of service"
+msgstr ""
+
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:21
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:26
 #: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:26
@@ -10824,35 +10828,35 @@ msgstr ""
 msgid "Apply immediately"
 msgstr "Άμεση εφαρμογή"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:79
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:72
 msgid "Model"
 msgstr "Μοντέλο"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:115
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:108
 msgid "Glowing color"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:125
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:118
 msgid "Detail color"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:140
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:133
 msgid "Statistics"
 msgstr "Στατιστικά"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:144
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:137
 msgid "Allow player statistics to track your client"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:148
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:141
 msgid "Allow player statistics to use your nickname"
 msgstr "Επιτρέψτε στα στατιστικά παίκτη να χρησιμοποιήσουν το ψευδώνυμό σας"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:153
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:146
 msgid "Allow player statistics to rank you in leaderboards"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:178
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:171
 msgid "Select language..."
 msgstr ""
 
@@ -11309,72 +11313,72 @@ msgstr ""
 msgid "Animate crosshair when picking up an item"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:39
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:40
 msgid "Scoreboard"
 msgstr "Scoreboard"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:45
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:49
 msgid "Fading speed:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:48
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:52
 msgid "Enable rows / columns highlighting"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:50
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:54
 msgid "Show accuracy underneath scoreboard"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:52
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:56
 msgid "Show team sizes:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:53
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:57
 msgid ""
 "Team size position: Off=do not show; Left=on the left side of the scoreboard "
 "and move team scores to the right; Right=on the right of the scoreboard"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:62
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:66
 msgid "Damage"
 msgstr "Ζημιά"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:64
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:68
 msgid "Overlay:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:72
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:76
 msgid "Fade rate:"
 msgstr "Εφέ ξεθωριάσματος:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:81
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:85
 #: qcsrc/menu/xonotic/dialog_settings_game_messages.qc:79
 #: qcsrc/menu/xonotic/dialog_settings_input.qc:154
 #: qcsrc/menu/xonotic/dialog_settings_misc.qc:69
 msgid "Other"
 msgstr "Άλλο"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:83
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:87
 msgid "Speed unit:"
 msgstr "Μονάδα ταχύτητας:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:92
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:96
 msgid "Damage overlay:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:99
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:103
 msgid "Dynamic HUD"
 msgstr "Dynamic HUD"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:100
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:104
 msgid "HUD moves around following player's movement"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:101
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:105
 msgid "Shake the HUD when hurt"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:104
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:108
 #: qcsrc/menu/xonotic/dialog_settings_game_hudconfirm.qh:6
 msgid "Enter HUD editor"
 msgstr "Έναρξη επεγεργασίας HUD"
@@ -12738,35 +12742,35 @@ msgstr ""
 "Προχωρημένες ρυθμίσεις όπου μπορείτε να ρυθμίσετε κάθε μεταβλητή του "
 "παιχνιδιού"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:39
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:46
 msgid "Modified cvars only"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:46
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:53
 msgid "Search in cvar descriptions too"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:53
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:60
 msgid "Setting:"
 msgstr "Ρύθμιση:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:58
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:65
 msgid "Type:"
 msgstr "Τύπος:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:62
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:69
 msgid "Value:"
 msgstr "Τιμή:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:71
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:78
 msgid "Reset to default"
 msgstr ""
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:79
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:86
 msgid "Description:"
 msgstr "Περιγραφή:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qh:7
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qh:8
 msgid "Advanced settings"
 msgstr "Προχωρημένες ρυθμίσεις:"
 
@@ -12915,11 +12919,11 @@ msgstr ""
 msgid "Answering \"No\" you will appear as \"Anonymous player\""
 msgstr ""
 
-#: qcsrc/menu/xonotic/gametypelist.qc:87
+#: qcsrc/menu/xonotic/gametypelist.qc:90
 msgid "teamplay"
 msgstr ""
 
-#: qcsrc/menu/xonotic/gametypelist.qc:89
+#: qcsrc/menu/xonotic/gametypelist.qc:92
 msgid "free for all"
 msgstr "free for all"
 
@@ -13563,17 +13567,17 @@ msgstr ""
 msgid "Do not press this button again!"
 msgstr "Μην ξαναπατήσεις αυτό το κουμπί!"
 
-#: qcsrc/menu/xonotic/maplist.qc:291
+#: qcsrc/menu/xonotic/maplist.qc:288
 msgid ""
 "Huh? Can't play this (m is NULL). Refiltering so this won't happen again."
 msgstr ""
 
-#: qcsrc/menu/xonotic/maplist.qc:299
+#: qcsrc/menu/xonotic/maplist.qc:296
 #, c-format
 msgid "%s's Xonotic Server"
 msgstr "Διακομιστής Xonotic του %s"
 
-#: qcsrc/menu/xonotic/maplist.qc:304
+#: qcsrc/menu/xonotic/maplist.qc:301
 msgid ""
 "Huh? Can't play this (invalid gametype). Refiltering so this won't happen "
 "again."
@@ -13758,7 +13762,7 @@ msgstr ""
 msgid "Dynamic balancing"
 msgstr ""
 
-#: qcsrc/menu/xonotic/playerlist.qc:114
+#: qcsrc/menu/xonotic/playerlist.qc:115
 msgid "spectator"
 msgstr "θεατής"
 
@@ -13802,30 +13806,30 @@ msgstr "Χάρτης"
 msgid "Type"
 msgstr "Τύπος"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1055
+#: qcsrc/menu/xonotic/serverlist.qc:1068
 #, c-format
 msgid "AES level %d"
 msgstr "Επίπεδο AES %d"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1055
+#: qcsrc/menu/xonotic/serverlist.qc:1068
 msgid "ENC^none"
 msgstr "ENC^τίποτα"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1055
+#: qcsrc/menu/xonotic/serverlist.qc:1068
 msgid "encryption:"
 msgstr "κρυπτογράφηση:"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1056
+#: qcsrc/menu/xonotic/serverlist.qc:1069
 #, c-format
 msgid "mod: %s"
 msgstr "mod: %s"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1058
+#: qcsrc/menu/xonotic/serverlist.qc:1071
 #, c-format
 msgid "modified settings"
 msgstr ""
 
-#: qcsrc/menu/xonotic/serverlist.qc:1058
+#: qcsrc/menu/xonotic/serverlist.qc:1071
 #, c-format
 msgid "official settings"
 msgstr "επίσημες ρυθμίσεις"
@@ -13913,107 +13917,107 @@ msgstr ""
 msgid "FADESPEED^Fast"
 msgstr ""
 
-#: qcsrc/menu/xonotic/statslist.qc:37
+#: qcsrc/menu/xonotic/statslist.qc:38
 msgid "January"
 msgstr "Ιανουάριος"
 
-#: qcsrc/menu/xonotic/statslist.qc:38
+#: qcsrc/menu/xonotic/statslist.qc:39
 msgid "February"
 msgstr "Φεβρουάριος"
 
-#: qcsrc/menu/xonotic/statslist.qc:39
+#: qcsrc/menu/xonotic/statslist.qc:40
 msgid "March"
 msgstr "Μάρτιος"
 
-#: qcsrc/menu/xonotic/statslist.qc:40
+#: qcsrc/menu/xonotic/statslist.qc:41
 msgid "April"
 msgstr "Απρίλιος"
 
-#: qcsrc/menu/xonotic/statslist.qc:41
+#: qcsrc/menu/xonotic/statslist.qc:42
 msgid "May"
 msgstr "Μάιος"
 
-#: qcsrc/menu/xonotic/statslist.qc:42
+#: qcsrc/menu/xonotic/statslist.qc:43
 msgid "June"
 msgstr "Ιούνιος"
 
-#: qcsrc/menu/xonotic/statslist.qc:43
+#: qcsrc/menu/xonotic/statslist.qc:44
 msgid "July"
 msgstr "Ιούλιος"
 
-#: qcsrc/menu/xonotic/statslist.qc:44
+#: qcsrc/menu/xonotic/statslist.qc:45
 msgid "August"
 msgstr "Αύγουστος"
 
-#: qcsrc/menu/xonotic/statslist.qc:45
+#: qcsrc/menu/xonotic/statslist.qc:46
 msgid "September"
 msgstr "Σεπτέμβριος"
 
-#: qcsrc/menu/xonotic/statslist.qc:46
+#: qcsrc/menu/xonotic/statslist.qc:47
 msgid "October"
 msgstr "Οκτώβριος"
 
-#: qcsrc/menu/xonotic/statslist.qc:47
+#: qcsrc/menu/xonotic/statslist.qc:48
 msgid "November"
 msgstr "Νοέμβριος"
 
-#: qcsrc/menu/xonotic/statslist.qc:48
+#: qcsrc/menu/xonotic/statslist.qc:49
 msgid "December"
 msgstr "Δεκέμβριος"
 
 #. TRANSLATORS: %MMMM: Month name, %d: day number, %y: year.
 #. "%MM" (zero-padded month number), "%M" (month number), "%dd" (zero-padded day number), "%yy" (last two digits of the year) are supported too.
-#: qcsrc/menu/xonotic/statslist.qc:56
+#: qcsrc/menu/xonotic/statslist.qc:57
 #, no-c-format
 msgid "DATE^%MMMM %d, %y"
 msgstr ""
 
-#: qcsrc/menu/xonotic/statslist.qc:118
+#: qcsrc/menu/xonotic/statslist.qc:119
 msgid "Joined:"
 msgstr "Συνδεδεμένος:"
 
-#: qcsrc/menu/xonotic/statslist.qc:123
+#: qcsrc/menu/xonotic/statslist.qc:124
 msgid "Last match:"
 msgstr "Τελευταίο match:"
 
-#: qcsrc/menu/xonotic/statslist.qc:128
+#: qcsrc/menu/xonotic/statslist.qc:129
 msgid "Time played:"
 msgstr "Χρόνος παιχνιδίου:"
 
-#: qcsrc/menu/xonotic/statslist.qc:133 qcsrc/menu/xonotic/statslist.qc:219
+#: qcsrc/menu/xonotic/statslist.qc:134 qcsrc/menu/xonotic/statslist.qc:220
 msgid "Favorite map:"
 msgstr "Αγαπημένος χάρτης:"
 
-#: qcsrc/menu/xonotic/statslist.qc:156
+#: qcsrc/menu/xonotic/statslist.qc:157
 #, c-format
 msgid "Matches:"
 msgstr "Matches:"
 
-#: qcsrc/menu/xonotic/statslist.qc:161
+#: qcsrc/menu/xonotic/statslist.qc:162
 #, c-format
 msgid "Wins/Losses:"
 msgstr "Νίκες/ήττες:"
 
-#: qcsrc/menu/xonotic/statslist.qc:162
+#: qcsrc/menu/xonotic/statslist.qc:163
 #, c-format
 msgid "Win percentage:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/statslist.qc:173
+#: qcsrc/menu/xonotic/statslist.qc:174
 #, c-format
 msgid "Kills/Deaths:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/statslist.qc:179
+#: qcsrc/menu/xonotic/statslist.qc:180
 #, c-format
 msgid "Kill-death ratio:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/statslist.qc:214
+#: qcsrc/menu/xonotic/statslist.qc:215
 msgid "Skill:"
 msgstr ""
 
-#: qcsrc/menu/xonotic/statslist.qc:241
+#: qcsrc/menu/xonotic/statslist.qc:242
 msgid "* = unranked"
 msgstr ""
 
