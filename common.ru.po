@@ -22,6 +22,8 @@
 # afkpuz, 2025
 # Blueberryy <igory.ygr200@gmail.com>, 2021
 # Lord Canistra <lordcanistra@gmail.com>, 2011
+# Mark Zhou, 2026
+# Mark Zhou, 2026
 # Mirio <opivy@hotmail.de>, 2017
 # Nick S <morosophos@teichisma.info>, 2018-2019
 # Please do not mention me anywhere., 2025
@@ -35,7 +37,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-09-20 07:22+0200\n"
+"POT-Creation-Date: 2026-11-29 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
 "Last-Translator: Andrei Stepanov, 2014-2026\n"
 "Language-Team: Russian (http://app.transifex.com/team-xonotic/xonotic/"
@@ -182,7 +184,7 @@ msgid "^1Press ^3%s^1 for gametype info"
 msgstr "^1Для показа сведений о режиме игры — ^3%s^1"
 
 #: qcsrc/client/hud/panel/infomessages.qc:130
-#: qcsrc/menu/xonotic/keybinder.qc:153
+#: qcsrc/menu/xonotic/keybinder.qc:149
 msgid "server info"
 msgstr "сведения о сервере"
 
@@ -230,7 +232,7 @@ msgid "^3%d^2 more players are needed for the match to start."
 msgstr "^3Требуется ещё %d^2 игрока для начала матча."
 
 #: qcsrc/client/hud/panel/infomessages.qc:186
-#: qcsrc/menu/xonotic/keybinder.qc:149
+#: qcsrc/menu/xonotic/keybinder.qc:145
 msgid "ready"
 msgstr "готовность"
 
@@ -273,7 +275,7 @@ msgid "UNBALTEAMS^%s Press ^3%s%s to adjust"
 msgstr "НЕБАЛАНС^%s Нажмите ^3%s%s для регулировки"
 
 #: qcsrc/client/hud/panel/infomessages.qc:226
-#: qcsrc/menu/xonotic/keybinder.qc:164
+#: qcsrc/menu/xonotic/keybinder.qc:160
 msgid "team selection"
 msgstr "выбор команды"
 
@@ -486,7 +488,7 @@ msgid "View/HUD settings"
 msgstr "Настройки вида/интерфейса"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:874
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:58
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:57
 msgid "3rd person perspective"
 msgstr "Вид от третьего лица"
 
@@ -517,12 +519,12 @@ msgid "Sound settings"
 msgstr "Настройки звука"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:883
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:143
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:148
 msgid "Hit indication sound"
 msgstr "Звуковая индикация попадания"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:884
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:158
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:163
 msgid "Chat message sound"
 msgstr "Звук сообщения в чате"
 
@@ -548,7 +550,7 @@ msgid "Wall collision"
 msgstr "Столкновение со стенами"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:900
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:32
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:41
 msgid "Full screen"
 msgstr "Во весь экран"
 
@@ -616,7 +618,8 @@ msgstr "%+d кр."
 #: qcsrc/client/hud/panel/scoreboard.qc:2447 qcsrc/client/main.qc:1536
 #: qcsrc/client/main.qc:1541 qcsrc/common/mapvoting/cl_mapvoting.qc:41
 #: qcsrc/common/notifications/all.inc:373 qcsrc/common/notifications/all.qh:640
-#: qcsrc/menu/xonotic/serverlist.qc:1058
+#: qcsrc/menu/xonotic/serverlist.qc:1071
+#: qcsrc/menu/xonotic/slider_resolution.qc:128
 #, c-format
 msgid " (%s)"
 msgstr " (%s)"
@@ -1122,11 +1125,11 @@ msgstr ""
 #: qcsrc/client/hud/panel/scoreboard.qc:1084
 #: qcsrc/client/hud/panel/scoreboard.qc:1155
 #: qcsrc/client/hud/panel/scoreboard.qc:1164 qcsrc/common/util.qc:433
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:50
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:51
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:194
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:199
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:52
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:141
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:184
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:189
 msgid "N/A"
 msgstr "Н/Д"
 
@@ -1235,8 +1238,8 @@ msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "Вы мертвы, нажмите ^2%s^7 для возрождения"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:56
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:31
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:28
 #, c-format
 msgid "%s°"
 msgstr "%s°"
@@ -1314,8 +1317,8 @@ msgstr "Создано голосование для:"
 msgid "^1Configure the HUD"
 msgstr "^1Настроить интерфейс"
 
-#: qcsrc/client/hud/panel/vote.qc:152 qcsrc/menu/xonotic/dialog_firstrun.qc:88
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:30
+#: qcsrc/client/hud/panel/vote.qc:152 qcsrc/menu/xonotic/dialog_firstrun.qc:87
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:36
 #: qcsrc/menu/xonotic/dialog_media_demo_startconfirm.qc:18
 #: qcsrc/menu/xonotic/dialog_media_demo_timeconfirm.qc:18
 #: qcsrc/menu/xonotic/dialog_quit.qc:15
@@ -1326,8 +1329,8 @@ msgstr "^1Настроить интерфейс"
 msgid "Yes"
 msgstr "Да"
 
-#: qcsrc/client/hud/panel/vote.qc:154 qcsrc/menu/xonotic/dialog_firstrun.qc:89
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:33
+#: qcsrc/client/hud/panel/vote.qc:154 qcsrc/menu/xonotic/dialog_firstrun.qc:88
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:39
 #: qcsrc/menu/xonotic/dialog_media_demo_startconfirm.qc:21
 #: qcsrc/menu/xonotic/dialog_media_demo_timeconfirm.qc:21
 #: qcsrc/menu/xonotic/dialog_quit.qc:16
@@ -1354,23 +1357,23 @@ msgstr "Нет"
 msgid "Trying to remove a team which is not in the teamlist!"
 msgstr "Попытка удалить команду, отсутствующую в списке команд!"
 
-#: qcsrc/client/main.qc:1129 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:185
+#: qcsrc/client/main.qc:1129 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:89
 msgid "qu/s"
 msgstr "ед/с"
 
-#: qcsrc/client/main.qc:1130 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:186
+#: qcsrc/client/main.qc:1130 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:90
 msgid "m/s"
 msgstr "м/с"
 
-#: qcsrc/client/main.qc:1131 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:187
+#: qcsrc/client/main.qc:1131 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:91
 msgid "km/h"
 msgstr "км/ч"
 
-#: qcsrc/client/main.qc:1132 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:188
+#: qcsrc/client/main.qc:1132 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:92
 msgid "mph"
 msgstr "миль/ч"
 
-#: qcsrc/client/main.qc:1133 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:189
+#: qcsrc/client/main.qc:1133 qcsrc/menu/xonotic/dialog_settings_game_hud.qc:93
 msgid "knots"
 msgstr "узлы"
 
@@ -2664,12 +2667,12 @@ msgstr "Мега-аптечка"
 msgid "@!#%'n Tuba Throwing"
 msgstr "Швыряние @!#%'й Тубой"
 
-#: qcsrc/common/mapinfo.qh:94
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:107
+#: qcsrc/common/mapinfo.qh:89
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:113
 msgid "Frag limit:"
 msgstr "Предел фрагов:"
 
-#: qcsrc/common/mapinfo.qh:94
+#: qcsrc/common/mapinfo.qh:89
 msgid "The number of frags required to conclude the match"
 msgstr "Число фрагов, необходимое для завершения матча"
 
@@ -3174,7 +3177,7 @@ msgstr "Кровопотеря"
 #: qcsrc/common/mutators/mutator/bloodloss/ui_bloodloss.qc:21
 #: qcsrc/common/mutators/mutator/buffs/ui_buffs.qc:24
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:18
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:33
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:36
 #: qcsrc/menu/xonotic/dialog_hudpanel_timer.qc:24
 #: qcsrc/menu/xonotic/mutatortab.qc:30 qcsrc/menu/xonotic/mutatortab.qc:302
 #: qcsrc/menu/xonotic/util.qc:736
@@ -3428,13 +3431,13 @@ msgstr "Бонус"
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:17
 #: qcsrc/menu/xonotic/dialog_hudpanel_pressedkeys.qc:15
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:16
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:32
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:35
 #: qcsrc/menu/xonotic/dialog_hudpanel_timer.qc:23
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:78
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:90
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:103
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:137
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:195
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:84
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:96
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:109
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:143
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:99
 #: qcsrc/menu/xonotic/mutatortab.qc:202 qcsrc/menu/xonotic/mutatortab.qc:298
 #: qcsrc/menu/xonotic/util.qc:749 qcsrc/menu/xonotic/util.qc:766
 #: qcsrc/menu/xonotic/util.qc:784
@@ -3521,10 +3524,10 @@ msgid "Font size maximum:"
 msgstr "Наиб. размер шрифта:"
 
 #: qcsrc/common/mutators/mutator/damagetext/ui_damagetext.qc:41
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:83
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:124
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:89
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:130
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:67
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:136
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:137
 #: qcsrc/menu/xonotic/util.qc:754
 msgid "Color:"
 msgstr "Цвет:"
@@ -3543,7 +3546,7 @@ msgstr "Начальная непрозрачность:"
 #: qcsrc/menu/xonotic/dialog_hudpanel_centerprint.qc:25
 #: qcsrc/menu/xonotic/dialog_hudpanel_infomessages.qc:25
 #: qcsrc/menu/xonotic/dialog_hudpanel_pickup.qc:25
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:165
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:82
 msgid "Fade time:"
 msgstr "Время скрытия:"
 
@@ -3559,22 +3562,22 @@ msgstr "Если младше:"
 #: qcsrc/common/mutators/mutator/new_toys/ui_new_toys.qc:23
 #: qcsrc/menu/xonotic/dialog_hudpanel_pickup.qc:46
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:25
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:178
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:160
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:183
 #: qcsrc/menu/xonotic/dialog_settings_game_model.qc:59
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:101
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:68
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:116
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:114
 msgid "Never"
 msgstr "Никогда"
 
 #: qcsrc/common/mutators/mutator/damagetext/ui_damagetext.qc:76
 #: qcsrc/common/mutators/mutator/new_toys/ui_new_toys.qc:24
 #: qcsrc/menu/xonotic/dialog_hudpanel_pickup.qc:50
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:181
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:162
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:64
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:186
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:60
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:103
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:70
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:118
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:115
 msgid "Always"
 msgstr "Всегда"
 
@@ -4458,14 +4461,6 @@ msgstr ""
 "Усилитель %s восстанавливает %s, необходимое для %s, пока он активен, что "
 "позволяет вам дольше летать."
 
-#: qcsrc/common/mutators/mutator/powerups/powerup/fuelregen.qc:21
-#: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qc:56
-#: qcsrc/common/mutators/mutator/powerups/powerup/shield.qc:60
-#: qcsrc/common/mutators/mutator/powerups/powerup/speed.qc:44
-#: qcsrc/common/mutators/mutator/powerups/powerup/strength.qc:62
-msgid "Since it is a powerup, it will drop if you die while holding it."
-msgstr "Поскольку это усилитель, он выпадет, если вы умрёте, неся его с собой."
-
 #: qcsrc/common/mutators/mutator/powerups/powerup/fuelregen.qh:33
 msgid "Fuel regenerator"
 msgstr "Восполнитель топлива"
@@ -4484,6 +4479,13 @@ msgstr ""
 "Усилитель %s увеличивает вашу полупрозрачность, пока он активен, что "
 "затрудняет врагам возможность видеть вас. Этот усилитель часто встречается в "
 "%s."
+
+#: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qc:56
+#: qcsrc/common/mutators/mutator/powerups/powerup/shield.qc:60
+#: qcsrc/common/mutators/mutator/powerups/powerup/speed.qc:44
+#: qcsrc/common/mutators/mutator/powerups/powerup/strength.qc:62
+msgid "Since it is a powerup, it will drop if you die while holding it."
+msgstr "Поскольку это усилитель, он выпадет, если вы умрёте, неся его с собой."
 
 #: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qh:47
 #: qcsrc/common/mutators/mutator/powerups/powerup/invisibility.qh:50
@@ -4603,7 +4605,7 @@ msgstr "Выпадать при смерти"
 
 #: qcsrc/common/mutators/mutator/powerups/ui_powerups.qc:72
 #: qcsrc/common/mutators/mutator/powerups/ui_powerups.qc:79
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:82
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:85
 msgid "Disabled"
 msgstr "Отключено"
 
@@ -4718,7 +4720,7 @@ msgid "An explosion occurs when two players collide."
 msgstr "Взрыв происходит при столкновении двух игроков."
 
 #: qcsrc/common/mutators/mutator/vampire/ui_vampire.qc:21
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:113
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:71
 msgid "Factor:"
 msgstr "Множитель:"
 
@@ -4729,13 +4731,15 @@ msgstr "Часть нанесённого урона, которая будет 
 #: qcsrc/common/mutators/mutator/vampire/ui_vampire.qc:24
 #: qcsrc/menu/xonotic/dialog_hudpanel_pickup.qc:38
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:71
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:240
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:84
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:115
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:138
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:69
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:82
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:89
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:29
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:60
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:84
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:43
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:109
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:47
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:79
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:92
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:98
 #, c-format
 msgid "%sx"
 msgstr "%sx"
@@ -4875,7 +4879,7 @@ msgstr "Розовая база"
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:33
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:34
 msgid "Dropped flag"
-msgstr "Флаг брошен"
+msgstr "Брошенный флаг"
 
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:35
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:36
@@ -4887,7 +4891,7 @@ msgstr "Вражеский флагоносец"
 
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:40
 msgid "Return flag here"
-msgstr "Вернуть флаг отсюда"
+msgstr "Верните флаг сюда"
 
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:42
 #: qcsrc/common/mutators/mutator/waypoints/all.inc:43
@@ -5933,7 +5937,7 @@ msgstr ""
 #: qcsrc/common/notifications/all.inc:445
 #, c-format
 msgid "^BG%s^F3 is now^BG spectating"
-msgstr "^BG%s^F3 теперь^BG зритель"
+msgstr "^BG%s^F3 теперь^BG наблюдает"
 
 #: qcsrc/common/notifications/all.inc:446
 #, c-format
@@ -5943,7 +5947,7 @@ msgstr "^BG%s^F3 покинул очередь присоединения"
 #: qcsrc/common/notifications/all.inc:448
 #, c-format
 msgid "^BG%s^BG has abandoned the race"
-msgstr "^BG%s^BG отказался от гонки"
+msgstr "^BG%s^BG бросил гонку"
 
 #: qcsrc/common/notifications/all.inc:449
 #, c-format
@@ -6012,7 +6016,7 @@ msgid ""
 "kicked, because spectating isn't allowed at this time!"
 msgstr ""
 "^F2Вы должны присоединиться к игре в течение %s, в противном случае вы "
-"будете отключены от сервера, так как быть зрителем временно запрещено!"
+"будете отключены от сервера, так как наблюдение в этот момент запрещено!"
 
 #: qcsrc/common/notifications/all.inc:463
 #: qcsrc/common/notifications/all.inc:815
@@ -6549,7 +6553,7 @@ msgstr "^BGВы подняли флаг!"
 #: qcsrc/common/notifications/all.inc:600
 #, c-format
 msgid "^BGYou got your %steam^BG's flag, return it!"
-msgstr "^BGВы подобрали флаг вашей %sкоманды^BG , верните его!"
+msgstr "^BGВы подобрали флаг вашей %sкоманды^BG, верните его!"
 
 #: qcsrc/common/notifications/all.inc:601
 #, c-format
@@ -7410,12 +7414,12 @@ msgid " (near %s)"
 msgstr " (возле %s)"
 
 #: qcsrc/common/notifications/all.qh:439 qcsrc/common/notifications/all.qh:440
-#: qcsrc/common/weapons/all.qc:845
+#: qcsrc/common/weapons/all.qc:855
 msgid "primary"
 msgstr "основной"
 
 #: qcsrc/common/notifications/all.qh:439 qcsrc/common/notifications/all.qh:440
-#: qcsrc/common/weapons/all.qc:846
+#: qcsrc/common/weapons/all.qc:856
 msgid "secondary"
 msgstr "вторичный"
 
@@ -8028,375 +8032,375 @@ msgstr "Без стартового оружия"
 msgid "Offhand Blaster"
 msgstr "Вспомогательный бластер"
 
-#: qcsrc/common/util.qc:1569
+#: qcsrc/common/util.qc:1576
 msgid "Male"
 msgstr "Мужской"
 
-#: qcsrc/common/util.qc:1570
+#: qcsrc/common/util.qc:1577
 msgid "Female"
 msgstr "Женский"
 
-#: qcsrc/common/util.qc:1571
+#: qcsrc/common/util.qc:1578
 msgid "Undisclosed"
 msgstr "Не указан"
 
-#: qcsrc/common/util.qc:1618
+#: qcsrc/common/util.qc:1631
 msgid "<KEY NOT FOUND>"
 msgstr "<КЛАВИША НЕ НАЙДЕНА>"
 
-#: qcsrc/common/util.qc:1619
+#: qcsrc/common/util.qc:1632
 msgid "<UNKNOWN KEYNUM>"
 msgstr "<НЕИЗВЕСТНЫЙ НОМЕР КЛАВИШИ>"
 
-#: qcsrc/common/util.qc:1624
+#: qcsrc/common/util.qc:1637
 msgid "TAB"
 msgstr "TAB"
 
-#: qcsrc/common/util.qc:1625 qcsrc/common/util.qc:1696
+#: qcsrc/common/util.qc:1638 qcsrc/common/util.qc:1709
 #, c-format
 msgid "ENTER"
 msgstr "ВВОД"
 
-#: qcsrc/common/util.qc:1626
+#: qcsrc/common/util.qc:1639
 msgid "ESCAPE"
 msgstr "ESCAPE"
 
-#: qcsrc/common/util.qc:1627
+#: qcsrc/common/util.qc:1640
 msgid "SPACE"
 msgstr "ПРОБЕЛ"
 
-#: qcsrc/common/util.qc:1629
+#: qcsrc/common/util.qc:1642
 msgid "BACKSPACE"
 msgstr "BACKSPACE"
 
-#: qcsrc/common/util.qc:1630 qcsrc/common/util.qc:1687
+#: qcsrc/common/util.qc:1643 qcsrc/common/util.qc:1700
 #, c-format
 msgid "UPARROW"
 msgstr "СТРЕЛКА ВВЕРХ"
 
-#: qcsrc/common/util.qc:1631 qcsrc/common/util.qc:1682
+#: qcsrc/common/util.qc:1644 qcsrc/common/util.qc:1695
 #, c-format
 msgid "DOWNARROW"
 msgstr "СТРЕЛКА ВНИЗ"
 
-#: qcsrc/common/util.qc:1632 qcsrc/common/util.qc:1684
+#: qcsrc/common/util.qc:1645 qcsrc/common/util.qc:1697
 #, c-format
 msgid "LEFTARROW"
 msgstr "СТРЕЛКА ВЛЕВО"
 
-#: qcsrc/common/util.qc:1633 qcsrc/common/util.qc:1685
+#: qcsrc/common/util.qc:1646 qcsrc/common/util.qc:1698
 #, c-format
 msgid "RIGHTARROW"
 msgstr "СТРЕЛКА ВПРАВО"
 
-#: qcsrc/common/util.qc:1635
+#: qcsrc/common/util.qc:1648
 msgid "ALT"
 msgstr "ALT"
 
-#: qcsrc/common/util.qc:1636
+#: qcsrc/common/util.qc:1649
 msgid "CTRL"
 msgstr "CTRL"
 
-#: qcsrc/common/util.qc:1637
+#: qcsrc/common/util.qc:1650
 msgid "SHIFT"
 msgstr "SHIFT"
 
-#: qcsrc/common/util.qc:1639 qcsrc/common/util.qc:1680
+#: qcsrc/common/util.qc:1652 qcsrc/common/util.qc:1693
 #, c-format
 msgid "INS"
 msgstr "INS"
 
-#: qcsrc/common/util.qc:1640 qcsrc/common/util.qc:1690
+#: qcsrc/common/util.qc:1653 qcsrc/common/util.qc:1703
 #, c-format
 msgid "DEL"
 msgstr "DEL"
 
-#: qcsrc/common/util.qc:1641 qcsrc/common/util.qc:1683
+#: qcsrc/common/util.qc:1654 qcsrc/common/util.qc:1696
 #, c-format
 msgid "PGDN"
 msgstr "PGDN"
 
-#: qcsrc/common/util.qc:1642 qcsrc/common/util.qc:1688
+#: qcsrc/common/util.qc:1655 qcsrc/common/util.qc:1701
 #, c-format
 msgid "PGUP"
 msgstr "PGUP"
 
-#: qcsrc/common/util.qc:1643 qcsrc/common/util.qc:1686
+#: qcsrc/common/util.qc:1656 qcsrc/common/util.qc:1699
 #, c-format
 msgid "HOME"
 msgstr "HOME"
 
-#: qcsrc/common/util.qc:1644 qcsrc/common/util.qc:1681
+#: qcsrc/common/util.qc:1657 qcsrc/common/util.qc:1694
 #, c-format
 msgid "END"
 msgstr "END"
 
-#: qcsrc/common/util.qc:1646
+#: qcsrc/common/util.qc:1659
 msgid "PAUSE"
 msgstr "ПАУЗА"
 
-#: qcsrc/common/util.qc:1648
+#: qcsrc/common/util.qc:1661
 msgid "NUMLOCK"
 msgstr "NUMLOCK"
 
-#: qcsrc/common/util.qc:1649
+#: qcsrc/common/util.qc:1662
 msgid "CAPSLOCK"
 msgstr "CAPSLOCK"
 
-#: qcsrc/common/util.qc:1650
+#: qcsrc/common/util.qc:1663
 msgid "SCROLLOCK"
 msgstr "SCROLLOCK"
 
-#: qcsrc/common/util.qc:1652
+#: qcsrc/common/util.qc:1665
 msgid "SEMICOLON"
 msgstr "ТОЧКА С ЗАПЯТОЙ"
 
-#: qcsrc/common/util.qc:1653
+#: qcsrc/common/util.qc:1666
 msgid "TILDE"
 msgstr "ТИЛЬДА"
 
-#: qcsrc/common/util.qc:1654
+#: qcsrc/common/util.qc:1667
 msgid "BACKQUOTE"
 msgstr "ОБРАТ. КАВЫЧКА"
 
-#: qcsrc/common/util.qc:1655
+#: qcsrc/common/util.qc:1668
 msgid "QUOTE"
 msgstr "КАВЫЧКА"
 
-#: qcsrc/common/util.qc:1656
+#: qcsrc/common/util.qc:1669
 msgid "APOSTROPHE"
 msgstr "АПОСТРОФ"
 
-#: qcsrc/common/util.qc:1657
+#: qcsrc/common/util.qc:1670
 msgid "BACKSLASH"
 msgstr "ОБРАТ. КОСАЯ ЧЕРТА"
 
-#: qcsrc/common/util.qc:1665
+#: qcsrc/common/util.qc:1678
 #, c-format
 msgid "F%d"
 msgstr "F%d"
 
-#: qcsrc/common/util.qc:1675
+#: qcsrc/common/util.qc:1688
 #, c-format
 msgid "KP_%d"
 msgstr "KP_%d"
 
-#: qcsrc/common/util.qc:1680 qcsrc/common/util.qc:1681
-#: qcsrc/common/util.qc:1682 qcsrc/common/util.qc:1683
-#: qcsrc/common/util.qc:1684 qcsrc/common/util.qc:1685
-#: qcsrc/common/util.qc:1686 qcsrc/common/util.qc:1687
-#: qcsrc/common/util.qc:1688 qcsrc/common/util.qc:1689
-#: qcsrc/common/util.qc:1690 qcsrc/common/util.qc:1691
-#: qcsrc/common/util.qc:1692 qcsrc/common/util.qc:1693
-#: qcsrc/common/util.qc:1694 qcsrc/common/util.qc:1695
-#: qcsrc/common/util.qc:1696 qcsrc/common/util.qc:1697
+#: qcsrc/common/util.qc:1693 qcsrc/common/util.qc:1694
+#: qcsrc/common/util.qc:1695 qcsrc/common/util.qc:1696
+#: qcsrc/common/util.qc:1697 qcsrc/common/util.qc:1698
+#: qcsrc/common/util.qc:1699 qcsrc/common/util.qc:1700
+#: qcsrc/common/util.qc:1701 qcsrc/common/util.qc:1702
+#: qcsrc/common/util.qc:1703 qcsrc/common/util.qc:1704
+#: qcsrc/common/util.qc:1705 qcsrc/common/util.qc:1706
+#: qcsrc/common/util.qc:1707 qcsrc/common/util.qc:1708
+#: qcsrc/common/util.qc:1709 qcsrc/common/util.qc:1710
 #, c-format
 msgid "KP_%s"
 msgstr "KP_%s"
 
-#: qcsrc/common/util.qc:1689
+#: qcsrc/common/util.qc:1702
 #, c-format
 msgid "PERIOD"
 msgstr "ТОЧКА"
 
-#: qcsrc/common/util.qc:1691
+#: qcsrc/common/util.qc:1704
 #, c-format
 msgid "DIVIDE"
 msgstr "ЗНАК ДЕЛЕНИЯ"
 
-#: qcsrc/common/util.qc:1692
+#: qcsrc/common/util.qc:1705
 #, c-format
 msgid "SLASH"
 msgstr "КОСАЯ ЧЕРТА"
 
-#: qcsrc/common/util.qc:1693
+#: qcsrc/common/util.qc:1706
 #, c-format
 msgid "MULTIPLY"
 msgstr "УМНОЖЕНИЕ"
 
-#: qcsrc/common/util.qc:1694
+#: qcsrc/common/util.qc:1707
 #, c-format
 msgid "MINUS"
 msgstr "МИНУС"
 
-#: qcsrc/common/util.qc:1695
+#: qcsrc/common/util.qc:1708
 #, c-format
 msgid "PLUS"
 msgstr "ПЛЮС"
 
-#: qcsrc/common/util.qc:1697
+#: qcsrc/common/util.qc:1710
 #, c-format
 msgid "EQUALS"
 msgstr "РАВНО"
 
-#: qcsrc/common/util.qc:1702
+#: qcsrc/common/util.qc:1715
 msgid "PRINTSCREEN"
 msgstr "PRINTSCREEN"
 
-#: qcsrc/common/util.qc:1705
+#: qcsrc/common/util.qc:1718
 #, c-format
 msgid "MOUSE%d"
 msgstr "КН. МЫШИ %d"
 
-#: qcsrc/common/util.qc:1707
+#: qcsrc/common/util.qc:1720
 msgid "MWHEELUP"
 msgstr "КОЛЕСО МЫШИ ВВЕРХ"
 
-#: qcsrc/common/util.qc:1708
+#: qcsrc/common/util.qc:1721
 msgid "MWHEELDOWN"
 msgstr "КОЛЕСО МЫШИ ВНИЗ"
 
-#: qcsrc/common/util.qc:1711
+#: qcsrc/common/util.qc:1724
 #, c-format
 msgid "JOY%d"
 msgstr "JOY%d"
 
-#: qcsrc/common/util.qc:1714
+#: qcsrc/common/util.qc:1727
 #, c-format
 msgid "AUX%d"
 msgstr "AUX%d"
 
-#: qcsrc/common/util.qc:1721
+#: qcsrc/common/util.qc:1734
 #, c-format
 msgid "DPAD_UP"
 msgstr "DPAD_UP"
 
-#: qcsrc/common/util.qc:1721 qcsrc/common/util.qc:1722
-#: qcsrc/common/util.qc:1723 qcsrc/common/util.qc:1724
-#: qcsrc/common/util.qc:1725 qcsrc/common/util.qc:1726
-#: qcsrc/common/util.qc:1727 qcsrc/common/util.qc:1728
-#: qcsrc/common/util.qc:1729 qcsrc/common/util.qc:1730
-#: qcsrc/common/util.qc:1731 qcsrc/common/util.qc:1732
-#: qcsrc/common/util.qc:1733 qcsrc/common/util.qc:1734
-#: qcsrc/common/util.qc:1735 qcsrc/common/util.qc:1736
-#: qcsrc/common/util.qc:1737 qcsrc/common/util.qc:1738
-#: qcsrc/common/util.qc:1739 qcsrc/common/util.qc:1740
+#: qcsrc/common/util.qc:1734 qcsrc/common/util.qc:1735
+#: qcsrc/common/util.qc:1736 qcsrc/common/util.qc:1737
+#: qcsrc/common/util.qc:1738 qcsrc/common/util.qc:1739
+#: qcsrc/common/util.qc:1740 qcsrc/common/util.qc:1741
+#: qcsrc/common/util.qc:1742 qcsrc/common/util.qc:1743
+#: qcsrc/common/util.qc:1744 qcsrc/common/util.qc:1745
+#: qcsrc/common/util.qc:1746 qcsrc/common/util.qc:1747
+#: qcsrc/common/util.qc:1748 qcsrc/common/util.qc:1749
+#: qcsrc/common/util.qc:1750 qcsrc/common/util.qc:1751
+#: qcsrc/common/util.qc:1752 qcsrc/common/util.qc:1753
 #, c-format
 msgid "X360_%s"
 msgstr "X360_%s"
 
-#: qcsrc/common/util.qc:1722
+#: qcsrc/common/util.qc:1735
 #, c-format
 msgid "DPAD_DOWN"
 msgstr "DPAD_DOWN"
 
-#: qcsrc/common/util.qc:1723
+#: qcsrc/common/util.qc:1736
 #, c-format
 msgid "DPAD_LEFT"
 msgstr "DPAD_LEFT"
 
-#: qcsrc/common/util.qc:1724
+#: qcsrc/common/util.qc:1737
 #, c-format
 msgid "DPAD_RIGHT"
 msgstr "DPAD_RIGHT"
 
-#: qcsrc/common/util.qc:1725
+#: qcsrc/common/util.qc:1738
 #, c-format
 msgid "START"
 msgstr "START"
 
-#: qcsrc/common/util.qc:1726
+#: qcsrc/common/util.qc:1739
 #, c-format
 msgid "BACK"
 msgstr "BACK"
 
-#: qcsrc/common/util.qc:1727
+#: qcsrc/common/util.qc:1740
 #, c-format
 msgid "LEFT_THUMB"
 msgstr "LEFT_THUMB"
 
-#: qcsrc/common/util.qc:1728
+#: qcsrc/common/util.qc:1741
 #, c-format
 msgid "RIGHT_THUMB"
 msgstr "RIGHT_THUMB"
 
-#: qcsrc/common/util.qc:1729
+#: qcsrc/common/util.qc:1742
 #, c-format
 msgid "LEFT_SHOULDER"
 msgstr "LEFT_SHOULDER"
 
-#: qcsrc/common/util.qc:1730
+#: qcsrc/common/util.qc:1743
 #, c-format
 msgid "RIGHT_SHOULDER"
 msgstr "RIGHT_SHOULDER"
 
-#: qcsrc/common/util.qc:1731
+#: qcsrc/common/util.qc:1744
 #, c-format
 msgid "LEFT_TRIGGER"
 msgstr "LEFT_TRIGGER"
 
-#: qcsrc/common/util.qc:1732
+#: qcsrc/common/util.qc:1745
 #, c-format
 msgid "RIGHT_TRIGGER"
 msgstr "RIGHT_TRIGGER"
 
-#: qcsrc/common/util.qc:1733
+#: qcsrc/common/util.qc:1746
 #, c-format
 msgid "LEFT_THUMB_UP"
 msgstr "LEFT_THUMB_UP"
 
-#: qcsrc/common/util.qc:1734
+#: qcsrc/common/util.qc:1747
 #, c-format
 msgid "LEFT_THUMB_DOWN"
 msgstr "LEFT_THUMB_DOWN"
 
-#: qcsrc/common/util.qc:1735
+#: qcsrc/common/util.qc:1748
 #, c-format
 msgid "LEFT_THUMB_LEFT"
 msgstr "LEFT_THUMB_LEFT"
 
-#: qcsrc/common/util.qc:1736
+#: qcsrc/common/util.qc:1749
 #, c-format
 msgid "LEFT_THUMB_RIGHT"
 msgstr "LEFT_THUMB_RIGHT"
 
-#: qcsrc/common/util.qc:1737
+#: qcsrc/common/util.qc:1750
 #, c-format
 msgid "RIGHT_THUMB_UP"
 msgstr "RIGHT_THUMB_UP"
 
-#: qcsrc/common/util.qc:1738
+#: qcsrc/common/util.qc:1751
 #, c-format
 msgid "RIGHT_THUMB_DOWN"
 msgstr "RIGHT_THUMB_DOWN"
 
-#: qcsrc/common/util.qc:1739
+#: qcsrc/common/util.qc:1752
 #, c-format
 msgid "RIGHT_THUMB_LEFT"
 msgstr "RIGHT_THUMB_LEFT"
 
-#: qcsrc/common/util.qc:1740
+#: qcsrc/common/util.qc:1753
 #, c-format
 msgid "RIGHT_THUMB_RIGHT"
 msgstr "RIGHT_THUMB_RIGHT"
 
-#: qcsrc/common/util.qc:1750 qcsrc/common/util.qc:1751
-#: qcsrc/common/util.qc:1752 qcsrc/common/util.qc:1753
+#: qcsrc/common/util.qc:1763 qcsrc/common/util.qc:1764
+#: qcsrc/common/util.qc:1765 qcsrc/common/util.qc:1766
 #, c-format
 msgid "JOY_%s"
 msgstr "JOY_%s"
 
-#: qcsrc/common/util.qc:1750
+#: qcsrc/common/util.qc:1763
 #, c-format
 msgid "UP"
 msgstr "ВВЕРХ"
 
-#: qcsrc/common/util.qc:1751
+#: qcsrc/common/util.qc:1764
 #, c-format
 msgid "DOWN"
 msgstr "ВНИЗ"
 
-#: qcsrc/common/util.qc:1752
+#: qcsrc/common/util.qc:1765
 #, c-format
 msgid "LEFT"
 msgstr "ВЛЕВО"
 
-#: qcsrc/common/util.qc:1753
+#: qcsrc/common/util.qc:1766
 #, c-format
 msgid "RIGHT"
 msgstr "ВПРАВО"
 
-#: qcsrc/common/util.qc:1759
+#: qcsrc/common/util.qc:1772
 #, c-format
 msgid "MIDINOTE%d"
 msgstr "MIDINOTE%d"
@@ -8565,64 +8569,72 @@ msgstr "Это оружие не было связано с клавишей н�
 msgid "You have bound this weapon to: %s."
 msgstr "Вы назначили это оружие на: %s."
 
-#: qcsrc/common/weapons/all.qc:842 qcsrc/common/weapons/all.qc:843
-#: qcsrc/common/weapons/all.qc:874
+#: qcsrc/common/weapons/all.qc:849 qcsrc/common/weapons/all.qc:850
+#: qcsrc/common/weapons/all.qc:851 qcsrc/common/weapons/all.qc:852
 #, c-format
 msgid "(DPS: %.2f)"
 msgstr "(УВС: %.2f)"
 
-#: qcsrc/common/weapons/all.qc:847
-#, c-format
-msgid "It does %s damage"
-msgstr "Наносит %s урона"
-
-#: qcsrc/common/weapons/all.qc:848
-#, c-format
-msgid "It shoots %s shots doing %s damage each"
-msgstr "Оно выпускает %s выстрелов с %s урона на каждый"
-
-#: qcsrc/common/weapons/all.qc:849
-#, c-format
-msgid "The %s does %s damage"
-msgstr "%s наносит %s урона"
-
-#: qcsrc/common/weapons/all.qc:850
-#, c-format
-msgid "The %s does %s damage per second"
-msgstr "%s наносит %s урона в секунду"
-
-#: qcsrc/common/weapons/all.qc:851
-#, c-format
-msgid "The %s shoots %s shots doing %s damage each"
-msgstr "%s выпускает %s выстрелов с %s урона за каждый"
-
-#: qcsrc/common/weapons/all.qc:852
-#, c-format
-msgid "The %s shoots up to %s shots doing %s damage each"
-msgstr "%s выпускает до %s выстрелов с %s урона за каждый"
-
-#: qcsrc/common/weapons/all.qc:875 qcsrc/common/weapons/all.qc:885
-#: qcsrc/common/weapons/all.qc:906 qcsrc/common/weapons/all.qc:920
-#: qcsrc/common/weapons/all.qc:930 qcsrc/common/weapons/all.qc:947
-#: qcsrc/common/weapons/all.qc:963 qcsrc/common/weapons/all.qc:977
-#: qcsrc/common/weapons/all.qc:1001 qcsrc/common/weapons/all.qc:1013
-msgid "Default damage stats:"
-msgstr "Стандартные показатели урона:"
-
-#: qcsrc/common/weapons/all.qc:877
-#, c-format
-msgid "A direct hit does %s damage"
-msgstr "Прямое попадание наносит %s урона"
-
-#: qcsrc/common/weapons/all.qc:999
+#: qcsrc/common/weapons/all.qc:853
 #, c-format
 msgid "(total DPS: %.2f)"
 msgstr "(всего УВС: %.2f)"
 
-#: qcsrc/common/weapons/all.qc:1004
+#: qcsrc/common/weapons/all.qc:857
+#, c-format
+msgid "It does %s damage"
+msgstr "Наносит %s урона"
+
+#: qcsrc/common/weapons/all.qc:858
+#, c-format
+msgid "It shoots %s shots doing %s damage each"
+msgstr "Оно выпускает %s выстрелов с %s урона на каждый"
+
+#: qcsrc/common/weapons/all.qc:859
+#, c-format
+msgid "A direct hit does %s damage"
+msgstr "Прямое попадание наносит %s урона"
+
+#: qcsrc/common/weapons/all.qc:860
+#, c-format
+msgid "The %s does %s damage"
+msgstr "%s наносит %s урона"
+
+#: qcsrc/common/weapons/all.qc:861
+#, c-format
+msgid "The %s does %s damage per second"
+msgstr "%s наносит %s урона в секунду"
+
+#: qcsrc/common/weapons/all.qc:862
+#, c-format
+msgid "The %s shoots %s shots doing %s damage each"
+msgstr "%s выпускает %s выстрелов с %s урона за каждый"
+
+#: qcsrc/common/weapons/all.qc:863
+#, c-format
+msgid "The %s shoots up to %s shots doing %s damage each"
+msgstr "%s выпускает до %s выстрелов с %s урона за каждый"
+
+#: qcsrc/common/weapons/all.qc:864
+#, c-format
+msgid "The %s does %s damage then shoots %s shots doing %s damage each"
+msgstr ""
+"%s наносит %s урона, затем выпускает %s выстрелов, причиняющих %s урона на "
+"каждый"
+
+#: qcsrc/common/weapons/all.qc:865
 #, c-format
 msgid "The combo adds an extra %s damage"
 msgstr "Комбо-атака наносит дополнительных %s урона"
+
+#: qcsrc/common/weapons/all.qc:890 qcsrc/common/weapons/all.qc:899
+#: qcsrc/common/weapons/all.qc:919 qcsrc/common/weapons/all.qc:932
+#: qcsrc/common/weapons/all.qc:941 qcsrc/common/weapons/all.qc:957
+#: qcsrc/common/weapons/all.qc:976 qcsrc/common/weapons/all.qc:992
+#: qcsrc/common/weapons/all.qc:1005 qcsrc/common/weapons/all.qc:1026
+#: qcsrc/common/weapons/all.qc:1037
+msgid "Default damage stats:"
+msgstr "Стандартные показатели урона:"
 
 #: qcsrc/common/weapons/weapon/arc.qc:1437
 #, c-format
@@ -8790,7 +8802,7 @@ msgstr ""
 msgid "Crylink"
 msgstr "Крайлинк"
 
-#: qcsrc/common/weapons/weapon/devastator.qc:593
+#: qcsrc/common/weapons/weapon/devastator.qc:532
 #, c-format
 msgid ""
 "The %s launches a remote controlled rocket, dealing significant damage when "
@@ -8801,7 +8813,7 @@ msgstr ""
 "попадания. Если удерживать основную кнопку огня, ракетой можно управлять с "
 "помощью прицела, направляя её к врагам."
 
-#: qcsrc/common/weapons/weapon/devastator.qc:595
+#: qcsrc/common/weapons/weapon/devastator.qc:534
 msgid ""
 "The secondary fire can be used to immediately detonate rockets, allowing "
 "dealing damage to enemies even if the rocket barely missed colliding with "
@@ -8811,7 +8823,7 @@ msgstr ""
 "позволяет наносить урон врагам, даже если ракета лишь чуть-чуть не долетела "
 "до них."
 
-#: qcsrc/common/weapons/weapon/devastator.qc:596
+#: qcsrc/common/weapons/weapon/devastator.qc:535
 #, c-format
 msgid ""
 "It consumes a bunch of %s ammo for each rocket, which can end up being "
@@ -8821,7 +8833,7 @@ msgstr ""
 "закончиться, поэтому игроки часто чередуют его с другим оружием, например, с "
 "%s."
 
-#: qcsrc/common/weapons/weapon/devastator.qc:597
+#: qcsrc/common/weapons/weapon/devastator.qc:536
 #, c-format
 msgid ""
 "Due to its high damage output, the %s is one of the most commonly used "
@@ -8835,7 +8847,7 @@ msgstr ""
 "поражения часто приводит к тому, что от ракет страдаете и вы, и ваш "
 "противник."
 
-#: qcsrc/common/weapons/weapon/devastator.qc:600
+#: qcsrc/common/weapons/weapon/devastator.qc:539
 #, c-format
 msgid ""
 "Due to the ability to remotely detonate rockets, a common usage is \"rocket "
@@ -9117,7 +9129,7 @@ msgstr ""
 msgid "MachineGun"
 msgstr "Пулемёт"
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:561
+#: qcsrc/common/weapons/weapon/minelayer.qc:562
 #, c-format
 msgid ""
 "The %s places mines on the ground when fired, which detonate and damage "
@@ -9128,7 +9140,7 @@ msgstr ""
 "урон врагам, если на них наступить. В любой момент времени можно установить "
 "лишь несколько мин, и через несколько секунд они самоподорвуться."
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:563
+#: qcsrc/common/weapons/weapon/minelayer.qc:564
 msgid ""
 "Uniquely, the mines explode sooner the closer an enemy comes to them. The "
 "secondary fire can be used to detonate all mines placed by the primary fire."
@@ -9137,12 +9149,12 @@ msgstr ""
 "раньше они взрываются. Вторичный огонь можно использовать для подрыва всех "
 "мин, установленных основным огнём."
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:565
+#: qcsrc/common/weapons/weapon/minelayer.qc:566
 #, c-format
 msgid "It consumes %s ammo for each mine laid."
 msgstr "Потребляет патроны типа %s за каждую установленную мину."
 
-#: qcsrc/common/weapons/weapon/minelayer.qc:566
+#: qcsrc/common/weapons/weapon/minelayer.qc:567
 #, c-format
 msgid ""
 "The mines are not launched very far before they hit the ground, so the %s "
@@ -9287,7 +9299,7 @@ msgstr ""
 msgid "Rifle"
 msgstr "Винтовка"
 
-#: qcsrc/common/weapons/weapon/seeker.qc:634
+#: qcsrc/common/weapons/weapon/seeker.qc:768
 #, c-format
 msgid ""
 "The %s is a unique weapon, firing a \"tag\" which then launches a few homing "
@@ -9298,7 +9310,7 @@ msgstr ""
 "несколько самонаводящихся ракет при столкновении с игроком. Наведение не "
 "идеально, поэтому иногда снаряды могут попасть в объект или угол."
 
-#: qcsrc/common/weapons/weapon/seeker.qc:636
+#: qcsrc/common/weapons/weapon/seeker.qc:770
 msgid ""
 "The secondary fire launches a rapid barrage of scattered explosives that "
 "travel only a short distance."
@@ -9306,12 +9318,12 @@ msgstr ""
 "Вторичный огонь производит быстрый залп разбросанных зарядов с малой "
 "дальностью полёта."
 
-#: qcsrc/common/weapons/weapon/seeker.qc:637
+#: qcsrc/common/weapons/weapon/seeker.qc:771
 #, c-format
 msgid "It consumes %s ammo, even when the tag doesn't land."
 msgstr "Потребляет патроны типа %s, даже когда метка не попадает в цель."
 
-#: qcsrc/common/weapons/weapon/seeker.qc:638
+#: qcsrc/common/weapons/weapon/seeker.qc:772
 #, c-format
 msgid ""
 "The %s primary fire deals quite a lot of damage when a tag lands, although "
@@ -9323,7 +9335,7 @@ msgstr ""
 "ближнем бою, и иногда взрывчатые заряды могут навредить и вам самим."
 
 #: qcsrc/common/weapons/weapon/seeker.qh:50
-msgid "T.A.G. Seeker"
+msgid "Seeker"
 msgstr "Самонаводчик"
 
 #: qcsrc/common/weapons/weapon/shotgun.qc:420
@@ -9883,7 +9895,7 @@ msgstr "%d дн., %02d:%02d:%02d"
 msgid "%02d:%02d:%02d"
 msgstr "%02d:%02d:%02d"
 
-#: qcsrc/menu/item/listbox.qc:414
+#: qcsrc/menu/item/listbox.qc:410
 #, c-format
 msgid "Item %d"
 msgstr "Предмет %d"
@@ -9892,7 +9904,7 @@ msgstr "Предмет %d"
 #: qcsrc/menu/item/textslider.qc:12
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:37
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:78
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:146
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:147
 msgid "Custom"
 msgstr "Своё"
 
@@ -10171,9 +10183,9 @@ msgstr "только чтение"
 
 #: qcsrc/menu/xonotic/dialog_credits.qc:13
 #: qcsrc/menu/xonotic/dialog_monstertools.qc:37
-#: qcsrc/menu/xonotic/dialog_multiplayer_create_mutators.qc:254
+#: qcsrc/menu/xonotic/dialog_multiplayer_create_mutators.qc:266
 #: qcsrc/menu/xonotic/dialog_sandboxtools.qc:91
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:84
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:91
 #: qcsrc/menu/xonotic/dialog_singleplayer_winner.qc:14
 msgid "OK"
 msgstr "Хорошо"
@@ -10201,24 +10213,24 @@ msgstr ""
 msgid "Name:"
 msgstr "Имя:"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:59
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:61
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:58
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:55
 msgid "Name under which you will appear in the game"
 msgstr "Ваше имя для отображения в игре"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:75
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:74
 msgid "Text language:"
 msgstr "Язык меню:"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:84
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:83
 msgid "Allow player statistics to use your nickname at stats.xonotic.org?"
 msgstr "Разрешить статистике использовать ваш позывной в stats.xonotic.org?"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:90
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:89
 msgid "Undecided"
 msgstr "Спросить позже"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:92
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:91
 msgid ""
 "Player statistics are enabled by default, you can change this in the Profile "
 "menu"
@@ -10226,7 +10238,7 @@ msgstr ""
 "По умолчанию статистика игрока включена, вы можете изменить это в меню "
 "Профиля"
 
-#: qcsrc/menu/xonotic/dialog_firstrun.qc:96
+#: qcsrc/menu/xonotic/dialog_firstrun.qc:95
 msgid "Save settings"
 msgstr "Сохранить настройки"
 
@@ -10240,8 +10252,8 @@ msgstr "Добро пожаловать"
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:30
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:67
 #: qcsrc/menu/xonotic/dialog_multiplayer_join.qc:92
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:227
-#: qcsrc/menu/xonotic/dialog_welcome.qc:131
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:217
+#: qcsrc/menu/xonotic/dialog_welcome.qc:135
 msgid "Join!"
 msgstr "Присоединиться!"
 
@@ -10265,7 +10277,7 @@ msgid "Profile"
 msgstr "Профиль"
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:59
-#: qcsrc/menu/xonotic/dialog_settings.qc:22
+#: qcsrc/menu/xonotic/dialog_settings.qc:19
 msgid "Input"
 msgstr "Управление"
 
@@ -10279,7 +10291,7 @@ msgid "Quick menu"
 msgstr "Быстрое меню"
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:69
-#: qcsrc/menu/xonotic/dialog_welcome.qc:133
+#: qcsrc/menu/xonotic/dialog_welcome.qc:137
 msgid "Spectate"
 msgstr "Наблюдать"
 
@@ -10546,12 +10558,12 @@ msgid "Notification Panel"
 msgstr "Панель уведомлений"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:19
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:34
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:37
 msgid "Enable even observing"
 msgstr "Даже при наблюдении"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:20
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:35
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:38
 msgid "Enable only in Race/CTS"
 msgstr "Только в Гонке/Этапах"
 
@@ -10560,7 +10572,7 @@ msgid "Flip speed/acceleration positions"
 msgstr "Поменять местами скорость и ускорение"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:28
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:49
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:52
 msgid "Status bar"
 msgstr "Шкала состояния"
 
@@ -10577,7 +10589,7 @@ msgid "Both"
 msgstr "Оба"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:52
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:120
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:65
 msgid "Speed:"
 msgstr "Скорость:"
 
@@ -10662,14 +10674,15 @@ msgid "Enable in team games"
 msgstr "В командных режимах"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:24
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:95
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:129
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:101
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:135
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:60
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:104
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:127
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:45
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:72
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:132
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:105
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:128
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:42
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:30
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:73
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:103
 #: qcsrc/menu/xonotic/util.qc:772
 msgid "Opacity:"
 msgstr "Непрозрачность:"
@@ -10707,17 +10720,18 @@ msgstr "На север"
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:39
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:73
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:68
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:111
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:56
+#: qcsrc/menu/xonotic/mutatortab.qc:489
 msgid "Scale:"
 msgstr "Размер:"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:42
 #: qcsrc/menu/xonotic/dialog_hudpanel_radar.qc:76
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:160
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:248
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:151
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:64
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:71
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:92
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:77
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:117
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:63
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:70
 #, c-format
 msgid "%s qu"
 msgstr "%s ед"
@@ -10776,97 +10790,98 @@ msgstr "Чистый"
 msgid "Score Panel"
 msgstr "Таблица очков"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:41
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:44
 msgid "Centered on:"
 msgstr "Центрирование на:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:42
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:45
 msgid "View angle"
 msgstr "Угол обзора"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:43
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:46
 msgid "Velocity angle"
 msgstr "Быстрота угла"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:45
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:48
 msgid "Style:"
 msgstr "Стиль:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:48
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:51
 msgid "STYL^Basic"
 msgstr "Базовый"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:50
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:53
 msgid "Gradient"
 msgstr "Градиент"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:53
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:56
 msgid "Range:"
 msgstr "Диапазон:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:57
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:60
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qh:7
 msgid "Dynamic"
 msgstr "Динамический"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:61
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:64
 msgid "Strafe bar:"
 msgstr "Шкала стрейфа:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:65
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:68
 msgid "Angle indicator:"
 msgstr "Указатель угла:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:67
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:75
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:70
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:78
 msgid "Neutral:"
 msgstr "Нейтраль:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:69
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:77
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:72
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:80
 msgid "Good:"
 msgstr "Хорошо:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:71
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:79
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:74
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:82
 msgid "Overturn:"
 msgstr "Переповорот:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:119
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:122
 msgid "Switch:"
 msgstr "Переключатель:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:120
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:123
 msgid "Indicator on the angle to aim at when switching strafing direction"
 msgstr ""
 "Индикатор угла прицеливания при переключении направления стрейфа (движения в "
 "бок)"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:124
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:127
 msgid "W-turn:"
 msgstr "Разворот в три приёма:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:125
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:128
 msgid ""
 "Indicator on the angle to aim at when W-turning to rotate as fast as possible"
 msgstr ""
 "Индикатор угла, на который нужно прицелиться при развороте в три приёма, "
 "чтобы повернуться как можно быстрее"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:129
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:132
 msgid "Best angle:"
 msgstr "Лучший угол:"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:130
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:133
 msgid "Indicator on the angle to aim at for maximal acceleration"
 msgstr ""
 "Индикатор угла, на который нужно нацелиться для достижения максимального "
 "ускорения"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:165
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:168
 msgid "Demo mode"
 msgstr "Режим демо"
 
-#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:169
+#: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:172
 msgid "Reset colors"
 msgstr "Сбросить цвета"
 
@@ -10939,7 +10954,7 @@ msgid "Bind"
 msgstr "Клавиша"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:64
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:49
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:43
 msgid "Name"
 msgstr "Имя"
 
@@ -10963,42 +10978,42 @@ msgstr "Цвет шкалы патронов:"
 msgid "Weapons Panel"
 msgstr "Панель оружия"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:27
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:33
 msgid "Are you sure you want to reset your HUD to this skin?"
 msgstr "Уверены, что хотите сбросить свой игровой интерфейс на эту оболочку?"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:46
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:52
 msgid "HUD skins"
 msgstr "Темы интерфейса"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:49
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:55
 #: qcsrc/menu/xonotic/dialog_media_demo.qc:41
 #: qcsrc/menu/xonotic/dialog_media_guide.qc:34
 #: qcsrc/menu/xonotic/dialog_media_musicplayer.qc:24
 #: qcsrc/menu/xonotic/dialog_media_screenshot.qc:30
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:167
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:171
 #: qcsrc/menu/xonotic/dialog_multiplayer_join.qc:35
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:32
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:39
 msgid "Filter:"
 msgstr "Фильтр:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:57
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:63
 #: qcsrc/menu/xonotic/dialog_media_demo.qc:48
 #: qcsrc/menu/xonotic/dialog_media_screenshot.qc:40
 #: qcsrc/menu/xonotic/dialog_multiplayer_join.qc:58
 msgid "Refresh"
 msgstr "Обновить"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:60
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:66
 #: qcsrc/menu/xonotic/dialog_settings_user.qc:27
 msgid "Set skin"
 msgstr "Применить тему"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:64
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:70
 msgid "Save current skin"
 msgstr "Сохранить текущую тему"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:65
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:71
 msgid ""
 "Note: HUD skins are saved in the data/data/ directory and can be manually "
 "renamed/deleted from there"
@@ -11006,79 +11021,79 @@ msgstr ""
 "Примечание: оболочки игрового интерфейса сохраняются в каталоге data/data/ и "
 "могут быть переименованы или удалены оттуда вручную"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:73
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:79
 msgid "Panel background defaults:"
 msgstr "Общие настройки фона панелей:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:75 qcsrc/menu/xonotic/util.qc:745
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:81 qcsrc/menu/xonotic/util.qc:745
 msgid "Background:"
 msgstr "Фон:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:88 qcsrc/menu/xonotic/util.qc:763
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:94 qcsrc/menu/xonotic/util.qc:763
 msgid "Border size:"
 msgstr "Ширина краёв:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:100
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:134
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:106
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:140
 #: qcsrc/menu/xonotic/util.qc:780
 msgid "Team color:"
 msgstr "Цвет команды:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:108
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:114
 #: qcsrc/menu/xonotic/util.qc:791
 msgid "Test team color in configure mode"
 msgstr "Применить цвет команды для проверки"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:111
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:117
 #: qcsrc/menu/xonotic/util.qc:794
 msgid "Padding:"
 msgstr "Отступ:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:115
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:121
 msgid "HUD Dock:"
 msgstr "Область интерфейса:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:117
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:123
 msgid "DOCK^Disabled"
 msgstr "Отключено"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:118
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:124
 msgid "DOCK^Small"
 msgstr "Малая"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:119
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:125
 msgid "DOCK^Medium"
 msgstr "Средняя"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:120
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:126
 msgid "DOCK^Large"
 msgstr "Большая"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:141
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:147
 msgid "Grid settings:"
 msgstr "Настройки сетки:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:142
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:148
 msgid "Snap panels to grid"
 msgstr "Привязывать панели к сетке"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:145
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:151
 msgid "Grid size:"
 msgstr "Шаг сетки:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:147
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:153
 msgid "X:"
 msgstr "X:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:153
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:159
 msgid "Y:"
 msgstr "Y:"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:162
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:168
 msgid "Center line"
 msgstr "Линия центра"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:163
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:169
 #, c-format
 msgid ""
 "Show a vertical centerline to help align panels. It's possible to show more "
@@ -11087,7 +11102,7 @@ msgstr ""
 "Показать вертикальную линию центра для упрощения выравнивания панелей. Можно "
 "показать больше вертикальных линий, изменив %s через консоль"
 
-#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:166
+#: qcsrc/menu/xonotic/dialog_hudsetup_exit.qc:172
 msgid "Exit setup"
 msgstr "Выйти из настроек"
 
@@ -11158,7 +11173,7 @@ msgid "Timing a demo will disconnect you from the current match."
 msgstr "Тест производительности демки отсоединит вас от текущего матча."
 
 #: qcsrc/menu/xonotic/dialog_media_guide.qc:33
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:169
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:173
 msgid ""
 "Click here or CTRL+F to provide a keyword to narrow down the list; CTRL+DEL "
 "to clear; ENTER when done."
@@ -11226,19 +11241,19 @@ msgstr "Автоснимок таблицы результатов"
 msgid "Open in the viewer"
 msgstr "Открыть в обозревателе"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:139
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:141
 msgid "Reset"
 msgstr "Сброс"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:144
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:146
 msgid "Previous"
 msgstr "Предыдущий"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:147
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:149
 msgid "Next"
 msgstr "Следующий"
 
-#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:152
+#: qcsrc/menu/xonotic/dialog_media_screenshot_viewer.qc:154
 msgid "Slide show"
 msgstr "Слайд-шоу"
 
@@ -11306,8 +11321,9 @@ msgstr ""
 "Играть в Интернете, с друзьями по локальной сети или изменить настройки "
 "игроков"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:38
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:113
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:37
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:119
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:44
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:69
 #: qcsrc/menu/xonotic/skinlist.qc:87 qcsrc/menu/xonotic/util.qc:748
 #: qcsrc/menu/xonotic/util.qc:760 qcsrc/menu/xonotic/util.qc:765
@@ -11316,60 +11332,60 @@ msgstr ""
 msgid "Default"
 msgstr "Стандартно"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:40
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:62
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:39
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:65
 msgid "Unlimited"
 msgstr "Бесконечно"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:87
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:93
 msgid "Gametype"
 msgstr "Режим игры"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:93
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:99
 msgid "Show all"
 msgstr "Показать все"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:94
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:100
 msgid "Show all available gametypes"
 msgstr "Показать все доступные режимы игры"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:96
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:102
 msgid "Time limit:"
 msgstr "Предел времени:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:98
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:104
 msgid "Time limit in minutes that when hit, will end the match"
 msgstr "Ограничение времени в минутах, по истечении которого матч закончится"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:100
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:106
 msgid "TIMLIM^Default"
 msgstr "Стандартно"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:104
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:110
 msgid "TIMLIM^Infinite"
 msgstr "Бесконечно"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:111
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:117
 msgid "Teams:"
 msgstr "Команды:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:114
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:120
 msgid "2 teams"
 msgstr "2 команды"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:115
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:121
 msgid "3 teams"
 msgstr "3 команды"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:116
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:122
 msgid "4 teams"
 msgstr "4 команды"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:119
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:125
 msgid "Player slots:"
 msgstr "Места для игроков:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:121
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:127
 msgid ""
 "The maximum number of players or bots that can be connected to your server "
 "at once"
@@ -11377,121 +11393,121 @@ msgstr ""
 "Максимальное число игроков или ботов, которые могут одновременно "
 "подключиться к вашему серверу"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:123
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:129
 msgid "Number of bots:"
 msgstr "Число ботов:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:127
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:132
 msgid "Number of bots on your server"
 msgstr "Число ботов на вашем сервере"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:131
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:135
 msgid "Bot skill:"
 msgstr "Уровень ботов:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:134
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:138
 msgid "Specify how experienced the bots will be"
 msgstr "Укажите насколько искусными должны быть боты"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:135
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:139
 msgid "Botlike"
 msgstr "Ботоподобный"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:136
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:140
 msgid "Beginner"
 msgstr "Новичок"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:137
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:141
 msgid "You will win"
 msgstr "Легко победить"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:138
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:142
 msgid "You can win"
 msgstr "Можно победить"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:139
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:143
 msgid "You might win"
 msgstr "Трудно победить"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:140
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:144
 msgid "Advanced"
 msgstr "Продвинутый"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:141
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:145
 msgid "Expert"
 msgstr "Опытный"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:142
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:146
 msgid "Pro"
 msgstr "Профессионал"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:143
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:147
 msgid "Assassin"
 msgstr "Убийца"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:144
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:148
 msgid "Unhuman"
 msgstr "Сверхбот"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:145
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:149
 msgid "Godlike"
 msgstr "Богоподобный"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:150
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:154
 msgid "Bots against humans"
 msgstr "Боты против людей"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:151
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:155
 msgid ""
 "Force humans to play on the same team against an equal-sized team of bots"
 msgstr ""
 "Заставить людей играть в одной команде против команды ботов равного размера"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:159
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:163
 msgid "Maplist"
 msgstr "Список арен"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:178
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:182
 msgid "Add shown"
 msgstr "Выбрать показанные"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:179
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:183
 msgid "Add the maps shown in the list to your selection"
 msgstr "Выбрать арены, показываемые в вашем списке"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:182
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:186
 msgid "Remove shown"
 msgstr "Удалить показанные"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:183
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:187
 msgid "Remove the maps shown in the list from your selection"
 msgstr "Удалить все арены, показываемые в вашем списке"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:188
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:192
 msgid "Add all"
 msgstr "Выбрать все"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:189
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:193
 msgid "Add every available map to your selection"
 msgstr "Выбрать каждую доступную арену"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:192
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:196
 msgid "Remove all"
 msgstr "Убрать все"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:193
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:197
 msgid "Remove all the maps from your selection"
 msgstr "Удалить все арены из вашего выбора"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:201
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:205
 msgid "Mutators..."
 msgstr "Мутаторы…"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:202
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:206
 msgid "Mutators and weapon arenas"
 msgstr "Мутаторы и арены оружия"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:212
+#: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:216
 msgid "Start multiplayer!"
 msgstr "Начать игру по сети!"
 
@@ -11508,7 +11524,7 @@ msgid "Gametypes:"
 msgstr "Режимы игры:"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create_mapinfo.qc:86
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:220
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:210
 msgid "Close"
 msgstr "Закрыть"
 
@@ -11528,7 +11544,7 @@ msgstr "Мутаторы игрового процесса:"
 msgid "Weapon & item mutators:"
 msgstr "Мутаторы оружия и предметов:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_create_mutators.qh:96
+#: qcsrc/menu/xonotic/dialog_multiplayer_create_mutators.qh:97
 #: qcsrc/menu/xonotic/guide/guide.qh:20
 msgid "Mutators"
 msgstr "Мутаторы"
@@ -11588,89 +11604,88 @@ msgstr "Сведения…"
 msgid "Show more information about the currently highlighted server"
 msgstr "Показать больше сведений о выбранном сервере"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:93
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:105
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:94
 msgid "No Terms of Service specified"
 msgstr "Условия использования не указаны"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:144
-#: qcsrc/menu/xonotic/serverlist.qc:1056
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:134
+#: qcsrc/menu/xonotic/serverlist.qc:1069
 msgid "MOD^Default"
 msgstr "Стандартный"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:141
 #, c-format
 msgid "%d modified"
 msgstr "%d изменено"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:141
 msgid "Official"
 msgstr "Официальные"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:159
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:149
 msgid "N/A (auth library missing, can't connect)"
 msgstr "Н/Д (нельзя подключиться, библиотека авторизации не найдена)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:161
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:151
 msgid "N/A (auth library missing)"
 msgstr "Н/Д (библиотека авторизации не найдена)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:167
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:157
 msgid "Not supported (can't connect)"
 msgstr "Не поддерживается (нельзя подключиться)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:169
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:159
 msgid "Not supported (won't encrypt)"
 msgstr "Не поддерживается (не шифруется)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:173
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:163
 msgid "Supported (will encrypt)"
 msgstr "Поддерживается (шифруется)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:175
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:165
 msgid "Supported (won't encrypt)"
 msgstr "Поддерживается (не шифруется)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:179
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:169
 msgid "Requested (will encrypt)"
 msgstr "Запрошено (будет шифровано)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:181
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:171
 msgid "Requested (won't encrypt)"
 msgstr "Запрошено (не будет шифровано)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:185
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:175
 msgid "Required (can't connect)"
 msgstr "Требуется (не могу подключиться)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:187
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:177
 msgid "Required (will encrypt)"
 msgstr "Требуется (будет шифровано)"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:191
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:181
 msgid "Use the `crypto_aeslevel` cvar to change your preferences"
 msgstr "Используйте переменную «crypto_aeslevel» для изменения ваших настроек"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
-#: qcsrc/menu/xonotic/serverlist.qc:1060
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:193
+#: qcsrc/menu/xonotic/serverlist.qc:1073
 msgid "custom stats server"
 msgstr "пользовательский сервер статистики"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
-#: qcsrc/menu/xonotic/serverlist.qc:1060
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:193
+#: qcsrc/menu/xonotic/serverlist.qc:1073
 msgid "stats disabled"
 msgstr "статистика отключена"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
-#: qcsrc/menu/xonotic/serverlist.qc:1060
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:193
+#: qcsrc/menu/xonotic/serverlist.qc:1073
 msgid "stats enabled"
 msgstr "статистика включена"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:213
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:203
 msgid "Status"
 msgstr "Состояние"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:214
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfo.qc:204
 #: qcsrc/menu/xonotic/dialog_termsofservice.qh:11
 msgid "Terms of Service"
 msgstr "Условия использования"
@@ -11724,44 +11739,52 @@ msgstr "Ключ:"
 msgid "Stats:"
 msgstr "Статистика:"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:37
+#: qcsrc/menu/xonotic/dialog_multiplayer_join_termsofservice.qc:36
+#: qcsrc/menu/xonotic/dialog_termsofservice.qc:40
+msgid "Error reading terms of service"
+msgstr "Ошибка при чтении условий предоставления услуг"
+
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:21
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:37
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:26
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:23
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:20
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:26
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:35
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:71
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:26
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:25
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:22
 msgid "Apply immediately"
 msgstr "Применить немедленно"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:78
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:72
 msgid "Model"
 msgstr "Модель"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:97
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:108
 msgid "Glowing color"
 msgstr "Цвет свечения"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:107
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:118
 msgid "Detail color"
 msgstr "Цвет деталей"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:122
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:133
 msgid "Statistics"
 msgstr "Статистика"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:126
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:137
 msgid "Allow player statistics to track your client"
 msgstr "Разрешить статистике отслеживать ваш клиент"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:130
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:141
 msgid "Allow player statistics to use your nickname"
 msgstr "Разрешить статистике использовать ваш позывной"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:135
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:146
 msgid "Allow player statistics to rank you in leaderboards"
 msgstr "Разрешить статистике размещать вас в списке лидеров"
 
-#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:160
+#: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:171
 msgid "Select language..."
 msgstr "Выберите язык..."
 
@@ -11850,6 +11873,8 @@ msgid "Set physics:"
 msgstr "Установить физику:"
 
 #: qcsrc/menu/xonotic/dialog_sandboxtools.qc:69
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:78
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qh:7
 msgid "Static"
 msgstr "Статический"
 
@@ -11897,27 +11922,23 @@ msgstr "* — объект перед вами"
 msgid "Sandbox Tools"
 msgstr "Инструменты песочницы"
 
+#: qcsrc/menu/xonotic/dialog_settings.qc:16
+msgid "Graphics"
+msgstr "Графика"
+
 #: qcsrc/menu/xonotic/dialog_settings.qc:17
-msgid "Video"
-msgstr "Видео"
+msgid "Game"
+msgstr "Игра"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:18
-msgid "Effects"
-msgstr "Эффекты"
-
-#: qcsrc/menu/xonotic/dialog_settings.qc:19
+#: qcsrc/menu/xonotic/dialog_settings.qc:20
 msgid "Audio"
 msgstr "Звук"
 
 #: qcsrc/menu/xonotic/dialog_settings.qc:21
-msgid "Game"
-msgstr "Игра"
-
-#: qcsrc/menu/xonotic/dialog_settings.qc:23
 msgid "User"
 msgstr "Пользователь"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:24 qcsrc/menu/xonotic/keybinder.qc:168
+#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:164
 msgid "Misc"
 msgstr "Разное"
 
@@ -11926,217 +11947,225 @@ msgid "Change the game settings"
 msgstr "Изменить настройки игры"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:29
+msgid "Volume"
+msgstr "Громкость"
+
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:32
 msgid "Master:"
 msgstr "Общий:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:36
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:39
 msgid "Music:"
 msgstr "Музыка:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:44
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:47
 msgid "VOL^Ambient:"
 msgstr "Окружение:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:51
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:54
 msgid "Info:"
 msgstr "Информация:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:58
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:61
 msgid "Items:"
 msgstr "Предметы:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:65
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:68
 msgid "Pain:"
 msgstr "Крики боли:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:72
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:75
 msgid "Player:"
 msgstr "Игрок:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:79
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:82
 msgid "Shots:"
 msgstr "Выстрелы:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:86
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:89
 msgid "Voice:"
 msgstr "Комментатор:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:94
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:97
 msgid "Weapons:"
 msgstr "Оружие:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:99
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:102
 msgid "New style sound attenuation"
 msgstr "Новый стиль ослабления звука"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:102
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:105
 msgid "Mute sounds when not active"
 msgstr "Отключать звук при свёрнутом окне"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:105
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:108
+msgid "Sound Settings"
+msgstr "Настройки звука"
+
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:110
 msgid "Frequency:"
 msgstr "Частота:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:107
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:112
 msgid "Sound output frequency"
 msgstr "Частота дискретизации вывода звука"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:108
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:113
 msgid "8 kHz"
 msgstr "8 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:109
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:114
 msgid "11.025 kHz"
 msgstr "11,025 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:110
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:115
 msgid "16 kHz"
 msgstr "16 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:111
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:116
 msgid "22.05 kHz"
 msgstr "22,05 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:112
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:117
 msgid "24 kHz"
 msgstr "24 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:113
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:118
 msgid "32 kHz"
 msgstr "32 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:114
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:119
 msgid "44.1 kHz"
 msgstr "44,1 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:115
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:120
 msgid "48 kHz"
 msgstr "48 кГц"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:119
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:124
 msgid "Channels:"
 msgstr "Каналы:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:121
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:126
 msgid "Number of channels for the sound output"
 msgstr "Число каналов для вывода звука"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:122
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:127
 msgid "Mono"
 msgstr "Моно"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:123
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:128
 msgid "Stereo"
 msgstr "Стерео"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:124
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:129
 msgid "2.1"
 msgstr "2.1"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:125
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:130
 msgid "4"
 msgstr "4"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:126
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:131
 msgid "5"
 msgstr "5"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:127
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:132
 msgid "5.1"
 msgstr "5.1"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:128
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:133
 msgid "6.1"
 msgstr "6.1"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:129
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:134
 msgid "7.1"
 msgstr "7.1"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:134
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:139
 msgid "Swap stereo output channels"
 msgstr "Поменять местами каналы стерео"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:135
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:140
 msgid "Swap left/right channels"
 msgstr "Поменять местами правый и левый каналы"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:138
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:143
 msgid "Headphone-friendly mode"
 msgstr "Режим для наушников"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:139
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:144
 msgid ""
 "Blend the left and right channels slightly to decrease stereo separation a "
 "bit"
 msgstr ""
 "Лёгкое смешение левого и правого канала с целью сглаживания разделения стерео"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:144
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:149
 msgid "Play a hit indicator sound when your shot hits an enemy"
 msgstr "Играть звук оповещения, когда выстрел достигает противника"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:148
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:153
 msgid "SND^Fixed"
 msgstr "Одинаковый тон"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:151
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:156
 msgid "Decrease pitch with more damage"
 msgstr "Уменьшать высоту тона звука при большем уроне"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:151
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:156
 msgid "Decreasing"
 msgstr "Понижать тон"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:154
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:159
 msgid "Increase pitch with more damage"
 msgstr "Увеличивать высоту тона звука при большем уроне"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:154
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:159
 msgid "Increasing"
 msgstr "Повышать тон"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:160
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:165
 msgid "Menu sounds"
 msgstr "Звуки меню"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:161
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:166
 msgid "Play sounds when clicking menu items"
 msgstr "Проигрывать звуки при нажатиях в меню"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:162
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:167
 msgid "Focus sounds"
 msgstr "Звуки при фокусе"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:163
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:168
 msgid "Play sounds when hovering over menu items too"
 msgstr "Проигрывать звуки и при наведении курсора на пункты меню"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:167
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:172
 msgid "Time announcer:"
 msgstr "Анонсы времени:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:170
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:175
 msgid "WRN^Disabled"
 msgstr "Отключено"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:172
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:177
 msgid "WRN^Both"
 msgstr "1 и 5 минут"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:175
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:180
 msgid "Automatic taunts:"
 msgstr "Автонасмешки:"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:177
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:182
 msgid "Automatically taunt enemies after fragging them"
 msgstr "Автоматически насмехаться над противниками после фрага"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:179
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:184
 msgid "Sometimes"
 msgstr "Редко"
 
-#: qcsrc/menu/xonotic/dialog_settings_audio.qc:180
+#: qcsrc/menu/xonotic/dialog_settings_audio.qc:185
 msgid "Often"
 msgstr "Часто"
 
@@ -12147,385 +12176,6 @@ msgstr "Вы действительно хотите сбросить все п�
 #: qcsrc/menu/xonotic/dialog_settings_bindings_reset.qh:6
 msgid "Reset key bindings"
 msgstr "Сбросить привязки клавиш"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:41
-msgid "Quality preset:"
-msgstr "Предустановка:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:43
-msgid "PRE^Low"
-msgstr "Низкая"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:45
-msgid "PRE^Medium"
-msgstr "Средняя"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:47
-msgid "PRE^Normal"
-msgstr "Обычная"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:49
-msgid "PRE^High"
-msgstr "Высокая"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:51
-msgid "PRE^Ultra"
-msgstr "Чрезмерная"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:55
-msgid "Geometry detail:"
-msgstr "Качество геометрии:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:57
-msgid "Change the smoothness of the curves on the map"
-msgstr "Меняет плавность кривых на арене"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:58
-msgid "DET^Lowest"
-msgstr "Низшее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:59
-msgid "DET^Low"
-msgstr "Низкое"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:60
-msgid "DET^Normal"
-msgstr "Приемлемое"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:61
-msgid "DET^Good"
-msgstr "Хорошее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:62
-msgid "DET^Best"
-msgstr "Лучшее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:63
-msgid "DET^Insane"
-msgstr "Безумное"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:67
-msgid "Player detail:"
-msgstr "Детализация игроков:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:69
-msgid "PDET^Low"
-msgstr "Низкая"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:70
-msgid "PDET^Medium"
-msgstr "Средняя"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:71
-msgid "PDET^Normal"
-msgstr "Нормальная"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:72
-msgid "PDET^Good"
-msgstr "Хорошая"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:73
-msgid "PDET^Best"
-msgstr "Лучшая"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:77
-msgid "Texture resolution:"
-msgstr "Разрешение текстур:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:80
-msgid "RES^Lowest"
-msgstr "Низшее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:81
-msgid "RES^Very low"
-msgstr "Очень низкое"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:82
-msgid "RES^Low"
-msgstr "Низкое"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:83
-msgid "RES^Normal"
-msgstr "Обычное"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:84
-msgid "RES^Good"
-msgstr "Хорошее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:85
-msgid "RES^Best"
-msgstr "Лучшее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:91
-msgid "Texture compression:"
-msgstr "Сжатие текстур:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:97
-msgid "TCOMP^Fast"
-msgstr "Быстрое"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:98
-msgid "TCOMP^Good"
-msgstr "Хорошее"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:99
-msgid "TCOMP^None"
-msgstr "Нет"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:108
-msgid "Disable sky for performance and visibility"
-msgstr "Отключить небо для улучшения производительности и видимости"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:108
-msgid "Show sky"
-msgstr "Показывать небо"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:110
-msgid "Use lightmaps"
-msgstr "Карты освещённости"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:111
-msgid ""
-"Use high resolution lightmaps, which will look pretty but use up some extra "
-"video memory"
-msgstr ""
-"Использовать карты освещения высокого разрешения. Они выглядят красиво, но "
-"потребляют больше видеопамяти"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:113
-msgid "Deluxe mapping"
-msgstr "Попиксельное освещение"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:114
-msgid "Use per-pixel lighting effects"
-msgstr "Использовать эффекты попиксельного освещения"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:118
-msgid "Gloss"
-msgstr "Блеск"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:119
-msgid "Enable the use of glossmaps on textures supporting them"
-msgstr "Включить использование карт глянца на поддерживающих их текстурах"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:125
-msgid "Offset mapping"
-msgstr "Параллакс-маппинг"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:126
-msgid ""
-"Offset mapping effect that will make textures with bumpmaps appear like they "
-"\"pop out\" of the flat 2D surface"
-msgstr ""
-"Эффект рельефного текстурирования, делает двухмерные текстуры трёхмерными"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:129
-msgid "Relief mapping"
-msgstr "Рельефные текстуры"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:130
-msgid ""
-"Higher quality offset mapping, which also has a huge impact on performance"
-msgstr ""
-"Более высокое качество рельефного текстурирования, заметно влияет на "
-"производительность"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:135
-msgid "Reflections:"
-msgstr "Отражения:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:136
-msgid ""
-"Reflection and refraction quality, has a huge impact on performance on maps "
-"with reflecting surfaces"
-msgstr ""
-"Качество отражения и преломления, снижающее производительность на аренах с "
-"зеркальными поверхностями"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:140
-msgid "Resolution of reflections/refractions"
-msgstr "Качество отражений/преломлений"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:141
-msgid "Blurred"
-msgstr "Размытые"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:142
-msgid "REFL^Good"
-msgstr "Хорошие"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:143
-msgid "Sharp"
-msgstr "Резкие"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:149
-msgid "Decals"
-msgstr "Следы"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:150
-msgid "Enable decals (bullet holes and blood)"
-msgstr "Включить следы (дыры от пуль и кровь)"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:151
-msgid "Decals on models"
-msgstr "Следы на моделях"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:155
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:244
-msgid "Distance:"
-msgstr "Дальность:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:159
-msgid "Decals further away than this will not be drawn"
-msgstr "Следы не будут рисоваться дальше"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:168
-msgid "Time in seconds before decals fade away"
-msgstr "Время до исчезновения следов в секундах"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:173
-msgid "Damage effects:"
-msgstr "Эффекты урона:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:175
-msgid "DMGFX^Disabled"
-msgstr "Отключено"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:176
-msgid "Skeletal"
-msgstr "Скелетные"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:177
-msgid "DMGFX^All"
-msgstr "Все"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:181
-msgid "Realtime dynamic lights"
-msgstr "Реальное динамическое освещение"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:182
-msgid ""
-"Temporary realtime light sources such as explosions, rockets and powerups"
-msgstr ""
-"Временные источники света в реальном времени, такие как взрывы, ракеты и "
-"усилители"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:184
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:190
-msgid "Shadows"
-msgstr "Тени"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:185
-msgid "Shadows cast by realtime dynamic lights"
-msgstr "Тени, отбрасываемые динамическим освещением в реальном времени"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:188
-msgid "Realtime world lights"
-msgstr "Освещение мира в реальном времени"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:189
-msgid ""
-"Realtime light sources included in certain maps. May have a big impact on "
-"performance."
-msgstr ""
-"Источники света в реальном времени, имеющиеся на определённых ареназ. Может "
-"заметно сказаться на быстродействии."
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:191
-msgid "Shadows cast by realtime world lights"
-msgstr "Тени, отбрасываемые мировыми источниками света в реальном времени"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:195
-msgid "Use normal maps"
-msgstr "Использовать карты нормалей"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:196
-msgid ""
-"Directional shading of certain textures to simulate interaction of realtime "
-"light with a bumpy surface"
-msgstr ""
-"Направленное затенение определённых текстур для имитации взаимодействия "
-"света в реальном времени с неровной поверхностью"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:199
-msgid "Soft shadows"
-msgstr "Мягкие тени"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:202
-msgid "Corona brightness:"
-msgstr "Яркость корон:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:204
-msgid "Flare effects around certain lights"
-msgstr "Эффекты бликов вокруг определённых источников света"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:207
-msgid "Fade coronas according to visibility"
-msgstr "Плавно скрывать короны по степени видимости"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:208
-msgid "Corona fading using occlusion queries"
-msgstr "Затухание короны с использованием запросов окклюзии"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:212
-msgid "Bloom"
-msgstr "Свечение"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:213
-msgid ""
-"Enable bloom effect, which brightens the neighboring pixels of very bright "
-"pixels. Has a big impact on performance."
-msgstr ""
-"Включить эффект свечения, увеличивающий яркость пикселей рядом с очень "
-"яркими пикселями. Сильно снижает производительность."
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:214
-msgid "Extra postprocessing effects"
-msgstr "Дополнительные пост-эффекты"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:215
-msgid ""
-"Enables special postprocessing effects for when damaged or under water or "
-"using a powerup"
-msgstr ""
-"Включить специальные эффекты пост-обработки при получении урона, под водой и "
-"при использовании усилителя"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:221
-msgid "Motion blur strength - 0.4 recommended"
-msgstr "Сила размытия при движении — желательно 0,4"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:222
-msgid "Motion blur:"
-msgstr "Размытие в движении:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:229
-msgid "Particles"
-msgstr "Частицы"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:230
-msgid "Spawnpoint effects"
-msgstr "Эффекты точек возрождения"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:231
-msgid "Particle effects at all spawn points and whenever a player spawns"
-msgstr "Эффекты частиц во всех точках возрождения и при появлении игрока"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:236
-msgid "Quality:"
-msgstr "Качество:"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:239
-msgid ""
-"Multiplier for number of particles. Less means less particles, which in turn "
-"gives for better performance"
-msgstr ""
-"Множитель количества частиц. Чем ниже значение, тем меньше частиц, что в "
-"свою очередь даёт лучшую производительность"
-
-#: qcsrc/menu/xonotic/dialog_settings_effects.qc:247
-msgid "Particles further away than this will not be drawn"
-msgstr "Частицы не будут рисоваться дальше этого значения"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:27
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qh:7
@@ -12545,8 +12195,8 @@ msgstr ""
 "оружия"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:52
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:94
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:117
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:95
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:118
 msgid "Size:"
 msgstr "Размер:"
 
@@ -12554,47 +12204,47 @@ msgstr "Размер:"
 msgid "By health"
 msgstr "От здоровья"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:89
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:90
 msgid "Use rings to indicate weapon status"
 msgstr "Отображать состояние оружия в кольце"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:113
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:114
 msgid "Enable center crosshair dot"
 msgstr "Точка посередине"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:140
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:141
 msgid "Use normal color"
 msgstr "Использовать обычный цвет"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:156
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:158
 msgid "Smooth effects of crosshairs"
 msgstr "Эффекты анимации для прицела"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:159
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:161
 msgid "Perform hit tests for the crosshair"
 msgstr "Выполнять проверку на попадание для прицела"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:163
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:165
 msgid "Blur if obstructed by an obstacle"
 msgstr "Размывать, если мешает препятствие"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:168
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:170
 msgid "Blur if obstructed by a teammate"
 msgstr "Размывать, если мешает союзник"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:173
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:175
 msgid "Shrink if obstructed by a teammate"
 msgstr "Сжимать, если мешает союзник"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:177
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:179
 msgid "Animate crosshair when hitting an enemy"
 msgstr "Анимировать прицел при попадании по врагу"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:180
+#: qcsrc/menu/xonotic/dialog_settings_game_crosshair.qc:182
 msgid "Animate crosshair when picking up an item"
 msgstr "Анимировать прицел при подборе предмета"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:43
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:40
 msgid "Scoreboard"
 msgstr "Таблица результатов"
 
@@ -12624,103 +12274,45 @@ msgstr ""
 "счёта"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:66
-msgid "Waypoints"
-msgstr "Ориентиры"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:68
-msgid "Display waypoint markers for objectives on the map"
-msgstr "Отображать маршруты до целей на арене"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:69
-msgid "Show various gametype specific waypoints"
-msgstr "Показывать специфические для режима игры ориентиры"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:79
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:139
-msgid "Font size:"
-msgstr "Размер шрифта:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:87
-msgid "Edge offset:"
-msgstr "Отступы:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:97
-msgid "Fade when near the crosshair"
-msgstr "Плавно скрывать вблизи прицела"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:102
-msgid "Display names instead of icons"
-msgstr "Показывать названия вместо значков"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:108
 msgid "Damage"
 msgstr "Урон"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:110
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:68
 msgid "Overlay:"
 msgstr "Оверлей:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:118
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:76
 msgid "Fade rate:"
 msgstr "Частота скрытия:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:126
-msgid "Player Names"
-msgstr "Имена игроков"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:128
-msgid "Show names above players"
-msgstr "Показывать имена над игроками"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:147
-msgid "Max distance:"
-msgstr "Дальность:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:156
-msgid "Decolorize:"
-msgstr "Обесцвечивание:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:161
-#: qcsrc/menu/xonotic/keybinder.qc:162
-msgid "Teamplay"
-msgstr "Команды"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:170
-msgid "Only when near crosshair"
-msgstr "Только в области прицела"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:175
-msgid "Display health and armor"
-msgstr "Показывать здоровье и броню"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:181
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:85
 #: qcsrc/menu/xonotic/dialog_settings_game_messages.qc:79
 #: qcsrc/menu/xonotic/dialog_settings_input.qc:154
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:66
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:69
 msgid "Other"
 msgstr "Прочее"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:183
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:87
 msgid "Speed unit:"
 msgstr "Единица скорости:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:192
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:96
 msgid "Damage overlay:"
 msgstr "Индикатор урона:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:199
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:103
 msgid "Dynamic HUD"
 msgstr "Динамический интерфейс"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:200
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:104
 msgid "HUD moves around following player's movement"
 msgstr "Интерфейс покачивается в зависимости от движений игрока"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:201
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:105
 msgid "Shake the HUD when hurt"
 msgstr "Содрогание интерфейса при получении урона"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:204
+#: qcsrc/menu/xonotic/dialog_settings_game_hud.qc:108
 #: qcsrc/menu/xonotic/dialog_settings_game_hudconfirm.qh:6
 msgid "Enter HUD editor"
 msgstr "Открыть редактор интерфейса"
@@ -12893,7 +12485,7 @@ msgstr "Игроки"
 msgid "Force player colors to mine:"
 msgstr "Применять мои цвета:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:57
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:56
 msgid ""
 "Warning: if enabled in team games your team's color may be the same as the "
 "enemy team's"
@@ -12901,43 +12493,43 @@ msgstr ""
 "Внимание: если включено в командных играх, цвет вашей команды может "
 "совпадать с цветом команды противника"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:60
-msgid "Except in team games"
-msgstr "Исключая командные игры"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:61
-msgid "Only in Duel"
-msgstr "Только в дуэли"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:62
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:63
 msgid "Only in team games"
 msgstr "Только в командных играх"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:63
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:64
+msgid "Except in team games"
+msgstr "Исключая командные игры"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:67
+msgid "Only in Duel"
+msgstr "Только в дуэли"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:68
 msgid "In team games and Duel"
 msgstr "В командных играх и дуэлях"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:67
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:70
 msgid "Body fading:"
 msgstr "Затемнять убитых:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:71
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:74
 msgid "Gibs:"
 msgstr "Ошмётки:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:74
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:77
 msgid "GIBS^None"
 msgstr "Нет"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:75
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:78
 msgid "GIBS^Few"
 msgstr "Мало"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:76
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:79
 msgid "GIBS^Many"
 msgstr "Много"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:77
+#: qcsrc/menu/xonotic/dialog_settings_game_model.qc:80
 msgid "GIBS^Lots"
 msgstr "Тонны"
 
@@ -12949,135 +12541,74 @@ msgstr "Модели"
 msgid "Customize how players and items are displayed in game"
 msgstr "Настроить, как игроки и предметы будут отображены"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:25
-msgid "Perspective"
-msgstr "Перспектива"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:24
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qh:7
+msgid "Waypoints"
+msgstr "Ориентиры"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:28
-msgid "Field of view:"
-msgstr "Угол обзора:"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:26
+msgid "Display waypoint markers for objectives on the map"
+msgstr "Отображать маршруты до целей на арене"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:30
-msgid "Field of vision in degrees"
-msgstr "Угол обзора в градусах"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:27
+msgid "Show various gametype specific waypoints"
+msgstr "Показывать специфические для режима игры ориентиры"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:34
-msgid "1st person perspective"
-msgstr "Вид от первого лица"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:37
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:80
+msgid "Font size:"
+msgstr "Размер шрифта:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:37
-msgid "Slide to third person upon death"
-msgstr "Переходить в режим третьего лица при смерти"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:45
+msgid "Edge offset:"
+msgstr "Отступы:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:41
-msgid "Smooth the view when landing from a jump"
-msgstr "Плавное приземление камеры после прыжка"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:54
+msgid "Fade when near the crosshair"
+msgstr "Плавно скрывать вблизи прицела"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:45
-msgid "Smooth the view while crouching"
-msgstr "Сглаживать движение камеры при приседании"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:59
+msgid "Display names instead of icons"
+msgstr "Показывать названия вместо значков"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:49
-msgid "View bobbing while walking around"
-msgstr "Покачивать камеру при ходьбе"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:65
+msgid "Player Names"
+msgstr "Имена игроков"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:54
-msgid "View waving while idle"
-msgstr "Покачивать камеру при бездействии"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:67
+msgid "Show names above players"
+msgstr "Показывать имена над игроками"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:61
-msgid "Back distance"
-msgstr "Отдаление от спины"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:68
+msgid "Display health and armor"
+msgstr "Показывать здоровье и броню"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:68
-msgid "Up distance"
-msgstr "Высота"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:88
+msgid "Max distance:"
+msgstr "Дальность:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:75
-msgid "Allow passing through walls while spectating"
-msgstr "Проходить сквозь стены при наблюдении"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:97
+msgid "Decolorize:"
+msgstr "Обесцвечивание:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:79
-msgid "Zooming"
-msgstr "Увеличитель"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:102
+#: qcsrc/menu/xonotic/keybinder.qc:158
+msgid "Teamplay"
+msgstr "Команды"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:81
-msgid "ZOOM^Zoom factor:"
-msgstr "Кратность увеличителя:"
+#: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:109
+msgid "Only when near crosshair"
+msgstr "Только в области прицела"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:83
-msgid "How big the zoom factor is when the zoom button is pressed"
-msgstr "Множитель приближения при нажатии кнопки увеличителя"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:90
-msgid "ZOOM^Zoom speed:"
-msgstr "Скорость увеличения:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:93
-msgid "How fast the view will be zoomed, disable to zoom instantly"
-msgstr ""
-"Скорость приближения при включении увеличителя; отключите, чтобы "
-"прицеливаться мгновенно"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:95
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:125
-msgid "ZOOM^Instant"
-msgstr "Мгновенная"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:100
-msgid "ZOOM^Zoom sensitivity:"
-msgstr "Чувств-ть увеличителя:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:103
-msgid ""
-"How zoom changes sensitivity, from 0% (lower sensitivity) to 100% (no "
-"sensitivity change)"
-msgstr ""
-"Как увеличительный прицел влияет на чувствительность мыши: от 0% (низкая "
-"чувствительность) до 100% (не меняется)"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:107
-msgid "Zoom scrolling"
-msgstr "Прокрутка увеличителя колесом мыши"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:131
-msgid "Velocity zoom"
-msgstr "Быстрота увеличения"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:134
-msgid "VZOOM^Factor"
-msgstr "Кратность"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:143
-msgid "Forward movement only"
-msgstr "Только при движении вперёд"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:149
-msgid "Display reticle 2D overlay while zooming"
-msgstr "Показывать двухмерный эффект увеличительного прицела"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:152
-msgid "Release zoom when you die or respawn"
-msgstr "Отключать увеличитель при смерти или возрождении"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qc:156
-msgid "Release zoom when you switch weapons"
-msgstr "Отключать увеличитель при смене оружия"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_view.qh:7
-#: qcsrc/menu/xonotic/keybinder.qc:133
-msgid "View"
-msgstr "Вид"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:32
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:31
 msgid "Weapon Priority List (* = mutator weapon)"
 msgstr "Очерёдность оружия (* = из мутатора)"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:38
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:37
 msgid "Up"
 msgstr "Вверх"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:42
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:41
 msgid "Down"
 msgstr "Вниз"
 
@@ -13130,36 +12661,30 @@ msgid "Draw the weapon model"
 msgstr "Рисовать модель оружия"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:82
-msgid "Left align"
-msgstr "Слева"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:83
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:87
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:91
 msgid "Position of the weapon model; requires reconnect"
 msgstr "Положение модели оружия; требует переподключения"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:90
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:83
+msgid "Left align"
+msgstr "Слева"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:89
 msgid "Right align"
 msgstr "Справа"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:96
-msgid "Gun model swaying"
-msgstr "Покачивать модель оружия"
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:94
+msgid "Swaying"
+msgstr "Покачивание"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:100
-msgid "Gun model bobbing"
-msgstr "Покачивать модель оружия при движении"
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:98
+msgid "Bobbing"
+msgstr "Раскачивание"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:104
-msgid "Weapon model opacity:"
-msgstr "Прозрачность оружия:"
-
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:113
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:111
 msgid "Apply team colors to weapon beam effects:"
 msgstr "Применять цвета команд к эффектам лучей оружия:"
 
-#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:117
+#: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:118
 msgid "In team games"
 msgstr "В командных играх"
 
@@ -13167,6 +12692,777 @@ msgstr "В командных играх"
 #: qcsrc/menu/xonotic/guide/guide.qh:10 qcsrc/menu/xonotic/keybinder.qc:77
 msgid "Weapons"
 msgstr "Оружие"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:24
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qh:7
+msgid "Zooming"
+msgstr "Увеличитель"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:26
+msgid "ZOOM^Zoom factor:"
+msgstr "Кратность увеличителя:"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:28
+msgid "How big the zoom factor is when the zoom button is pressed"
+msgstr "Множитель приближения при нажатии кнопки увеличителя"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:35
+msgid "ZOOM^Zoom speed:"
+msgstr "Скорость увеличения:"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:38
+msgid "How fast the view will be zoomed, disable to zoom instantly"
+msgstr ""
+"Скорость приближения при включении увеличителя; отключите, чтобы "
+"прицеливаться мгновенно"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:40
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:70
+msgid "ZOOM^Instant"
+msgstr "Мгновенная"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:45
+msgid "ZOOM^Zoom sensitivity:"
+msgstr "Чувств-ть увеличителя:"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:48
+msgid ""
+"How zoom changes sensitivity, from 0% (lower sensitivity) to 100% (no "
+"sensitivity change)"
+msgstr ""
+"Как увеличительный прицел влияет на чувствительность мыши: от 0% (низкая "
+"чувствительность) до 100% (не меняется)"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:52
+msgid "Zoom scrolling"
+msgstr "Прокрутка увеличителя колесом мыши"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:77
+msgid "Velocity zoom"
+msgstr "Быстрота увеличения"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:80
+msgid "VZOOM^Factor"
+msgstr "Кратность"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:89
+msgid "Forward movement only"
+msgstr "Только при движении вперёд"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:96
+msgid "Display reticle 2D overlay while zooming"
+msgstr "Показывать двухмерный эффект увеличительного прицела"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:99
+msgid "Release zoom when you die or respawn"
+msgstr "Отключать увеличитель при смерти или возрождении"
+
+#: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:103
+msgid "Release zoom when you switch weapons"
+msgstr "Отключать увеличитель при смене оружия"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics.qc:12
+msgid "Quality preset:"
+msgstr "Предустановка:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics.qc:19
+msgid "PRE^Low"
+msgstr "Низкая"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics.qc:20
+msgid "PRE^Medium"
+msgstr "Средняя"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics.qc:21
+msgid "PRE^Normal"
+msgstr "Обычная"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics.qc:22
+msgid "PRE^High"
+msgstr "Высокая"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics.qc:23
+msgid "PRE^Ultra"
+msgstr "Чрезмерная"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:33
+msgid "Bloom"
+msgstr "Свечение"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:34
+msgid ""
+"Enable bloom effect, which brightens the neighboring pixels of very bright "
+"pixels. Has a big impact on performance."
+msgstr ""
+"Включить эффект свечения, увеличивающий яркость пикселей рядом с очень "
+"яркими пикселями. Сильно снижает производительность."
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:35
+msgid "Extra postprocessing effects"
+msgstr "Дополнительные пост-эффекты"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:36
+msgid ""
+"Enables special postprocessing effects for when damaged or under water or "
+"using a powerup"
+msgstr ""
+"Включить специальные эффекты пост-обработки при получении урона, под водой и "
+"при использовании усилителя"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:42
+msgid "Motion blur strength - 0.4 recommended"
+msgstr "Сила размытия при движении — желательно 0,4"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:44
+msgid "Motion blur:"
+msgstr "Размытие в движении:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:52
+msgid "Reflections:"
+msgstr "Отражения:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:53
+msgid ""
+"Reflection and refraction quality, has a huge impact on performance on maps "
+"with reflecting surfaces"
+msgstr ""
+"Качество отражения и преломления, снижающее производительность на аренах с "
+"зеркальными поверхностями"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:56
+msgid "Resolution of reflections/refractions"
+msgstr "Качество отражений/преломлений"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:57
+msgid "Blurred"
+msgstr "Размытые"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:58
+msgid "REFL^Good"
+msgstr "Хорошие"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:59
+msgid "Sharp"
+msgstr "Резкие"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:67
+msgid "Decals"
+msgstr "Следы"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:67
+msgid "Enable decals (bullet holes and blood)"
+msgstr "Включить следы (дыры от пуль и кровь)"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:68
+msgid "Decals on models"
+msgstr "Следы на моделях"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:72
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:113
+msgid "Distance:"
+msgstr "Дальность:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:76
+msgid "Decals further away than this will not be drawn"
+msgstr "Следы не будут рисоваться дальше"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:84
+msgid "Time in seconds before decals fade away"
+msgstr "Время до исчезновения следов в секундах"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:89
+msgid "Damage effects:"
+msgstr "Эффекты урона:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:92
+msgid "DMGFX^Disabled"
+msgstr "Отключено"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:93
+msgid "Skeletal"
+msgstr "Скелетные"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:94
+msgid "DMGFX^All"
+msgstr "Все"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:98
+msgid "Particles"
+msgstr "Частицы"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:99
+msgid "Spawnpoint effects"
+msgstr "Эффекты точек возрождения"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:100
+msgid "Particle effects at all spawn points and whenever a player spawns"
+msgstr "Эффекты частиц во всех точках возрождения и при появлении игрока"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:105
+msgid "Quality:"
+msgstr "Качество:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:108
+msgid ""
+"Multiplier for amount of particles. Less means less particles, which in turn "
+"gives for better performance"
+msgstr "Множитель числа частиц. Чем он меньше, тем выше производительность"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:116
+msgid "Particles further away than this will not be drawn"
+msgstr "Частицы не будут рисоваться дальше этого значения"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:42
+msgid "Realtime"
+msgstr "В реальном времени"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:44
+msgid "Corona brightness:"
+msgstr "Яркость корон:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:45
+msgid "Flare effects around certain lights"
+msgstr "Эффекты бликов вокруг определённых источников света"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:50
+msgid "Fade coronas according to visibility"
+msgstr "Плавно скрывать короны по степени видимости"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:51
+msgid "Corona fading using occlusion queries"
+msgstr "Затухание короны с использованием запросов окклюзии"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:56
+msgid "Realtime dynamic lights"
+msgstr "Реальное динамическое освещение"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:57
+msgid ""
+"Temporary realtime light sources such as explosions, rockets and powerups"
+msgstr ""
+"Временные источники света в реальном времени, такие как взрывы, ракеты и "
+"усилители"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:59
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:65
+msgid "Shadows"
+msgstr "Тени"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:60
+msgid "Shadows cast by realtime dynamic lights"
+msgstr "Тени, отбрасываемые динамическим освещением в реальном времени"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:63
+msgid "Realtime world lights"
+msgstr "Освещение мира в реальном времени"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:64
+msgid ""
+"Realtime light sources included in certain maps. May have a big impact on "
+"performance."
+msgstr ""
+"Источники света в реальном времени, имеющиеся на определённых ареназ. Может "
+"заметно сказаться на быстродействии."
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:66
+msgid "Shadows cast by realtime world lights"
+msgstr "Тени, отбрасываемые мировыми источниками света в реальном времени"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:69
+msgid "Use normal maps"
+msgstr "Использовать карты нормалей"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:70
+msgid ""
+"Directional shading of certain textures to simulate interaction of realtime "
+"light with a bumpy surface"
+msgstr ""
+"Направленное затенение определённых текстур для имитации взаимодействия "
+"света в реальном времени с неровной поверхностью"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:73
+msgid "Soft shadows"
+msgstr "Мягкие тени"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:81
+msgid "Use lightmaps"
+msgstr "Карты освещённости"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:82
+msgid ""
+"Use high resolution lightmaps, which will look pretty but use up some extra "
+"video memory"
+msgstr ""
+"Использовать карты освещения высокого разрешения. Они выглядят красиво, но "
+"потребляют больше видеопамяти"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:86
+msgid "Deluxe mapping"
+msgstr "Попиксельное освещение"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:87
+msgid "Use per-pixel lighting effects"
+msgstr "Использовать эффекты попиксельного освещения"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:93
+msgid "Gloss"
+msgstr "Блеск"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:94
+msgid "Enable the use of glossmaps on textures supporting them"
+msgstr "Включить использование карт глянца на поддерживающих их текстурах"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qh:7
+msgid "Lighting"
+msgstr "Освещение"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:24
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qh:7
+msgid "Perspective"
+msgstr "Перспектива"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:26
+msgid "Field of view:"
+msgstr "Угол обзора:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:27
+msgid "Field of vision in degrees"
+msgstr "Угол обзора в градусах"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:32
+msgid "1st person perspective"
+msgstr "Вид от первого лица"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:35
+msgid "Slide to third person upon death"
+msgstr "Переходить в режим третьего лица при смерти"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:39
+msgid "Smooth the view when landing from a jump"
+msgstr "Плавное приземление камеры после прыжка"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:43
+msgid "Smooth the view while crouching"
+msgstr "Сглаживать движение камеры при приседании"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:47
+msgid "View bobbing while walking around"
+msgstr "Покачивать камеру при ходьбе"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:52
+msgid "View waving while idle"
+msgstr "Покачивать камеру при бездействии"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:60
+msgid "Back distance"
+msgstr "Отдаление от спины"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:67
+msgid "Up distance"
+msgstr "Высота"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:75
+msgid "Allow passing through walls while spectating"
+msgstr "Проходить сквозь стены при наблюдении"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:27
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qh:7
+msgid "Rendering"
+msgstr "Отрисовка"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:29
+msgid "Brightness:"
+msgstr "Яркость:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:30
+msgid "Brightness of black"
+msgstr "Яркость чёрного"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:32
+msgid "Contrast:"
+msgstr "Контраст:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:33
+msgid "Brightness of white"
+msgstr "Яркость белого"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:35
+msgid "Gamma:"
+msgstr "Гамма:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:39
+msgid ""
+"Inverse gamma correction value, a brightness effect that does not affect "
+"white or black"
+msgstr ""
+"Обратное значение гамма-коррекции, эффект яркости, не влияющий на белый или "
+"чёрный"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:43
+msgid "Contrast boost:"
+msgstr "Усиление контраста:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:47
+msgid "By how much to multiply the contrast in dark areas"
+msgstr "Множитель контраста тёмных областей"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:51
+msgid "Saturation:"
+msgstr "Насыщенность:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:55
+msgid ""
+"Saturation adjustment (0 = grayscale, 1 = normal, 2 = oversaturated), "
+"requires GLSL color control"
+msgstr ""
+"Регулировка насыщенности (0 = оттенки серого, 1 = нормально, 2 = "
+"перенасыщенно), требует цветоконтроля GLSL"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:59
+msgid "LIT^Ambient:"
+msgstr "Общее освещение:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:61
+msgid ""
+"Ambient lighting, if set too high it tends to make light on maps look dull "
+"and flat"
+msgstr ""
+"Окружающее освещение, если выставлено слишком большим, свет на аренах будет "
+"выглядеть блёклым и плоским"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:63
+msgid "Intensity:"
+msgstr "Величина:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:65
+msgid "Global rendering brightness"
+msgstr "Общая яркость отрисовки"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:75
+msgid "Antialiasing:"
+msgstr "Сглаживание:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:78
+msgid ""
+"Enable antialiasing, which smooths the edges of 3D geometry. Note that it "
+"might decrease performance by quite a lot"
+msgstr ""
+"Включить сглаживание краёв трёхмерной геометрии. Может заметно снизить "
+"производительность"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:80
+msgid "AA^Disabled"
+msgstr "Отключено"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:88
+msgid "Resolution scaling:"
+msgstr "Масштаб разрешения:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:90
+msgid ""
+"Screen or window size multiplier, above 1x does antialiasing, below 1x may "
+"help slow GPUs"
+msgstr ""
+"Множитель размера экрана или окна, выше 1x выполняет сглаживание, ниже 1x "
+"может улучшить быстродействие на слабых видеокартах"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:95
+msgid "Anisotropy:"
+msgstr "Анизотропия:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:96
+msgid "Anisotropic filtering quality"
+msgstr "Качество анизотропной фильтрации"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:99
+msgid "ANISO^Disabled"
+msgstr "Отключена"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:104
+msgid ""
+"Eliminate overdraw by rendering a depth-only version of the scene before the "
+"normal rendering starts"
+msgstr ""
+"Устранить перерасход отрисовкой только глубинной версии сцен до нормального "
+"начала отрисовки"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:107
+msgid "Depth first:"
+msgstr "Буфер глубин:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:108
+msgid "DF^Disabled"
+msgstr "Отключено"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:109
+msgid "DF^World"
+msgstr "Мир"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:110
+msgid "DF^All"
+msgstr "Всё"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:114
+msgid "Anaglyph 3D (red-cyan)"
+msgstr "Анаглиф 3D (красный-голубой)"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:33
+msgid "Geometry detail:"
+msgstr "Качество геометрии:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:35
+msgid "Change the smoothness of the curves on the map"
+msgstr "Меняет плавность кривых на арене"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:37
+msgid "DET^Lowest"
+msgstr "Низшее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:38
+msgid "DET^Low"
+msgstr "Низкое"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:39
+msgid "DET^Normal"
+msgstr "Приемлемое"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:40
+msgid "DET^Good"
+msgstr "Хорошее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:41
+msgid "DET^Best"
+msgstr "Лучшее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:42
+msgid "DET^Insane"
+msgstr "Безумное"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:46
+msgid "Player detail:"
+msgstr "Детализация игроков:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:49
+msgid "PDET^Low"
+msgstr "Низкая"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:50
+msgid "PDET^Medium"
+msgstr "Средняя"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:51
+msgid "PDET^Normal"
+msgstr "Нормальная"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:52
+msgid "PDET^Good"
+msgstr "Хорошая"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:53
+msgid "PDET^Best"
+msgstr "Лучшая"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:57
+msgid "Texture resolution:"
+msgstr "Разрешение текстур:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:61
+msgid "RES^Lowest"
+msgstr "Низшее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:62
+msgid "RES^Very low"
+msgstr "Очень низкое"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:63
+msgid "RES^Low"
+msgstr "Низкое"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:64
+msgid "RES^Normal"
+msgstr "Обычное"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:65
+msgid "RES^Good"
+msgstr "Хорошее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:66
+msgid "RES^Best"
+msgstr "Лучшее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:72
+msgid "Texture compression:"
+msgstr "Сжатие текстур:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:79
+msgid "TCOMP^Fast"
+msgstr "Быстрое"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:80
+msgid "TCOMP^Good"
+msgstr "Хорошее"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:81
+msgid "TCOMP^None"
+msgstr "Нет"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:91
+msgid "Disable sky for performance and visibility"
+msgstr "Отключить небо для улучшения производительности и видимости"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:91
+msgid "Show sky"
+msgstr "Показывать небо"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:95
+msgid "Offset mapping"
+msgstr "Параллакс-маппинг"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:96
+msgid ""
+"Offset mapping effect that will make textures with bumpmaps appear like they "
+"\"pop out\" of the flat 2D surface"
+msgstr ""
+"Эффект рельефного текстурирования, делает двухмерные текстуры трёхмерными"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:101
+msgid "Relief mapping"
+msgstr "Рельефные текстуры"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_static.qc:102
+msgid ""
+"Higher quality offset mapping, which also has a huge impact on performance"
+msgstr ""
+"Более высокое качество рельефного текстурирования, заметно влияет на "
+"производительность"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:39
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qh:7
+msgid "Video"
+msgstr "Видео"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:43
+msgid "Borderless window"
+msgstr "Окно без рамок"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:46
+msgid "Resolution:"
+msgstr "Разрешение:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:52
+msgid "Display:"
+msgstr "Монитор:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:56
+msgid "Font/UI size:"
+msgstr "Интерфейс/шрифт:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:58
+msgid "SZ^Unreadable"
+msgstr "Нечитаемый"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:59
+msgid "SZ^Tiny"
+msgstr "Крошечный"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:60
+msgid "SZ^Little"
+msgstr "Маленький"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:61
+msgid "SZ^Small"
+msgstr "Небольшой"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:62
+msgid "SZ^Medium"
+msgstr "Средний"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:63
+msgid "SZ^Large"
+msgstr "Большой"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:64
+msgid "SZ^Huge"
+msgstr "Огромный"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:65
+msgid "SZ^Gigantic"
+msgstr "Гигантский"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:66
+msgid "SZ^Colossal"
+msgstr "Колоссальный"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:70
+msgid "Wait for GPU to finish each frame"
+msgstr "Ждать завершения видеокартой каждого кадра"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:71
+msgid ""
+"Make the CPU wait for the GPU to finish each frame, can help with some "
+"strange input or video lag on some machines"
+msgstr ""
+"Заставляет процессор ждать, пока видеокарта закончит отрисовку каждого "
+"кадра, может помочь в случае задержек и подвисаний на некоторых компьютерах"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:73
+msgid "High-quality frame buffer"
+msgstr "Высококачественный буфер кадров"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:79
+msgid "Framerate"
+msgstr "Частота кадров"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:81
+msgid "Maximum:"
+msgstr "Предел:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:83
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:92
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:102
+#, c-format
+msgid "%s fps"
+msgstr "%s к/с"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:87
+msgid "MAXFPS^Unlimited"
+msgstr "Бесконечно"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:90
+msgid "Target:"
+msgstr "Целевая:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:93
+msgid "TRGT^Disabled"
+msgstr "Отключено"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:100
+msgid "Idle limit:"
+msgstr "При бездействии:"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:105
+msgid "IDLFPS^Unlimited"
+msgstr "Бесконечно"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:108
+msgid "Vertical Synchronization"
+msgstr "Вертикальная синхронизация"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:109
+msgid ""
+"Vsync prevents tearing, but increases latency and caps your fps at the "
+"screen refresh rate"
+msgstr ""
+"Вертикальная синхронизация предотвращает разрывы, но увеличивает задержку и "
+"ограничивает частоту кадров частотой обновления экрана"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:111
+msgid "Show frames per second"
+msgstr "Показывать счётчик кадров (кадр/c)"
+
+#: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:112
+msgid "Show your rendered frames per second"
+msgstr "Показывать число отрисованных кадров в секунду"
 
 #: qcsrc/menu/xonotic/dialog_settings_input.qc:69
 msgid "Key Bindings"
@@ -13331,41 +13627,41 @@ msgstr "Каждый пакет включает в себя копию пред
 msgid "Movement prediction error compensation"
 msgstr "Исправлять ошибки предрасчёта движения"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:39
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:40
 msgid "Use encryption (AES) when available"
 msgstr "Использовать шифрование AES по возможности"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:42
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:45
 msgid "HTTP downloads"
 msgstr "Загрузки по HTTP"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:44
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:47
 msgid "Simultaneous:"
 msgstr "Одновременные:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:46
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:49
 msgid "Maximum number of concurrent HTTP downloads"
 msgstr "Предел одновременных загрузок по HTTP"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:48
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:51
 msgid "Bandwidth limit:"
 msgstr "Предел ширины канала:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:50
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:53
 #, c-format
 msgid "%d KiB/s"
 msgstr "%d КиБ/с"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:51
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:54
 #, c-format
 msgid "%d MiB/s"
 msgstr "%d МиБ/с"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:68
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:71
 msgid "Menu tooltips:"
 msgstr "Подсказки в меню:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:70
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:73
 msgid ""
 "Menu tooltips: disabled, standard or advanced (also shows cvar or console "
 "command bound to the menu item)"
@@ -13373,85 +13669,85 @@ msgstr ""
 "Подсказки меню: нет, стандартные или улучшенные (также показывает переменные "
 "или команды, связанные с пунктами меню)"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:72
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:75
 msgid "TLTIP^Disabled"
 msgstr "Отключены"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:73
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:76
 msgid "TLTIP^Standard"
 msgstr "Стандартные"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:74
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:77
 msgid "TLTIP^Advanced"
 msgstr "Расширенные"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:77
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:80
 msgid "Menu animations:"
 msgstr "Анимации меню:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:79
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:82
 msgid "How fast animations in the menu occur"
 msgstr "Скорость анимаций в меню"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:86
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:89
 msgid "Text shadow"
 msgstr "Тень текста"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:87
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:90
 msgid "Draw a shadow behind all text to improve readability"
 msgstr "Рисовать тень позади текста для улучшения читаемости"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:90
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:93
 msgid "Show current date and time"
 msgstr "Показывать текущие дату и время"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:91
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:94
 msgid "Show current date and time of day, useful on screenshots"
 msgstr "Показывать текущие дату и время, полезно для снимков экрана"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:96
-msgid "Advanced settings..."
-msgstr "Расширенные настройки…"
-
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:97
-msgid "Advanced settings where you can tweak every single variable of the game"
-msgstr ""
-"Расширенные настройки, в которых можно настроить каждую переменную игры"
-
-#: qcsrc/menu/xonotic/dialog_settings_misc.qc:103
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:98
 #: qcsrc/menu/xonotic/dialog_settings_misc_reset.qh:6
 msgid "Factory reset"
 msgstr "Полный сброс"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:39
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:102
+msgid "Advanced settings..."
+msgstr "Расширенные настройки…"
+
+#: qcsrc/menu/xonotic/dialog_settings_misc.qc:103
+msgid "Advanced settings where you can tweak every single variable of the game"
+msgstr ""
+"Расширенные настройки, в которых можно настроить каждую переменную игры"
+
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:46
 msgid "Modified cvars only"
 msgstr "Только изменённые переменные"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:46
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:53
 msgid "Search in cvar descriptions too"
 msgstr "Поиск также в описаниях переменных (cvar)"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:53
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:60
 msgid "Setting:"
 msgstr "Настройка:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:58
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:65
 msgid "Type:"
 msgstr "Режим:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:62
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:69
 msgid "Value:"
 msgstr "Значение:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:71
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:78
 msgid "Reset to default"
 msgstr "Сбросить на стандартные"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:79
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qc:86
 msgid "Description:"
 msgstr "Описание:"
 
-#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qh:7
+#: qcsrc/menu/xonotic/dialog_settings_misc_cvars.qh:8
 msgid "Advanced settings"
 msgstr "Расширенные настройки"
 
@@ -13510,265 +13806,6 @@ msgstr "Переключить язык"
 #: qcsrc/menu/xonotic/dialog_settings_user_languagewarning.qh:6
 msgid "Warning"
 msgstr "Внимание"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:34
-msgid "Borderless window"
-msgstr "Окно без рамок"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:37
-msgid "Resolution:"
-msgstr "Разрешение:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:41
-msgid "Font/UI size:"
-msgstr "Интерфейс/шрифт:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:43
-msgid "SZ^Unreadable"
-msgstr "Нечитаемый"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:44
-msgid "SZ^Tiny"
-msgstr "Крошечный"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:45
-msgid "SZ^Little"
-msgstr "Маленький"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:46
-msgid "SZ^Small"
-msgstr "Небольшой"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:47
-msgid "SZ^Medium"
-msgstr "Средний"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:48
-msgid "SZ^Large"
-msgstr "Большой"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:49
-msgid "SZ^Huge"
-msgstr "Огромный"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:50
-msgid "SZ^Gigantic"
-msgstr "Гигантский"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:51
-msgid "SZ^Colossal"
-msgstr "Колоссальный"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:55
-msgid "Anaglyph 3D (red-cyan)"
-msgstr "Анаглиф 3D (красный-голубой)"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:57
-msgid "High-quality frame buffer"
-msgstr "Высококачественный буфер кадров"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:65
-msgid "Antialiasing:"
-msgstr "Сглаживание:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:68
-msgid ""
-"Enable antialiasing, which smooths the edges of 3D geometry. Note that it "
-"might decrease performance by quite a lot"
-msgstr ""
-"Включить сглаживание краёв трёхмерной геометрии. Может заметно снизить "
-"производительность"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:70
-msgid "AA^Disabled"
-msgstr "Отключено"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:78
-msgid "Resolution scaling:"
-msgstr "Масштаб разрешения:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:80
-msgid ""
-"Screen or window size multiplier, above 1x does antialiasing, below 1x may "
-"help slow GPUs"
-msgstr ""
-"Множитель размера экрана или окна, выше 1x выполняет сглаживание, ниже 1x "
-"может улучшить быстродействие на слабых видеокартах"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:85
-msgid "Anisotropy:"
-msgstr "Анизотропия:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:87
-msgid "Anisotropic filtering quality"
-msgstr "Качество анизотропной фильтрации"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:90
-msgid "ANISO^Disabled"
-msgstr "Отключена"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:95
-msgid ""
-"Eliminate overdraw by rendering a depth-only version of the scene before the "
-"normal rendering starts"
-msgstr ""
-"Устранить перерасход отрисовкой только глубинной версии сцен до нормального "
-"начала отрисовки"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:98
-msgid "Depth first:"
-msgstr "Буфер глубин:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:99
-msgid "DF^Disabled"
-msgstr "Отключено"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:100
-msgid "DF^World"
-msgstr "Мир"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:101
-msgid "DF^All"
-msgstr "Всё"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:105
-msgid "Wait for GPU to finish each frame"
-msgstr "Ждать завершения видеокартой каждого кадра"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:106
-msgid ""
-"Make the CPU wait for the GPU to finish each frame, can help with some "
-"strange input or video lag on some machines"
-msgstr ""
-"Заставляет процессор ждать, пока видеокарта закончит отрисовку каждого "
-"кадра, может помочь в случае задержек и подвисаний на некоторых компьютерах"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:110
-msgid "Use OpenGL 2.0 shaders (GLSL)"
-msgstr "Использовать GLSL-шейдеры OpenGL 2.0"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:115
-msgid "Brightness:"
-msgstr "Яркость:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:117
-msgid "Brightness of black"
-msgstr "Яркость чёрного"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:119
-msgid "Contrast:"
-msgstr "Контраст:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:121
-msgid "Brightness of white"
-msgstr "Яркость белого"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:123
-msgid "Gamma:"
-msgstr "Гамма:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:127
-msgid ""
-"Inverse gamma correction value, a brightness effect that does not affect "
-"white or black"
-msgstr ""
-"Обратное значение гамма-коррекции, эффект яркости, не влияющий на белый или "
-"чёрный"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:131
-msgid "Contrast boost:"
-msgstr "Усиление контраста:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:135
-msgid "By how much to multiply the contrast in dark areas"
-msgstr "Множитель контраста тёмных областей"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:139
-msgid "Saturation:"
-msgstr "Насыщенность:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:143
-msgid ""
-"Saturation adjustment (0 = grayscale, 1 = normal, 2 = oversaturated), "
-"requires GLSL color control"
-msgstr ""
-"Регулировка насыщенности (0 = оттенки серого, 1 = нормально, 2 = "
-"перенасыщенно), требует цветоконтроля GLSL"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:147
-msgid "LIT^Ambient:"
-msgstr "Общее освещение:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:149
-msgid ""
-"Ambient lighting, if set too high it tends to make light on maps look dull "
-"and flat"
-msgstr ""
-"Окружающее освещение, если выставлено слишком большим, свет на аренах будет "
-"выглядеть блёклым и плоским"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:151
-msgid "Intensity:"
-msgstr "Величина:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:153
-msgid "Global rendering brightness"
-msgstr "Общая яркость отрисовки"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:157
-msgid "Framerate"
-msgstr "Частота кадров"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:159
-msgid "Maximum:"
-msgstr "Предел:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:161
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:170
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:180
-#, c-format
-msgid "%s fps"
-msgstr "%s к/с"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:165
-msgid "MAXFPS^Unlimited"
-msgstr "Бесконечно"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:168
-msgid "Target:"
-msgstr "Целевая:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:171
-msgid "TRGT^Disabled"
-msgstr "Отключено"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:178
-msgid "Idle limit:"
-msgstr "При бездействии:"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:183
-msgid "IDLFPS^Unlimited"
-msgstr "Бесконечно"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:186
-msgid "Vertical Synchronization"
-msgstr "Вертикальная синхронизация"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:187
-msgid ""
-"Vsync prevents tearing, but increases latency and caps your fps at the "
-"screen refresh rate"
-msgstr ""
-"Вертикальная синхронизация предотвращает разрывы, но увеличивает задержку и "
-"ограничивает частоту кадров частотой обновления экрана"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:189
-msgid "Show frames per second"
-msgstr "Показывать счётчик кадров (кадр/c)"
-
-#: qcsrc/menu/xonotic/dialog_settings_video.qc:190
-msgid "Show your rendered frames per second"
-msgstr "Показывать число отрисованных кадров в секунду"
 
 #: qcsrc/menu/xonotic/dialog_singleplayer.qc:147
 msgid "Instant action with bots!"
@@ -13831,7 +13868,7 @@ msgid "pink"
 msgstr "розовая"
 
 #: qcsrc/menu/xonotic/dialog_teamselect.qc:44
-#: qcsrc/menu/xonotic/keybinder.qc:165
+#: qcsrc/menu/xonotic/keybinder.qc:161
 msgid "spectate"
 msgstr "наблюдать"
 
@@ -13863,11 +13900,11 @@ msgstr "Разрешить статистике использовать ваш 
 msgid "Answering \"No\" you will appear as \"Anonymous player\""
 msgstr "В случае ответа «Нет» вас будут звать «Anonymous player»"
 
-#: qcsrc/menu/xonotic/gametypelist.qc:87
+#: qcsrc/menu/xonotic/gametypelist.qc:90
 msgid "teamplay"
 msgstr "командный"
 
-#: qcsrc/menu/xonotic/gametypelist.qc:89
+#: qcsrc/menu/xonotic/gametypelist.qc:92
 msgid "free for all"
 msgstr "каждый сам за себя"
 
@@ -14497,112 +14534,116 @@ msgstr "лучшее"
 msgid "reload"
 msgstr "перезарядить"
 
-#: qcsrc/menu/xonotic/keybinder.qc:111
+#: qcsrc/menu/xonotic/keybinder.qc:106
 #, c-format
 msgid "weapon group %d"
 msgstr "группа оружий %d"
 
-#: qcsrc/menu/xonotic/keybinder.qc:134
+#: qcsrc/menu/xonotic/keybinder.qc:129
+msgid "View"
+msgstr "Вид"
+
+#: qcsrc/menu/xonotic/keybinder.qc:130
 msgid "hold zoom"
 msgstr "увеличитель по удержании"
 
-#: qcsrc/menu/xonotic/keybinder.qc:135
+#: qcsrc/menu/xonotic/keybinder.qc:131
 msgid "toggle zoom"
 msgstr "увеличитель по нажатии"
 
-#: qcsrc/menu/xonotic/keybinder.qc:136
+#: qcsrc/menu/xonotic/keybinder.qc:132
 msgid "show scores"
 msgstr "показать счёт"
 
-#: qcsrc/menu/xonotic/keybinder.qc:137
+#: qcsrc/menu/xonotic/keybinder.qc:133
 msgid "screenshot"
 msgstr "снимок экрана"
 
-#: qcsrc/menu/xonotic/keybinder.qc:138
+#: qcsrc/menu/xonotic/keybinder.qc:134
 msgid "maximize radar"
 msgstr "увеличить радар"
 
-#: qcsrc/menu/xonotic/keybinder.qc:139
+#: qcsrc/menu/xonotic/keybinder.qc:135
 msgid "3rd person view"
 msgstr "вид от третьего лица"
 
-#: qcsrc/menu/xonotic/keybinder.qc:140
+#: qcsrc/menu/xonotic/keybinder.qc:136
 msgid "enter spectator mode"
 msgstr "стать зрителем"
 
-#: qcsrc/menu/xonotic/keybinder.qc:143
+#: qcsrc/menu/xonotic/keybinder.qc:139
 msgid "Communication"
 msgstr "Связь"
 
-#: qcsrc/menu/xonotic/keybinder.qc:144
+#: qcsrc/menu/xonotic/keybinder.qc:140
 msgid "public chat"
 msgstr "общий чат"
 
-#: qcsrc/menu/xonotic/keybinder.qc:145
+#: qcsrc/menu/xonotic/keybinder.qc:141
 msgid "team chat"
 msgstr "чат команды"
 
-#: qcsrc/menu/xonotic/keybinder.qc:146
+#: qcsrc/menu/xonotic/keybinder.qc:142
 msgid "show chat history"
 msgstr "показать историю чата"
 
-#: qcsrc/menu/xonotic/keybinder.qc:147
+#: qcsrc/menu/xonotic/keybinder.qc:143
 msgid "vote YES"
 msgstr "голосовать ДА"
 
-#: qcsrc/menu/xonotic/keybinder.qc:148
+#: qcsrc/menu/xonotic/keybinder.qc:144
 msgid "vote NO"
 msgstr "голосовать НЕТ"
 
-#: qcsrc/menu/xonotic/keybinder.qc:152
+#: qcsrc/menu/xonotic/keybinder.qc:148
 msgid "Client"
 msgstr "Клиент"
 
-#: qcsrc/menu/xonotic/keybinder.qc:156 qcsrc/menu/xonotic/keybinder.qc:158
+#: qcsrc/menu/xonotic/keybinder.qc:152 qcsrc/menu/xonotic/keybinder.qc:154
 msgid "enter console"
 msgstr "открыть консоль"
 
-#: qcsrc/menu/xonotic/keybinder.qc:159
+#: qcsrc/menu/xonotic/keybinder.qc:155
 msgid "quit"
 msgstr "выход"
 
-#: qcsrc/menu/xonotic/keybinder.qc:163
+#: qcsrc/menu/xonotic/keybinder.qc:159
 msgid "auto-join team"
 msgstr "автовыбор команды"
 
-#: qcsrc/menu/xonotic/keybinder.qc:169
+#: qcsrc/menu/xonotic/keybinder.qc:165
 msgid "drop key/flag, exit vehicle"
 msgstr "бросить ключ/флаг, покинуть транспорт"
 
-#: qcsrc/menu/xonotic/keybinder.qc:170
+#: qcsrc/menu/xonotic/keybinder.qc:166
 msgid "suicide / respawn"
 msgstr "суицид/возрождение"
 
-#: qcsrc/menu/xonotic/keybinder.qc:171
+#: qcsrc/menu/xonotic/keybinder.qc:167
 msgid "quick menu"
 msgstr "быстрое меню"
 
-#: qcsrc/menu/xonotic/keybinder.qc:173
+#: qcsrc/menu/xonotic/keybinder.qc:169
 msgid "scoreboard user interface"
 msgstr "пользовательский интерфейс таблицы результатов"
 
-#: qcsrc/menu/xonotic/keybinder.qc:176
+#: qcsrc/menu/xonotic/keybinder.qc:172
 msgid "User defined"
 msgstr "Пользовательские"
 
-#: qcsrc/menu/xonotic/keybinder.qc:183
+#: qcsrc/menu/xonotic/keybinder.qc:179
 msgid "Development"
 msgstr "Разработка"
 
-#: qcsrc/menu/xonotic/keybinder.qc:184
+#: qcsrc/menu/xonotic/keybinder.qc:180
 msgid "sandbox menu"
 msgstr "меню песочницы"
 
-#: qcsrc/menu/xonotic/keybinder.qc:185
+#: qcsrc/menu/xonotic/keybinder.qc:181
 msgid "drag object (sandbox)"
 msgstr "подвинуть объект (песочница)"
 
-#: qcsrc/menu/xonotic/keybinder.qc:186
+#: qcsrc/menu/xonotic/keybinder.qc:182
 msgid "waypoint editor menu"
 msgstr "меню редактора путевых точек"
 
@@ -14642,19 +14683,19 @@ msgstr "Покинуть текущий матч игры по сети / отк
 msgid "Do not press this button again!"
 msgstr "Не нажимайте эту кнопку снова!"
 
-#: qcsrc/menu/xonotic/maplist.qc:291
+#: qcsrc/menu/xonotic/maplist.qc:288
 msgid ""
 "Huh? Can't play this (m is NULL). Refiltering so this won't happen again."
 msgstr ""
 "Что? Не удаётся проиграть (m = NULL). Перефильтровка, чтобы такого больше не "
 "случалось."
 
-#: qcsrc/menu/xonotic/maplist.qc:299
+#: qcsrc/menu/xonotic/maplist.qc:296
 #, c-format
 msgid "%s's Xonotic Server"
 msgstr "Сервер Xonotic от %s"
 
-#: qcsrc/menu/xonotic/maplist.qc:304
+#: qcsrc/menu/xonotic/maplist.qc:301
 msgid ""
 "Huh? Can't play this (invalid gametype). Refiltering so this won't happen "
 "again."
@@ -14802,6 +14843,38 @@ msgstr "Отбрасывание, испытываемое любым игрок
 msgid "Various fun changes to physics and movement."
 msgstr "Различные забавные изменения физики и движения."
 
+#: qcsrc/menu/xonotic/mutatortab.qc:477
+msgid "Dynamic respawn time"
+msgstr "Динамическое время возрождения"
+
+#: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:494
+#: qcsrc/menu/xonotic/mutatortab.qc:500
+#, c-format
+msgid "%s:"
+msgstr "%s:"
+
+#: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:500
+#, c-format
+msgid "Maximum multiplier"
+msgstr "Максимальный множитель"
+
+#: qcsrc/menu/xonotic/mutatortab.qc:486
+msgid "Dynamic handicap"
+msgstr "Динамический гандикап"
+
+#: qcsrc/menu/xonotic/mutatortab.qc:494
+#, c-format
+msgid "Minimum multiplier"
+msgstr "Минимальный множитель"
+
+#: qcsrc/menu/xonotic/mutatortab.qc:496
+msgid "Values less than 1 buff players with low scores"
+msgstr "Значения менее 1 усиливают игроков с низкими числом очков"
+
+#: qcsrc/menu/xonotic/mutatortab.qc:507
+msgid "Options to dynamically balance players mid-match."
+msgstr "Параметры для динамического баланса игроков в середине матча."
+
 #: qcsrc/menu/xonotic/mutatortab.qh:33
 msgid "Weapon arena"
 msgstr "Арена оружия"
@@ -14818,11 +14891,15 @@ msgstr "Вспомогательное оружие"
 msgid "Custom physics"
 msgstr "Пользовательская физика"
 
-#: qcsrc/menu/xonotic/playerlist.qc:114
+#: qcsrc/menu/xonotic/mutatortab.qh:83
+msgid "Dynamic balancing"
+msgstr "Динамический баланс"
+
+#: qcsrc/menu/xonotic/playerlist.qc:115
 msgid "spectator"
 msgstr "зритель"
 
-#: qcsrc/menu/xonotic/playermodel.qc:155
+#: qcsrc/menu/xonotic/playermodel.qc:154
 msgid "<no model found>"
 msgstr "<модель игрока не найдена>"
 
@@ -14861,30 +14938,30 @@ msgstr "Арена"
 msgid "Type"
 msgstr "Режим"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1055
+#: qcsrc/menu/xonotic/serverlist.qc:1068
 #, c-format
 msgid "AES level %d"
 msgstr "Уровень AES %d"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1055
+#: qcsrc/menu/xonotic/serverlist.qc:1068
 msgid "ENC^none"
 msgstr "нет"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1055
+#: qcsrc/menu/xonotic/serverlist.qc:1068
 msgid "encryption:"
 msgstr "шифрование:"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1056
+#: qcsrc/menu/xonotic/serverlist.qc:1069
 #, c-format
 msgid "mod: %s"
 msgstr "мод: %s"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1058
+#: qcsrc/menu/xonotic/serverlist.qc:1071
 #, c-format
 msgid "modified settings"
 msgstr "изменённые настройки"
 
-#: qcsrc/menu/xonotic/serverlist.qc:1058
+#: qcsrc/menu/xonotic/serverlist.qc:1071
 #, c-format
 msgid "official settings"
 msgstr "официальные настройки"
@@ -14946,6 +15023,10 @@ msgstr "Откл."
 msgid "%s dB"
 msgstr "%s дБ"
 
+#: qcsrc/menu/xonotic/slider_display.qc:12
+msgid "Display number"
+msgstr "Число мониторов"
+
 #: qcsrc/menu/xonotic/slider_picmip.qc:12
 msgid ""
 "Change the sharpness of the textures. Lowering it will effectively reduce "
@@ -14954,7 +15035,7 @@ msgstr ""
 "Изменение резкости текстур. Снижение улучшит расход памяти, но сделает "
 "текстуры размытыми."
 
-#: qcsrc/menu/xonotic/slider_resolution.qc:130
+#: qcsrc/menu/xonotic/slider_resolution.qc:135
 msgid "Screen resolution"
 msgstr "Разрешение экрана"
 
@@ -14970,107 +15051,107 @@ msgstr "Нормально"
 msgid "FADESPEED^Fast"
 msgstr "Быстро"
 
-#: qcsrc/menu/xonotic/statslist.qc:37
+#: qcsrc/menu/xonotic/statslist.qc:38
 msgid "January"
 msgstr "Январь"
 
-#: qcsrc/menu/xonotic/statslist.qc:38
+#: qcsrc/menu/xonotic/statslist.qc:39
 msgid "February"
 msgstr "Февраль"
 
-#: qcsrc/menu/xonotic/statslist.qc:39
+#: qcsrc/menu/xonotic/statslist.qc:40
 msgid "March"
 msgstr "Март"
 
-#: qcsrc/menu/xonotic/statslist.qc:40
+#: qcsrc/menu/xonotic/statslist.qc:41
 msgid "April"
 msgstr "Апрель"
 
-#: qcsrc/menu/xonotic/statslist.qc:41
+#: qcsrc/menu/xonotic/statslist.qc:42
 msgid "May"
 msgstr "Май"
 
-#: qcsrc/menu/xonotic/statslist.qc:42
+#: qcsrc/menu/xonotic/statslist.qc:43
 msgid "June"
 msgstr "Июнь"
 
-#: qcsrc/menu/xonotic/statslist.qc:43
+#: qcsrc/menu/xonotic/statslist.qc:44
 msgid "July"
 msgstr "Июль"
 
-#: qcsrc/menu/xonotic/statslist.qc:44
+#: qcsrc/menu/xonotic/statslist.qc:45
 msgid "August"
 msgstr "Август"
 
-#: qcsrc/menu/xonotic/statslist.qc:45
+#: qcsrc/menu/xonotic/statslist.qc:46
 msgid "September"
 msgstr "Сентябрь"
 
-#: qcsrc/menu/xonotic/statslist.qc:46
+#: qcsrc/menu/xonotic/statslist.qc:47
 msgid "October"
 msgstr "Октябрь"
 
-#: qcsrc/menu/xonotic/statslist.qc:47
+#: qcsrc/menu/xonotic/statslist.qc:48
 msgid "November"
 msgstr "Ноябрь"
 
-#: qcsrc/menu/xonotic/statslist.qc:48
+#: qcsrc/menu/xonotic/statslist.qc:49
 msgid "December"
 msgstr "Декабрь"
 
 #. TRANSLATORS: %MMMM: Month name, %d: day number, %y: year.
 #. "%MM" (zero-padded month number), "%M" (month number), "%dd" (zero-padded day number), "%yy" (last two digits of the year) are supported too.
-#: qcsrc/menu/xonotic/statslist.qc:56
+#: qcsrc/menu/xonotic/statslist.qc:57
 #, no-c-format
 msgid "DATE^%MMMM %d, %y"
 msgstr "%d %MMMM %y"
 
-#: qcsrc/menu/xonotic/statslist.qc:118
+#: qcsrc/menu/xonotic/statslist.qc:119
 msgid "Joined:"
 msgstr "Присоединился:"
 
-#: qcsrc/menu/xonotic/statslist.qc:123
+#: qcsrc/menu/xonotic/statslist.qc:124
 msgid "Last match:"
 msgstr "Последний матч:"
 
-#: qcsrc/menu/xonotic/statslist.qc:128
+#: qcsrc/menu/xonotic/statslist.qc:129
 msgid "Time played:"
 msgstr "Время в игре:"
 
-#: qcsrc/menu/xonotic/statslist.qc:133 qcsrc/menu/xonotic/statslist.qc:219
+#: qcsrc/menu/xonotic/statslist.qc:134 qcsrc/menu/xonotic/statslist.qc:220
 msgid "Favorite map:"
 msgstr "Любимая арена:"
 
-#: qcsrc/menu/xonotic/statslist.qc:156
+#: qcsrc/menu/xonotic/statslist.qc:157
 #, c-format
 msgid "Matches:"
 msgstr "Матчи:"
 
-#: qcsrc/menu/xonotic/statslist.qc:161
+#: qcsrc/menu/xonotic/statslist.qc:162
 #, c-format
 msgid "Wins/Losses:"
 msgstr "Победы/поражения:"
 
-#: qcsrc/menu/xonotic/statslist.qc:162
+#: qcsrc/menu/xonotic/statslist.qc:163
 #, c-format
 msgid "Win percentage:"
 msgstr "Процент побед:"
 
-#: qcsrc/menu/xonotic/statslist.qc:173
+#: qcsrc/menu/xonotic/statslist.qc:174
 #, c-format
 msgid "Kills/Deaths:"
 msgstr "Убийства/смерти:"
 
-#: qcsrc/menu/xonotic/statslist.qc:179
+#: qcsrc/menu/xonotic/statslist.qc:180
 #, c-format
 msgid "Kill-death ratio:"
 msgstr "Соотношение уб/см:"
 
-#: qcsrc/menu/xonotic/statslist.qc:214
+#: qcsrc/menu/xonotic/statslist.qc:215
 msgid "Skill:"
 msgstr "Мастерство:"
 
-#: qcsrc/menu/xonotic/statslist.qc:241
+#: qcsrc/menu/xonotic/statslist.qc:242
 msgid "* = unranked"
 msgstr "* = без рейтинга"
 
