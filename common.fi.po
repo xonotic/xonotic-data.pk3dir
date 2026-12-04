@@ -3792,6 +3792,9 @@ msgid ""
 "players. If other nade types are destroyed before they detonate, they "
 "instead explode similarly to this, without doing their special effects."
 msgstr ""
+"(normaali) %s räjähtää lyhyen viiveen jälkeen vahingoittaen läheisiä "
+"pelaajia. Jos muut naattityypit tuhotaan ennen niiden räjähtämistään, ne "
+"räjähtävät samalla tavalla kuin tämä tekemättä erikoisvaikutuksiaan."
 
 #: qcsrc/common/mutators/mutator/nades/nade/normal.qc:28
 #, c-format
@@ -8562,6 +8565,10 @@ msgid ""
 "it explodes on impact. If the primary fire is held, the rocket can be guided "
 "by the user's aim, allowing steering it towards enemies."
 msgstr ""
+"%s laukoo kauko-ohjattavan raketin, joka tekee huomattavaa vahinkoa "
+"räjähtäessään osumasta. Jos ensisijaista tulitusta pitää pohjassa, rakettia "
+"voi ohjata käyttäjän tähtäyksellä, mikä mahdollistaa ohjaamisen vihollista "
+"kohti."
 
 #: qcsrc/common/weapons/weapon/devastator.qc:534
 msgid ""
