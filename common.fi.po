@@ -4383,6 +4383,8 @@ msgid ""
 "allow you to easily dominate a map, so it's often highly contested when it "
 "spawns in."
 msgstr ""
+"%s on yksi etsityimmistä esineistä kartalla, koska sen kyvyllä voi helposti "
+"hallita karttaa, joten siitä yleensä kilpaillaan kovasti, kun se luodaan."
 
 #: qcsrc/common/mutators/mutator/powerups/powerup/strength.qh:47
 #: qcsrc/common/mutators/mutator/powerups/powerup/strength.qh:50
@@ -8992,6 +8994,8 @@ msgid ""
 "manually with the %s. Also, it needs to be reloaded after its magazine is "
 "emptied."
 msgstr ""
+"Toisin kuin %s, toissijainen tulitus ei zoomaa, joten %s on käytettävissä "
+"manuaalisesti, %s mukana. Se myös pitää ladata, kun lipas on tyhjä."
 
 #: qcsrc/common/weapons/weapon/rifle.qc:253
 msgid "zoom"
@@ -13814,6 +13818,8 @@ msgid ""
 "Therefore, keeping %s held while moving quickly is one of the most essential "
 "movement strategies, used by all experienced players."
 msgstr ""
+"Siten pitämällä %s pohjassa nopeasti liikkuessa on yksi tärkeimmistä "
+"liikkumisstrategioista, jota käyttävät kaikki kokeneet pelaajat."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:85
 msgid ""
