@@ -13,7 +13,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-29 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: LegendGuard, 2020\n"
+"Last-Translator: nin hum <ninhum@gmx.com>, 2024-2026\n"
 "Language-Team: Galician (http://app.transifex.com/team-xonotic/xonotic/"
 "language/gl/)\n"
 "Language: gl\n"
@@ -11753,7 +11753,7 @@ msgstr "Estatísticas:"
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_termsofservice.qc:36
 #: qcsrc/menu/xonotic/dialog_termsofservice.qc:40
 msgid "Error reading terms of service"
-msgstr ""
+msgstr "Erro ao ler os termos do servizo"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:21
@@ -11937,7 +11937,7 @@ msgstr "Ferramentas de área de proba"
 
 #: qcsrc/menu/xonotic/dialog_settings.qc:16
 msgid "Graphics"
-msgstr ""
+msgstr "Gráficos"
 
 #: qcsrc/menu/xonotic/dialog_settings.qc:17
 msgid "Game"
@@ -11961,7 +11961,7 @@ msgstr "Cambia a configuración do xogo"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:29
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:32
 msgid "Master:"
@@ -12013,7 +12013,7 @@ msgstr "Silenciar os sons cando non está activo"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:108
 msgid "Sound Settings"
-msgstr ""
+msgstr "Configuración do son"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:110
 msgid "Frequency:"
@@ -12694,11 +12694,11 @@ msgstr "Aliñar á dereita"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:94
 msgid "Swaying"
-msgstr ""
+msgstr "Abaneo"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:98
 msgid "Bobbing"
-msgstr ""
+msgstr "Cabeceo"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:111
 msgid "Apply team colors to weapon beam effects:"
@@ -12936,7 +12936,7 @@ msgstr "Non se debuxarán partículas máis afastadas que esta"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:42
 msgid "Realtime"
-msgstr ""
+msgstr "En tempo real"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:44
 msgid "Corona brightness:"
@@ -13036,7 +13036,7 @@ msgstr "Activar o uso de mapas de brillo nas texturas cos admitan"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qh:7
 msgid "Lighting"
-msgstr ""
+msgstr "Iluminación"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:24
 #: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qh:7
@@ -13090,7 +13090,7 @@ msgstr "Permitir atravesar paredes mentres se observa"
 #: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:27
 #: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qh:7
 msgid "Rendering"
-msgstr ""
+msgstr "Renderizado"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:29
 msgid "Brightness:"
@@ -13374,7 +13374,7 @@ msgstr "Resolución:"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:52
 msgid "Display:"
-msgstr ""
+msgstr "Pantalla:"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:56
 msgid "Font/UI size:"
@@ -14877,35 +14877,37 @@ msgstr "Varios trocos divertidos na física e no movemento."
 
 #: qcsrc/menu/xonotic/mutatortab.qc:477
 msgid "Dynamic respawn time"
-msgstr ""
+msgstr "Tempo de reaparición dinámico"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:494
 #: qcsrc/menu/xonotic/mutatortab.qc:500
 #, c-format
 msgid "%s:"
-msgstr ""
+msgstr "%s:"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:500
 #, c-format
 msgid "Maximum multiplier"
-msgstr ""
+msgstr "Multiplicador máximo"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:486
 msgid "Dynamic handicap"
-msgstr ""
+msgstr "Desvantaxe dinámica"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:494
 #, c-format
 msgid "Minimum multiplier"
-msgstr ""
+msgstr "Multiplicador mínimo"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:496
 msgid "Values less than 1 buff players with low scores"
 msgstr ""
+"Os valores inferiores a 1 melloran as capacidades dos xogadores con "
+"puntuacións baixas"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:507
 msgid "Options to dynamically balance players mid-match."
-msgstr ""
+msgstr "Opcións para equilibrar dinamicamente os xogadores durante a partida."
 
 #: qcsrc/menu/xonotic/mutatortab.qh:33
 msgid "Weapon arena"
@@ -14925,7 +14927,7 @@ msgstr "Física personalizada"
 
 #: qcsrc/menu/xonotic/mutatortab.qh:83
 msgid "Dynamic balancing"
-msgstr ""
+msgstr "Equilibrado dinámico"
 
 #: qcsrc/menu/xonotic/playerlist.qc:115
 msgid "spectator"
@@ -15058,7 +15060,7 @@ msgstr "%s dB"
 
 #: qcsrc/menu/xonotic/slider_display.qc:12
 msgid "Display number"
-msgstr ""
+msgstr "Amosar número"
 
 #: qcsrc/menu/xonotic/slider_picmip.qc:12
 msgid ""
