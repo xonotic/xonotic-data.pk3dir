@@ -857,7 +857,7 @@ void Item_CopyFields(entity this, entity to)
 	to.cnt = this.cnt;
 	to.team = this.team;
 	to.spawnfunc_checked = true;
-	// TODO: copy respawn times? this may not be desirable in some cases
+	// copying respawn times would be undesirable in some replacement cases
 	//to.respawntime = this.respawntime;
 	//to.respawntimejitter = this.respawntimejitter;
 
