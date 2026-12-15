@@ -4114,6 +4114,9 @@ msgid ""
 "amount of it in %s. It has a limited magazine size, so needs reloading after "
 "several shots."
 msgstr ""
+"Ensisijainen tulitus kuluttaa %s ammusta, vaikka synnyt loputtomalla "
+"määrällä pelissä %s. Sillä on rajallinen lipaskoko, joten sitä pitää ladata "
+"muutaman laukauksen jälkeen."
 
 #: qcsrc/common/mutators/mutator/overkill/okhmg.qc:178
 #: qcsrc/common/mutators/mutator/overkill/okmachinegun.qc:172
@@ -4187,6 +4190,8 @@ msgid ""
 "The primary fire consumes %s ammo, although you spawn with an infinite "
 "amount of it in %s."
 msgstr ""
+"Ensisijainen tulitus kuluttaa %s ammusta, vaikka synnyt loputtomalla "
+"määrällä pelissä %s."
 
 #: qcsrc/common/mutators/mutator/overkill/okrpc.qc:259
 #, c-format
@@ -8730,6 +8735,8 @@ msgid ""
 "The %s (or HLAC for short) fires lasers in quick succession. The projectiles "
 "it fires are similar to those of the %s."
 msgstr ""
+"%s (tai lyhyesti HLAC) ampuu lasereita nopeasti peräkkäin. Se ampuu ammuksia "
+"samaan tapaan kuin %s."
 
 #: qcsrc/common/weapons/weapon/hlac.qc:250
 msgid ""
@@ -8811,6 +8818,8 @@ msgid ""
 "It isn't available very often on maps, unless the %s mutator is active, in "
 "which all players have it on their offhand, used with %s."
 msgstr ""
+"Ei ole kovin usein saatavilla kartoilla, paitsi jos %s-muovaaja on "
+"aktiivinen, jolloin kaikki pelaajat saavat sen toiseen käteensä, %s mukana."
 
 #: qcsrc/common/weapons/weapon/hook.qh:36
 msgid "Grappling Hook"
