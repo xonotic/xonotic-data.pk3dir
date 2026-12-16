@@ -28,7 +28,7 @@ void XonoticGameMenuDialog_draw(entity me)
 		if (btn.toString(btn) == _("Restart level"))
 		{
 			btn.setText(btn, _("Join!"));
-			btn.onClickCommand = "join";
+			btn.onClickCommand = "team_selection_show";
 			btn.color = '0 1 0';
 			btn.colorF = '0 1 0';
 		}
@@ -64,7 +64,7 @@ void XonoticGameMenuDialog_fill(entity me)
 		me.TD(me, 1, 1, e = makeXonoticCommandButton(_("Quick menu"), '0 0 0', "quickmenu", COMMANDBUTTON_CLOSE));
 	me.TR(me);
 	me.TR(me);
-		me.TD(me, 1, 1, e = me.joinButton = makeXonoticCommandButton(_("Join!"), '0 1 0', "join", COMMANDBUTTON_CLOSE));
+		me.TD(me, 1, 1, e = me.joinButton = makeXonoticCommandButton(_("Join!"), '0 1 0', "team_selection_show", COMMANDBUTTON_CLOSE));
 	me.TR(me);
 		me.TD(me, 1, 1, e = makeXonoticCommandButton(_("Spectate"), '0 0 0', "spec", COMMANDBUTTON_CLOSE));
 	me.TR(me);
