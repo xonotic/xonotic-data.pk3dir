@@ -138,7 +138,7 @@ void HUD_InfoMessages(bool should_draw)
 			img_curr_group = M_ARGV(2, int);
 
 			if (!mutator_returnvalue && !wants_join)
-				InfoMessage(sprintf(_("^1Press ^3%s^1 to join"), getcommandkey(_("jump"), "+jump")));
+				InfoMessage(sprintf(_("^1Press ^3%s^1 to join"), getcommandkey((teamplay ? _("auto-join team") : _("join")), "team_auto")));
 		}
 
 		if (wants_join > 0)
