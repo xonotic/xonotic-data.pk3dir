@@ -4,6 +4,7 @@
 #
 # Translators:
 # 63f334ffc0709ba0fc2361b80bf3c0f0_00ffd1e <ab96c93ca0ac55ba7fa06385427e60dd_878890>, 2020
+# yuvaldolev, 2026
 # nad le <nadavlevi726@gmail.com>, 2018
 # Omer I.S., 2020
 # 63f334ffc0709ba0fc2361b80bf3c0f0_00ffd1e <ab96c93ca0ac55ba7fa06385427e60dd_878890>, 2020
@@ -17,7 +18,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-11-29 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: Omer I.S., 2020\n"
+"Last-Translator: yuvaldolev, 2026\n"
 "Language-Team: Hebrew (http://app.transifex.com/team-xonotic/xonotic/"
 "language/he/)\n"
 "Language: he\n"
@@ -29,7 +30,7 @@ msgstr ""
 
 #: qcsrc/client/command/cl_cmd.qc:436 qcsrc/client/hud/panel/racetimer.qc:130
 msgid "Checkpoint times:"
-msgstr ""
+msgstr "זמני צ'קפוינט:"
 
 #: qcsrc/client/hud/hud_config.qc:79
 #, c-format
@@ -43,7 +44,7 @@ msgstr "^1לא היה ניתן לכתוב אל %s"
 
 #: qcsrc/client/hud/panel/centerprint.qc:200
 msgid "Title"
-msgstr ""
+msgstr "כותרת"
 
 #: qcsrc/client/hud/panel/centerprint.qc:204
 #, c-format
@@ -69,7 +70,7 @@ msgstr "הודעה גנרית"
 #: qcsrc/client/hud/panel/centerprint.qc:293
 #: qcsrc/client/hud/panel/centerprint.qc:303
 msgid "vs"
-msgstr ""
+msgstr "מול"
 
 #: qcsrc/client/hud/panel/chat.qc:168
 msgid "^3Player^7: This is the chat area."
@@ -81,7 +82,7 @@ msgstr "^3שחקן^7: זהו אזור הצ'אט."
 #: qcsrc/client/hud/panel/racetimer.qc:222
 #, c-format
 msgid "Checkpoint %d"
-msgstr ""
+msgstr "צ'קפוינט %d"
 
 #: qcsrc/client/hud/panel/engineinfo.qc:71
 #, c-format
@@ -105,7 +106,7 @@ msgstr "^1לחיצה על ^3%s^1 להשקפה"
 #: qcsrc/client/hud/panel/infomessages.qc:117
 #: qcsrc/menu/xonotic/keybinder.qc:73
 msgid "primary fire"
-msgstr ""
+msgstr "ירי ראשי"
 
 #: qcsrc/client/hud/panel/infomessages.qc:119
 #, c-format
@@ -145,7 +146,7 @@ msgstr "זריקת כלי הנשק"
 #: qcsrc/client/hud/panel/infomessages.qc:125
 #: qcsrc/menu/xonotic/keybinder.qc:74
 msgid "secondary fire"
-msgstr ""
+msgstr "ירי משני"
 
 #: qcsrc/client/hud/panel/infomessages.qc:127
 #, c-format
@@ -176,7 +177,7 @@ msgstr ""
 #: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
 #: qcsrc/menu/xonotic/mutatortab.qc:374
 msgid "jump"
-msgstr ""
+msgstr "קפוץ"
 
 #: qcsrc/client/hud/panel/infomessages.qc:147
 #, c-format
@@ -241,7 +242,7 @@ msgstr ""
 
 #: qcsrc/client/hud/panel/infomessages.qc:223
 msgid "Teams are unbalanced!"
-msgstr ""
+msgstr "הקבוצות לא מאוזנות"
 
 #: qcsrc/client/hud/panel/infomessages.qc:226
 #, c-format
@@ -251,7 +252,7 @@ msgstr ""
 #: qcsrc/client/hud/panel/infomessages.qc:226
 #: qcsrc/menu/xonotic/keybinder.qc:160
 msgid "team selection"
-msgstr ""
+msgstr "בחירת קבוצה"
 
 #: qcsrc/client/hud/panel/infomessages.qc:239
 msgid "^1Spectating this player:"
@@ -285,7 +286,7 @@ msgstr "שחקן %d"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:222
 msgid "Standard quick menu"
-msgstr ""
+msgstr "תפריט מהיר סטנדרטי"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:653
 #: qcsrc/client/hud/panel/quickmenu.qc:655
@@ -334,7 +335,7 @@ msgstr "לשלוח באנגלית"
 #: qcsrc/client/hud/panel/quickmenu.qc:851
 #: qcsrc/client/hud/panel/quickmenu.qc:867
 msgid "Team chat"
-msgstr ""
+msgstr "צ'אט קבוצה"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:852
 msgid "strength soon"
@@ -481,11 +482,11 @@ msgstr ""
 
 #: qcsrc/client/hud/panel/quickmenu.qc:878
 msgid "FPS"
-msgstr ""
+msgstr "FPS"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:879
 msgid "Net graph"
-msgstr ""
+msgstr "גרף רשת"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:882
 #: qcsrc/client/hud/panel/quickmenu.qc:885
@@ -555,7 +556,7 @@ msgstr ""
 
 #: qcsrc/client/hud/panel/quickmenu.qc:917
 msgid "Server quick menu"
-msgstr ""
+msgstr "תפריט מהיר של השרת"
 
 #: qcsrc/client/hud/panel/quickmenu.qc:919
 msgid "Waypoint editor menu"
@@ -1137,7 +1138,7 @@ msgstr ""
 #: qcsrc/client/hud/panel/scoreboard.qc:2595
 #: qcsrc/menu/xonotic/dialog_teamselect.qh:7
 msgid "Team Selection"
-msgstr "בחירת צוות"
+msgstr "בחירת קבוצה"
 
 #: qcsrc/client/hud/panel/scoreboard.qc:2609
 #, c-format
@@ -9026,11 +9027,11 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/credits.qc:7
 msgid "Core Team"
-msgstr "הצוות העיקרי"
+msgstr "הקבוצה העיקרית"
 
 #: qcsrc/menu/xonotic/credits.qc:16
 msgid "Extended Team"
-msgstr "הצוות המורחב"
+msgstr "הקבוצה המורחבת"
 
 #: qcsrc/menu/xonotic/credits.qc:35
 msgid "Website"
@@ -9326,7 +9327,7 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:46
 msgid "Main menu"
-msgstr ""
+msgstr "תפריט ראשי"
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:50
 #: qcsrc/menu/xonotic/dialog_multiplayer.qc:13
@@ -9350,7 +9351,7 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:64
 msgid "Quick menu"
-msgstr ""
+msgstr "תפריט מהיר"
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qc:69
 #: qcsrc/menu/xonotic/dialog_welcome.qc:137
@@ -9359,7 +9360,7 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_gamemenu.qh:8
 msgid "Game menu"
-msgstr ""
+msgstr "תפריט משרח"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_ammo.qc:18
 msgid "Show only current ammo type"
@@ -10413,19 +10414,19 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:117
 msgid "Teams:"
-msgstr "צוותים:"
+msgstr "קבוצות:"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:120
 msgid "2 teams"
-msgstr "2 צוותים"
+msgstr "2 קבוצות"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:121
 msgid "3 teams"
-msgstr "3 צוותים"
+msgstr "3 קבוצות"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:122
 msgid "4 teams"
-msgstr "4 צוותים"
+msgstr "4 קבוצות"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_create.qc:125
 msgid "Player slots:"
