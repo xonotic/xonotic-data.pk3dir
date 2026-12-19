@@ -154,7 +154,7 @@ void KeyBinds_BuildList()
 		KEYBIND_DEF_SPECIAL_WITH_ICON(console_shortcut  , _("enter console"), "");
 	KEYBIND_DEF("menu_showquitdialog"                   , _("quit"));
 	KEYBIND_DEF("team_auto"                             , _("join / auto-join team"));
-	KEYBIND_DEF("team_selection_show"                   , _("team selection"));
+	KEYBIND_DEF("team_selection_show"                   , _("join / team selection"));
 	KEYBIND_DEF("spec"                                  , _("spectate"));
 	KEYBIND_EMPTY_LINE();
 

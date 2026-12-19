@@ -1864,7 +1864,10 @@ void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 
 	if (autocvar__scoreboard_team_selection)
 	{
-		Scoreboard_UI_Enable(1);
+		if (teamplay)
+			Scoreboard_UI_Enable(1);
+		else
+			localcmd("\ncmd join\n");
 		cvar_set("_scoreboard_team_selection", "0");
 	}
 	scoreboard_active = Scoreboard_WouldDraw();
