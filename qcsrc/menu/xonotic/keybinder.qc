@@ -153,11 +153,8 @@ void KeyBinds_BuildList()
 		string console_shortcut = strcat(translate_key("SHIFT"), "+", translate_key("ESCAPE"));
 		KEYBIND_DEF_SPECIAL_WITH_ICON(console_shortcut  , _("enter console"), "");
 	KEYBIND_DEF("menu_showquitdialog"                   , _("quit"));
-	KEYBIND_EMPTY_LINE();
-
-	KEYBIND_HEADER(_("Teamplay"));
-	KEYBIND_DEF("team_auto"                             , _("auto-join team"));
-	KEYBIND_DEF("team_selection_show"                   , _("team selection"));
+	KEYBIND_DEF("team_auto"                             , _("join / auto-join team"));
+	KEYBIND_DEF("team_selection_show"                   , _("join / team selection"));
 	KEYBIND_DEF("spec"                                  , _("spectate"));
 	KEYBIND_EMPTY_LINE();
 
