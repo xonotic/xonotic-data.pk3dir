@@ -15,32 +15,29 @@
 #include <server/scores.qh>
 #include <server/scores_rules.qh>
 
-/// \brief Describes a state of team balance data entity.
+/// Describes a state of team balance data entity
 enum
 {
-	TEAM_BALANCE_UNINITIALIZED, ///< The team balance has not been initialized.
-	/// \brief TeamBalance_CheckAllowedTeams has been called.
-	TEAM_BALANCE_TEAMS_CHECKED,
-	/// \brief TeamBalance_GetTeamCounts has been called.
-	TEAM_BALANCE_TEAM_COUNTS_FILLED
+	TEAM_BALANCE_UNINITIALIZED, ///< The team balance has not been initialized
+	TEAM_BALANCE_TEAMS_CHECKED, ///< TeamBalance_CheckAllowedTeams has been called
+	TEAM_BALANCE_TEAM_COUNTS_FILLED ///< TeamBalance_GetTeamCounts has been called
 };
 
-/// \brief Indicates that the player is not allowed to join a team.
-const int TEAM_NOT_ALLOWED = -1;
+const int TEAM_NOT_ALLOWED = -1; ///< Indicates that the player is not allowed to join a team
 
-.int m_team_balance_state; ///< Holds the state of the team balance data entity.
-.entity m_team_balance_team[NUM_TEAMS]; ///< ???
+.int m_team_balance_state; ///< Holds the state of the team balance data entity
+.entity m_team_balance_team[NUM_TEAMS];
 
-.int m_num_players; ///< Number of players (both humans and bots) in a team.
-.int m_num_players_net; ///< .m_num_players but excluding bots that would leave if a human joined their team.
-.int m_num_bots; ///< Number of bots in a team.
+.int m_num_players; ///< Number of players (both humans and bots) in a team
+.int m_num_players_net; ///< .m_num_players but excluding bots that would leave if a human joined their team
+.int m_num_bots; ///< Number of bots in a team
 
 string autocvar_g_forced_team_red;
 string autocvar_g_forced_team_blue;
 string autocvar_g_forced_team_yellow;
 string autocvar_g_forced_team_pink;
 
-entity g_team_entities[NUM_TEAMS]; ///< Holds global team entities.
+entity g_team_entities[NUM_TEAMS]; ///< Holds global team entities
 
 void _SpawnTeam(string teament_classname, int team_num)
 {
@@ -131,7 +128,7 @@ void setcolor(entity this, int clr)
 {
 #if 1
 	this.clientcolors = clr;
-	if(teamplay)
+	if (teamplay)
 		this.team = (clr & 15) + 1;
 	else
 		this.team = -1;
@@ -178,10 +175,8 @@ bool Player_SetTeamIndex(entity player, int index)
 
 	int old_index = Team_TeamToIndex(player.team);
 	if (MUTATOR_CALLHOOK(Player_ChangeTeam, player, old_index, index) == true)
-	{
-		// Mutator has blocked team change.
-		return false;
-	}
+		return false; // mutator has blocked team change
+
 	if (new_team == -1)
 	{
 		if (teamplay) // sanity check, if false this code path should never be reached anyway
@@ -194,10 +189,9 @@ bool Player_SetTeamIndex(entity player, int index)
 	return true;
 }
 
-/** Returns true when enough players are queued that the next will join directly
- * to the only available team (also triggering the joins of the queued players).
- * Optionally only counts players who selected a specific team when joining the queue.
- */
+/// Returns true when enough players are queued that the next will join directly
+/// to the only available team (also triggering the joins of the queued players).
+/// Optionally only counts players who selected a specific team when joining the queue.
 bool QueuedPlayersReady(entity this, bool checkspecificteam)
 {
 	int numplayersqueued = 0;
@@ -252,9 +246,7 @@ bool SetPlayerTeam(entity player, int team_index, int type)
 			CS(player).idlekick_lasttimeleft = 0;
 		}
 		else if (!CS(player).just_joined && player.frags != FRAGS_SPECTATOR)
-		{
 			Send_Notification(NOTIF_ALL, NULL, MSG_INFO, INFO_QUIT_SPECTATE, player.netname);
-		}
 	}
 
 	return true;
@@ -280,22 +272,16 @@ void Player_SetForcedTeamIndex(entity player, int team_index)
 	{
 		case TEAM_FORCE_SPECTATOR:
 		case TEAM_FORCE_DEFAULT:
-		{
 			player.team_forced = team_index;
 			break;
-		}
 		default:
-		{
 			if (!Team_IsValidIndex(team_index))
-			{
 				LOG_FATAL("Invalid team index.");
-			}
 			else
 			{
 				player.team_forced = team_index;
 				break;
 			}
-		}
 	}
 }
 
@@ -325,7 +311,6 @@ int Player_GetForcedTeamIndex(entity player)
 	else if (PlayerInList(player, autocvar_g_forced_team_pink))
 		return 4;
 	else
-	{
 		switch (autocvar_g_forced_team_otherwise)
 		{
 			case "red":
@@ -340,7 +325,7 @@ int Player_GetForcedTeamIndex(entity player)
 			case "spectator":
 				return TEAM_FORCE_SPECTATOR;
 		}
-	}
+
 	return TEAM_FORCE_DEFAULT;
 }
 
@@ -360,7 +345,7 @@ entity TeamBalance_CheckAllowedTeams(entity for_whom)
 	{
 		entity team_ent = balance.m_team_balance_team[i] = spawn();
 		team_ent.m_team_score = g_team_entities[i].m_team_score;
-		team_ent.m_num_players = teamplay_bitmask & BIT(i) ? 0 : TEAM_NOT_ALLOWED;
+		team_ent.m_num_players = (teamplay_bitmask & BIT(i)) ? 0 : TEAM_NOT_ALLOWED;
 	}
 	setthink(balance, TeamBalance_Destroy);
 	balance.nextthink = time;
@@ -374,33 +359,21 @@ entity TeamBalance_CheckAllowedTeams(entity for_whom)
 			if (IS_BOT_CLIENT(for_whom))
 			{
 				if (TeamBalance_IsTeamAllowedInternal(balance, 4))
-				{
 					TeamBalance_BanTeamsExcept(balance, 4);
-				}
 				else if (TeamBalance_IsTeamAllowedInternal(balance, 3))
-				{
 					TeamBalance_BanTeamsExcept(balance, 3);
-				}
 				else
-				{
 					TeamBalance_BanTeamsExcept(balance, 2);
-				}
 				// no further cases, we know at least 2 teams exist
 			}
 			else
 			{
 				if (TeamBalance_IsTeamAllowedInternal(balance, 1))
-				{
 					TeamBalance_BanTeamsExcept(balance, 1);
-				}
 				else if (TeamBalance_IsTeamAllowedInternal(balance, 2))
-				{
 					TeamBalance_BanTeamsExcept(balance, 2);
-				}
 				else
-				{
 					TeamBalance_BanTeamsExcept(balance, 3);
-				}
 				// no further cases, bots have one of the teams
 			}
 		}
@@ -410,33 +383,21 @@ entity TeamBalance_CheckAllowedTeams(entity for_whom)
 			if (IS_BOT_CLIENT(for_whom))
 			{
 				if (TeamBalance_IsTeamAllowedInternal(balance, 1))
-				{
 					TeamBalance_BanTeamsExcept(balance, 1);
-				}
 				else if (TeamBalance_IsTeamAllowedInternal(balance, 2))
-				{
 					TeamBalance_BanTeamsExcept(balance, 2);
-				}
 				else
-				{
 					TeamBalance_BanTeamsExcept(balance, 3);
-				}
 				// no further cases, we know at least 2 teams exist
 			}
 			else
 			{
 				if (TeamBalance_IsTeamAllowedInternal(balance, 4))
-				{
 					TeamBalance_BanTeamsExcept(balance, 4);
-				}
 				else if (TeamBalance_IsTeamAllowedInternal(balance, 3))
-				{
 					TeamBalance_BanTeamsExcept(balance, 3);
-				}
 				else
-				{
 					TeamBalance_BanTeamsExcept(balance, 2);
-				}
 				// no further cases, bots have one of the teams
 			}
 		}
@@ -460,34 +421,23 @@ entity TeamBalance_CheckAllowedTeams(entity for_whom)
 void TeamBalance_Destroy(entity balance)
 {
 	if (balance == NULL)
-	{
 		return;
-	}
 	for (int i = 0; i < AVAILABLE_TEAMS; ++i)
-	{
 		delete(balance.(m_team_balance_team[i]));
-	}
 	delete(balance);
 }
 
 int TeamBalance_GetAllowedTeams(entity balance)
 {
 	if (balance == NULL)
-	{
 		LOG_FATAL("Team balance entity is NULL.");
-	}
 	if (balance.m_team_balance_state == TEAM_BALANCE_UNINITIALIZED)
-	{
 		LOG_FATAL("Team balance entity is not initialized.");
-	}
+
 	int result = 0;
 	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
-	{
 		if (TeamBalance_IsTeamAllowedInternal(balance, i))
-		{
 			result |= Team_IndexToBit(i);
-		}
-	}
 	return result;
 }
 
@@ -520,7 +470,6 @@ bool TeamBalance_AreEqual(entity ignore, bool would_leave)
 	TeamBalance_GetTeamCounts(balance, ignore);
 
 	int prev_size = 0, i = 1;
-
 	for (; i <= AVAILABLE_TEAMS; ++i)
 	{
 		entity team_ent = TeamBalance_GetTeamFromIndex(balance, i);
@@ -537,9 +486,9 @@ bool TeamBalance_AreEqual(entity ignore, bool would_leave)
 entity remove_countdown;
 void Remove_Countdown(entity this)
 {
-	if(this.lifetime <= 0 || TeamBalance_AreEqual(NULL, false))
+	if (this.lifetime <= 0 || TeamBalance_AreEqual(NULL, false))
 	{
-		if(this.lifetime <= 0)
+		if (this.lifetime <= 0)
 		{
 			Send_Notification(NOTIF_ALL, NULL, MSG_INFO, INFO_MOVETOSPEC_REMOVE, playername(remove_countdown.enemy.netname, remove_countdown.enemy.team, true));
 			PutObserverInServer(remove_countdown.enemy, true, true);
@@ -562,31 +511,33 @@ void Remove_Countdown(entity this)
 // FIXME: also don't kick the fc/bc/kc lol
 void TeamBalance_RemoveExcessPlayers(entity ignore)
 {
-	if(AVAILABLE_TEAMS != 2 || autocvar_g_campaign) return;
+	if (AVAILABLE_TEAMS != 2 || autocvar_g_campaign)
+		return;
 
 	entity balance = TeamBalance_CheckAllowedTeams(ignore);
 	TeamBalance_GetTeamCounts(balance, ignore);
 
 	int min = 0;
 
-	for(int i = 1; i <= AVAILABLE_TEAMS; ++i)
+	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
 	{
 		int cur = TeamBalance_GetTeamFromIndex(balance, i).m_num_players;
-		if(i == 1 || cur < min)
+		if (i == 1 || cur < min)
 			min = cur;
 	}
 
-	for(int tmi = 1; tmi <= AVAILABLE_TEAMS; ++tmi)
+	for (int tmi = 1; tmi <= AVAILABLE_TEAMS; ++tmi)
 	{
 		int cur = TeamBalance_GetTeamFromIndex(balance, tmi).m_num_players;
-		if(cur > 0 && cur > min) // If this team has excess players
+		if (cur > 0 && cur > min) // If this team has excess players
 		{
 			// Get newest player
 			int latest_join = 0;
 			entity latest_join_pl = NULL;
 
-			FOREACH_CLIENT(IS_REAL_CLIENT(it) || INGAME(it), {
-				if(it.team == Team_IndexToTeam(tmi) && CS(it).startplaytime > latest_join)
+			FOREACH_CLIENT(IS_REAL_CLIENT(it) || INGAME(it),
+			{
+				if (it.team == Team_IndexToTeam(tmi) && CS(it).startplaytime > latest_join)
 				{
 					latest_join = CS(it).startplaytime;
 					latest_join_pl = it;
@@ -594,10 +545,10 @@ void TeamBalance_RemoveExcessPlayers(entity ignore)
 			});
 
 			// Force player to spectate
-			if(latest_join_pl)
+			if (latest_join_pl)
 			{
 				// Send player to spectate
-				if(autocvar_g_balance_teams_remove_wait)
+				if (autocvar_g_balance_teams_remove_wait)
 				{
 					// Give a warning before moving to spect
 					if (!remove_countdown)
@@ -647,8 +598,10 @@ bool TeamBalance_QueuedPlayersTagIn(entity ignore)
 	for (j = 1; teamplayers_deficit > 0 && j <= maxclients; ++j)
 	{
 		it = ftoe(j);
-		if (it.wants_join <= 0 || it == ignore) continue;
-		if (TeamBalance_GetTeamFromIndex(balance, it.wants_join).m_num_players_net >= teamplayers_max) continue;
+		if (it.wants_join <= 0 || it == ignore)
+			continue;
+		if (TeamBalance_GetTeamFromIndex(balance, it.wants_join).m_num_players_net >= teamplayers_max)
+			continue;
 		Join(it, false);
 		++TeamBalance_GetTeam(balance, it.team).m_num_players_net;
 		--teamplayers_deficit;
@@ -658,7 +611,8 @@ bool TeamBalance_QueuedPlayersTagIn(entity ignore)
 	for (j = 1; teamplayers_deficit > 0 && j <= maxclients; ++j)
 	{
 		it = ftoe(j);
-		if (it.wants_join >= 0 || it == ignore) continue;
+		if (it.wants_join >= 0 || it == ignore)
+			continue;
 		Join(it, false);
 		--teamplayers_deficit; // don't need to update .m_num_players_net as we won't read it again
 	}
@@ -670,18 +624,11 @@ bool TeamBalance_QueuedPlayersTagIn(entity ignore)
 bool TeamBalance_IsTeamAllowed(entity balance, int index)
 {
 	if (balance == NULL)
-	{
 		LOG_FATAL("Team balance entity is NULL.");
-	}
 	if (balance.m_team_balance_state == TEAM_BALANCE_UNINITIALIZED)
-	{
 		LOG_FATAL("Team balance entity is not initialized.");
-	}
 	if (!Team_IsValidIndex(index))
-	{
-		LOG_FATALF("Team index is invalid: %f",
-			index);
-	}
+		LOG_FATALF("Team index is invalid: %f", index);
 	return TeamBalance_IsTeamAllowedInternal(balance, index);
 }
 
@@ -794,8 +741,8 @@ void TeamBalance_GetTeamCounts(entity balance, entity ignore)
 	}
 
 	// if the player who has a forced team has not joined yet, reserve the spot
-	if (autocvar_g_campaign)
-	if (Team_IsValidIndex(autocvar_g_campaign_forceteam))
+	if (autocvar_g_campaign
+	&& Team_IsValidIndex(autocvar_g_campaign_forceteam))
 	{
 		entity team_ent = TeamBalance_GetTeamFromIndex(balance, autocvar_g_campaign_forceteam);
 		if (team_ent.m_num_players == team_ent.m_num_bots)
@@ -807,30 +754,20 @@ void TeamBalance_GetTeamCounts(entity balance, entity ignore)
 int TeamBalance_GetNumberOfPlayers(entity balance, int index)
 {
 	if (balance == NULL)
-	{
 		LOG_FATAL("Team balance entity is NULL.");
-	}
 	if (balance.m_team_balance_state != TEAM_BALANCE_TEAM_COUNTS_FILLED)
-	{
 		LOG_FATAL("TeamBalance_GetTeamCounts has not been called.");
-	}
 	if (!Team_IsValidIndex(index))
-	{
 		LOG_FATALF("Team index is invalid: %f", index);
-	}
 	return balance.m_team_balance_team[index - 1].m_num_players;
 }
 
 int TeamBalance_FindBestTeam(entity balance, entity player, bool ignore_player)
 {
 	if (balance == NULL)
-	{
 		LOG_FATAL("Team balance entity is NULL.");
-	}
 	if (balance.m_team_balance_state == TEAM_BALANCE_UNINITIALIZED)
-	{
 		LOG_FATAL("Team balance entity is not initialized.");
-	}
 
 	// count how many players are in each team
 	TeamBalance_GetTeamCounts(balance, ignore_player ? player : NULL);
@@ -848,12 +785,8 @@ int TeamBalance_FindBestTeam(entity balance, entity player, bool ignore_player)
 
 	RandomSelection_Init();
 	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
-	{
 		if (team_bits & Team_IndexToBit(i))
-		{
 			RandomSelection_AddFloat(i, 1, 1);
-		}
-	}
 	return RandomSelection_chosen_float;
 }
 
@@ -942,7 +875,8 @@ void TeamBalance_AutoBalanceBots()
 	//if (!autocvar_g_balance_teams_prevent_imbalance)
 	//	return;
 
-	if (intermission_running) return;
+	if (intermission_running)
+		return;
 
 	entity balance = TeamBalance_CheckAllowedTeams(NULL);
 	TeamBalance_GetTeamCounts(balance, NULL);
@@ -952,9 +886,8 @@ void TeamBalance_AutoBalanceBots()
 	{
 		entity team_ = TeamBalance_GetTeamFromIndex(balance, i);
 		if (!TeamBalanceTeam_IsAllowed(team_))
-		{
 			continue;
-		}
+
 		int playercount = TeamBalanceTeam_GetNumberOfPlayers(team_);
 		if (smallest_team_index == 0)
 		{
@@ -973,17 +906,14 @@ void TeamBalance_AutoBalanceBots()
 	int teams = BITS(AVAILABLE_TEAMS);
 	while (teams != 0)
 	{
-		int largest_team_index = TeamBalance_GetLargestTeamIndex(balance,
-			teams);
+		int largest_team_index = TeamBalance_GetLargestTeamIndex(balance, teams);
 		if (smallest_team_index == largest_team_index)
 		{
 			TeamBalance_Destroy(balance);
 			return;
 		}
-		entity largest_team = TeamBalance_GetTeamFromIndex(balance,
-			largest_team_index);
-		int largest_team_player_count = TeamBalanceTeam_GetNumberOfPlayers(
-			largest_team);
+		entity largest_team = TeamBalance_GetTeamFromIndex(balance, largest_team_index);
+		int largest_team_player_count = TeamBalanceTeam_GetNumberOfPlayers(largest_team);
 		if (largest_team_player_count - smallest_team_player_count < 2)
 		{
 			TeamBalance_Destroy(balance);
@@ -991,12 +921,9 @@ void TeamBalance_AutoBalanceBots()
 		}
 		//PrintToChatAll(sprintf("Largest team: %f", largest_team_index));
 		//PrintToChatAll(sprintf("Largest team players: %f", largest_team_player_count));
-		switchable_bot = TeamBalance_GetPlayerForTeamSwitch(largest_team_index,
-			smallest_team_index, true);
+		switchable_bot = TeamBalance_GetPlayerForTeamSwitch(largest_team_index, smallest_team_index, true);
 		if (switchable_bot != NULL)
-		{
 			break;
-		}
 		teams &= ~Team_IndexToBit(largest_team_index);
 	}
 	TeamBalance_Destroy(balance);
@@ -1015,14 +942,11 @@ int TeamBalance_GetLargestTeamIndex(entity balance, int teams)
 	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
 	{
 		if (!(Team_IndexToBit(i) & teams))
-		{
 			continue;
-		}
 		entity team_ = TeamBalance_GetTeamFromIndex(balance, i);
 		if (!TeamBalanceTeam_IsAllowed(team_))
-		{
 			continue;
-		}
+
 		int playercount = TeamBalanceTeam_GetNumberOfPlayers(team_);
 		if (largest_team_index == 0)
 		{
@@ -1041,26 +965,20 @@ int TeamBalance_GetLargestTeamIndex(entity balance, int teams)
 entity TeamBalance_GetPlayerForTeamSwitch(int source_team_index,
 	int destination_team_index, bool is_bot)
 {
-	if (MUTATOR_CALLHOOK(TeamBalance_GetPlayerForTeamSwitch, source_team_index,
-		destination_team_index, is_bot))
-	{
+	if (MUTATOR_CALLHOOK(TeamBalance_GetPlayerForTeamSwitch, source_team_index, destination_team_index, is_bot))
 		return M_ARGV(3, entity);
-	}
+
 	entity lowest_player = NULL;
 	float lowest_score = FLOAT_MAX;
 	FOREACH_CLIENT(Entity_GetTeamIndex(it) == source_team_index,
 	{
 		if (IS_BOT_CLIENT(it) != is_bot)
-		{
 			continue;
-		}
 		float temp_score = PlayerScore_Get(it, SP_SCORE);
 		if (temp_score >= lowest_score)
-		{
 			continue;
-		}
-		//PrintToChatAll(sprintf(
-		//	"Found %s with lowest score, checking allowed teams", it.netname));
+
+		//PrintToChatAll(sprintf("Found %s with lowest score, checking allowed teams", it.netname));
 		entity balance = TeamBalance_CheckAllowedTeams(it);
 		if (TeamBalance_IsTeamAllowed(balance, source_team_index))
 		{
@@ -1072,6 +990,7 @@ entity TeamBalance_GetPlayerForTeamSwitch(int source_team_index,
 		{
 			//PrintToChatAll("Not allowed");
 		}
+
 		TeamBalance_Destroy(balance);
 	});
 	return lowest_player;
@@ -1079,14 +998,8 @@ entity TeamBalance_GetPlayerForTeamSwitch(int source_team_index,
 
 void LogTeamChange(float player_id, float team_number, int type)
 {
-	if (!autocvar_sv_eventlog)
-	{
+	if (!autocvar_sv_eventlog || player_id < 1)
 		return;
-	}
-	if (player_id < 1)
-	{
-		return;
-	}
 	GameLogEcho(sprintf(":team:%d:%d:%d", player_id, team_number, type));
 }
 
@@ -1099,20 +1012,14 @@ bool TeamBalance_IsTeamAllowedInternal(entity balance, int index)
 void TeamBalance_BanTeamsExcept(entity balance, int index)
 {
 	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
-	{
 		if (i != index)
-		{
 			balance.m_team_balance_team[i - 1].m_num_players = TEAM_NOT_ALLOWED;
-		}
-	}
 }
 
 entity TeamBalance_GetTeamFromIndex(entity balance, int index)
 {
 	if (!Team_IsValidIndex(index))
-	{
 		LOG_FATALF("Index is invalid: %f", index);
-	}
 	return balance.m_team_balance_team[index - 1];
 }
 
