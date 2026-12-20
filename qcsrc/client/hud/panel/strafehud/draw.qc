@@ -280,7 +280,7 @@ void StrafeHUD_DrawSoftGradient(
 	}
 }
 
-// draw the strafe arrows (inspired by drawspritearrow() in common/mutators/mutator/waypoints/waypointsprites.qc)
+// draw the strafe arrows (inspired by drawspritearrow() in common/waypoints/waypoints.qc)
 void StrafeHUD_DrawStrafeArrow(vector origin, float size, vector color, float alpha, bool flipped, float connection_width)
 {
 	// alpha and size already checked

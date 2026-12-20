@@ -14,7 +14,7 @@
 #include <common/mapinfo.qh>
 #include <common/mapvoting/_mod.qh>
 #include <common/minigames/cl_minigames.qh>
-#include <common/mutators/mutator/waypoints/all.qh>
+#include <common/waypoints/all.qh>
 #include <common/stats.qh>
 #include <common/vehicles/all.qh>
 #include <common/vehicles/vehicle/bumblebee.qh>

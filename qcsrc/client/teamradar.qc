@@ -2,7 +2,7 @@
 
 #include <client/hud/_mod.qh>
 #include <client/view.qh>
-#include <common/mutators/mutator/waypoints/all.qh>
+#include <common/waypoints/all.qh>
 #include <lib/csqcmodel/interpolate.qh>
 
 vector teamradar_3dcoord_to_texcoord(vector in)

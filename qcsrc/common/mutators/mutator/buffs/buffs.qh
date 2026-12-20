@@ -6,7 +6,7 @@
 
 #ifdef GAMEQC
 	#include <common/items/item.qh>
-	#include <common/mutators/mutator/waypoints/all.qh>
+	#include <common/waypoints/all.qh>
 #endif
 #ifndef SVQC
 	#include <common/util.qh> // for icon_path_from_HUDskin

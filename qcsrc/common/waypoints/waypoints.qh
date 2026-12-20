@@ -1,5 +1,8 @@
 #pragma once
 
+// Waypoints, also called WaypointSprites
+// These are NOT bot waypoints, those are in server/bot/default/waypoints.qh
+
 #ifdef GAMEQC
 #include "all.qh"
 

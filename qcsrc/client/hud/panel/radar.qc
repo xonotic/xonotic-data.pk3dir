@@ -5,7 +5,7 @@
 #include <client/teamradar.qh>
 #include <common/ent_cs.qh>
 #include <common/mapvoting/_mod.qh>
-#include <common/mutators/mutator/waypoints/all.qh>
+#include <common/waypoints/all.qh>
 #include <common/resources/cl_resources.qh>
 
 // Radar (#6)

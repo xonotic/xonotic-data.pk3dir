@@ -24,7 +24,7 @@
 #include <common/minigames/cl_minigames_hud.qh>
 #include <common/mutators/mutator/powerups/_mod.qh>
 #include <common/mutators/mutator/status_effects/_mod.qh>
-#include <common/mutators/mutator/waypoints/all.qh>
+#include <common/waypoints/all.qh>
 #include <common/net_linked.qh>
 #include <common/net_notice.qh>
 #include <common/physics/player.qh>

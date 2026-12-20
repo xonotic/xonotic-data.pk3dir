@@ -115,7 +115,7 @@ ENDCLASS(Monster)
 #include <server/weapons/common.qh>
 #include <server/weapons/tracing.qh>
 #include <server/weapons/weaponsystem.qh>
-#include <common/mutators/mutator/waypoints/waypointsprites.qh>
+#include <common/waypoints/waypoints.qh>
 #include <lib/warpzone/server.qh>
 #endif
 

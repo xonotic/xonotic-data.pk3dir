@@ -57,3 +57,5 @@ noref float autocvar_net_connecttimeout = 30;
     #include "gametypes/_mod.inc"
 
 #include "resources/_mod.inc"
+
+#include "waypoints/_mod.inc"

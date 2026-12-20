@@ -1,7 +1,6 @@
-#include "waypointsprites.qh"
+#include "waypoints.qh"
 
 #ifdef GAMEQC
-REGISTER_MUTATOR(waypointsprites, true);
 REGISTER_NET_LINKED(waypointsprites)
 #endif
 

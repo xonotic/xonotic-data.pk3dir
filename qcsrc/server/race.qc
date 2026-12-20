@@ -5,7 +5,7 @@
 #include <common/gametypes/rules.qh>
 #include <common/mapobjects/subs.qh>
 #include <common/mapobjects/triggers.qh>
-#include <common/mutators/mutator/waypoints/waypointsprites.qh>
+#include <common/waypoints/waypoints.qh>
 #include <common/net_linked.qh>
 #include <common/notifications/all.qh>
 #include <common/playerstats.qh>

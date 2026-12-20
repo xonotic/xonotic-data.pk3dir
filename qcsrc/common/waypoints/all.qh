@@ -1,7 +1,7 @@
 #pragma once
 
 #ifdef GAMEQC
-#include "waypointsprites.qh"
+#include "waypoints.qh"
 
 REGISTRY(Waypoints, BITS(7))
 REGISTER_REGISTRY(Waypoints)

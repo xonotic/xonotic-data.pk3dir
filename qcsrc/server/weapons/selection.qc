@@ -3,7 +3,7 @@
 #include <common/constants.qh>
 #include <common/items/item.qh>
 #include <common/mapobjects/triggers.qh>
-#include <common/mutators/mutator/waypoints/waypointsprites.qh>
+#include <common/waypoints/waypoints.qh>
 #include <common/net_linked.qh>
 #include <common/replicate.qh>
 #include <common/state.qh>

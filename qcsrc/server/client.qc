@@ -25,7 +25,7 @@
 #include <common/mutators/mutator/nades/_mod.qh>
 #include <common/mutators/mutator/overkill/oknex.qh>
 #include <common/mutators/mutator/status_effects/_mod.qh>
-#include <common/mutators/mutator/waypoints/all.qh>
+#include <common/waypoints/all.qh>
 #include <common/net_linked.qh>
 #include <common/net_notice.qh>
 #include <common/notifications/all.qh>

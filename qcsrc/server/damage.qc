@@ -11,7 +11,7 @@
 #include <common/mutators/mutator/buffs/_mod.qh>
 #include <common/mutators/mutator/instagib/sv_instagib.qh>
 #include <common/mutators/mutator/status_effects/_mod.qh>
-#include <common/mutators/mutator/waypoints/waypointsprites.qh>
+#include <common/waypoints/waypoints.qh>
 #include <common/notifications/all.qh>
 #include <common/physics/movetypes/movetypes.qh>
 #include <common/physics/player.qh>

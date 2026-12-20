@@ -13,7 +13,7 @@
 #include <common/mapobjects/teleporters.qh>
 #include <common/minigames/sv_minigames.qh>
 #include <common/mutators/mutator/status_effects/_mod.qh>
-#include <common/mutators/mutator/waypoints/waypointsprites.qh>
+#include <common/waypoints/waypoints.qh>
 #include <common/physics/player.qh>
 #include <common/playerstats.qh>
 #include <common/state.qh>
