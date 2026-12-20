@@ -1678,6 +1678,8 @@ msgid ""
 "%s is similar to %s, except you don't run in laps, and instead run from the "
 "start line to the finish line then start over again."
 msgstr ""
+"%s on samanlainen kuin %s, paitsi että siinä ei juosta kierroksia, vaan "
+"lähtöviivalta maaliin ja aloitetaan sitten alusta."
 
 #: qcsrc/common/gametypes/gametype/cts/cts.qc:13
 msgid ""
@@ -1686,6 +1688,9 @@ msgid ""
 "heaps of community-made maps available. Also, it only requires one player to "
 "play."
 msgstr ""
+"Vaikka tämä pelimuoto eroaa melko paljon muista, sitä pelataan varsin usein, "
+"sillä se on loistava tapa hioa liikkumistaitoja ja tarjolla on valtavasti "
+"yhteisön luomia karttoja. Lisäksi peliin tarvitaan vain yksi pelaaja."
 
 #: qcsrc/common/gametypes/gametype/cts/cts.qh:11
 msgid "Complete the Stage"
@@ -1919,6 +1924,9 @@ msgid ""
 "anyone is able to pick it up. If nobody picks it up after some time it will "
 "get bored and teleport itself elsewhere."
 msgstr ""
+"Kun pallonkantaja lahdataan, pallo putoaa maahan ja kuka tahansa voi poimia "
+"sen. Jos kukaan ei poimi sitä jonkin ajan kuluttua, se kyllästyy ja "
+"kaukosiirtyy muualle."
 
 #: qcsrc/common/gametypes/gametype/keepaway/keepaway.qc:15
 #, c-format
@@ -1926,6 +1934,8 @@ msgid ""
 "%s rewards good fragging but also good movement, since the better you can "
 "evade attacks, the longer you can keep the ball."
 msgstr ""
+"%s palkitsee hyvistä lahtaamisista, mutta myös liikkumisesta, koska mitä "
+"paremmin vältät hyökkäyksiä, sitä pitempään saat pidettyä palloa."
 
 #: qcsrc/common/gametypes/gametype/keepaway/keepaway.qh:11
 msgid "Hold the ball to get points for kills"
@@ -2223,6 +2233,9 @@ msgid ""
 "opposite team, it can be tricky for survivors to figure out their fellow "
 "teammates."
 msgstr ""
+"Koska molempien joukkueiden tavoitteena on pohjimmiltaan eliminoida kaikki "
+"vastapuolen jäsenet, selviytyjien voi olla vaikea tunnistaa omia "
+"joukkuetovereitaan."
 
 #: qcsrc/common/gametypes/gametype/survival/survival.qc:14
 msgid ""
