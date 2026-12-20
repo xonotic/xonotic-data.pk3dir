@@ -78,14 +78,14 @@ void Team_InitTeams()
 entity Team_GetTeamFromIndex(int index)
 {
 	if (!Team_IsValidIndex(index))
-		LOG_FATALF("Index is invalid: %f", index);
+		LOG_FATALF("Index is invalid: %d", index);
 	return g_team_entities[index - 1];
 }
 
 entity Team_GetTeam(int team_num)
 {
 	if (!Team_IsValidTeam(team_num))
-		LOG_FATALF("Value is invalid: %f", team_num);
+		LOG_FATALF("Value is invalid: %d", team_num);
 	return g_team_entities[Team_TeamToIndex(team_num) - 1];
 }
 
@@ -129,7 +129,7 @@ void setcolor(entity this, int clr)
 #if 1
 	this.clientcolors = clr;
 	if (teamplay)
-		this.team = (clr & 15) + 1;
+		this.team = (clr & 0xF) + 1;
 	else
 		this.team = -1;
 #else
@@ -159,10 +159,10 @@ entity Entity_GetTeam(entity this)
 
 void SetPlayerColors(entity player, float _color)
 {
-	float pants = _color & 0x0F;
-	float shirt = _color & 0xF0;
+	int pants = _color & 0x0F;
+	int shirt = _color & 0xF0;
 	if (teamplay)
-		setcolor(player, 16 * pants + pants);
+		setcolor(player, 0x11 * pants);
 	else
 		setcolor(player, shirt + pants);
 }
@@ -254,7 +254,7 @@ bool SetPlayerTeam(entity player, int team_index, int type)
 
 bool MoveToTeam(entity client, int team_index, int type)
 {
-	//PrintToChatAll(sprintf("MoveToTeam: %s, %f", client.netname, team_index));
+	//PrintToChatAll(sprintf("MoveToTeam: %s, %d", client.netname, team_index));
 	int lockteams_backup = lockteams;  // backup any team lock
 	lockteams = 0;  // disable locked teams
 	return = SetPlayerTeam(client, team_index, type);
@@ -583,7 +583,7 @@ bool TeamBalance_QueuedPlayersTagIn(entity ignore)
 	entity it, balance = TeamBalance_CheckAllowedTeams(ignore);
 	TeamBalance_GetTeamCounts(balance, ignore);
 
-	for (int j = 1; j <= AVAILABLE_TEAMS; ++j)
+	for (j = 1; j <= AVAILABLE_TEAMS; ++j)
 	{
 		it = TeamBalance_GetTeamFromIndex(balance, j);
 		// find the largest team size
@@ -628,7 +628,7 @@ bool TeamBalance_IsTeamAllowed(entity balance, int index)
 	if (balance.m_team_balance_state == TEAM_BALANCE_UNINITIALIZED)
 		LOG_FATAL("Team balance entity is not initialized.");
 	if (!Team_IsValidIndex(index))
-		LOG_FATALF("Team index is invalid: %f", index);
+		LOG_FATALF("Team index is invalid: %d", index);
 	return TeamBalance_IsTeamAllowedInternal(balance, index);
 }
 
@@ -758,7 +758,7 @@ int TeamBalance_GetNumberOfPlayers(entity balance, int index)
 	if (balance.m_team_balance_state != TEAM_BALANCE_TEAM_COUNTS_FILLED)
 		LOG_FATAL("TeamBalance_GetTeamCounts has not been called.");
 	if (!Team_IsValidIndex(index))
-		LOG_FATALF("Team index is invalid: %f", index);
+		LOG_FATALF("Team index is invalid: %d", index);
 	return balance.m_team_balance_team[index - 1].m_num_players;
 }
 
@@ -900,8 +900,8 @@ void TeamBalance_AutoBalanceBots()
 			smallest_team_player_count = playercount;
 		}
 	}
-	//PrintToChatAll(sprintf("Smallest team: %f", smallest_team_index));
-	//PrintToChatAll(sprintf("Smallest team players: %f", smallest_team_player_count));
+	//PrintToChatAll(sprintf("Smallest team: %d", smallest_team_index));
+	//PrintToChatAll(sprintf("Smallest team players: %d", smallest_team_player_count));
 	entity switchable_bot = NULL;
 	int teams = BITS(AVAILABLE_TEAMS);
 	while (teams != 0)
@@ -919,8 +919,8 @@ void TeamBalance_AutoBalanceBots()
 			TeamBalance_Destroy(balance);
 			return;
 		}
-		//PrintToChatAll(sprintf("Largest team: %f", largest_team_index));
-		//PrintToChatAll(sprintf("Largest team players: %f", largest_team_player_count));
+		//PrintToChatAll(sprintf("Largest team: %d", largest_team_index));
+		//PrintToChatAll(sprintf("Largest team players: %d", largest_team_player_count));
 		switchable_bot = TeamBalance_GetPlayerForTeamSwitch(largest_team_index, smallest_team_index, true);
 		if (switchable_bot != NULL)
 			break;
@@ -1019,7 +1019,7 @@ void TeamBalance_BanTeamsExcept(entity balance, int index)
 entity TeamBalance_GetTeamFromIndex(entity balance, int index)
 {
 	if (!Team_IsValidIndex(index))
-		LOG_FATALF("Index is invalid: %f", index);
+		LOG_FATALF("Index is invalid: %d", index);
 	return balance.m_team_balance_team[index - 1];
 }
 
@@ -1107,7 +1107,7 @@ bool QueueNeeded(entity client, int team_index)
 
 			entity balance = TeamBalance_CheckAllowedTeams(client);
 			TeamBalance_GetTeamCounts(balance, client);
-			if ((Team_IndexToBit(team_index) & TeamBalance_FindBestTeams(balance, client, false)) == 0)
+			if (!(Team_IndexToBit(team_index) & TeamBalance_FindBestTeams(balance, client, false)))
 			{
 				TeamBalance_Destroy(balance);
 				return true;
