@@ -3975,6 +3975,8 @@ msgid ""
 "Since these weapons can't spawn in %s and %s, the %s mutator can't be "
 "enabled concurrently."
 msgstr ""
+"Koska %s ja %s eivät saa näitä aseita, muovaaja %s ei ole otettavissa "
+"käyttöön samaan aikaan."
 
 #: qcsrc/common/mutators/mutator/new_toys/new_toys.qc:31
 #, c-format
@@ -8737,6 +8739,9 @@ msgid ""
 "before turning a corner, so you can surprise any enemies around the corner "
 "with a bunch of rockets to the face."
 msgstr ""
+"%s toimii parhaiten lähi- tai keskietäisyydeltä, koska sillä on vaikea osua "
+"kaukaa. Yleinen käyttötapa on ladata toissijainen tulitus täyteen ennen kuin "
+"yllättää kulman takana olevia vihollisia joukolla raketteja päin naamaa."
 
 #: qcsrc/common/weapons/weapon/hagar.qh:41
 msgid "Hagar"
@@ -8785,6 +8790,10 @@ msgid ""
 "fire every now and then is important to restore accuracy. Also, the %s has "
 "less spread when used while crouching."
 msgstr ""
+"%s on siitä omalaatuinen, että mitä pitempään ensisijaista tulitusta pitää "
+"pohjassa, sitä enemmän laserit alkavat hajaantua. Eli on tärkeää päästää "
+"ensisijaisesta tulituksesta irti silloin tällöin, jotta tarkkuus palautuu. "
+"Lisäksi hajonta on pienempi, kun %s on käytössä kyyristyessä."
 
 #: qcsrc/common/weapons/weapon/hlac.qh:35
 msgid "Heavy Laser Assault Cannon"
@@ -10663,7 +10672,7 @@ msgstr "Näytä vain omistuksessa olevat aseet"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:59
 msgid "Show label:"
-msgstr ""
+msgstr "Näytä merkki:"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:60
 msgid "Number"
@@ -11464,7 +11473,7 @@ msgstr "Tilastot:"
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_termsofservice.qc:36
 #: qcsrc/menu/xonotic/dialog_termsofservice.qc:40
 msgid "Error reading terms of service"
-msgstr ""
+msgstr "Virhe luettaessa käyttöehtoja"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:21
@@ -13516,6 +13525,8 @@ msgid ""
 "While connected language changes will be applied only to the menu, full "
 "language changes will take effect starting from the next game"
 msgstr ""
+"Osittaiset kielimuutokset otetaan käyttöön vain valikossa, mutta täydelliset "
+"kielimuutokset astuvat voimaan seuraavasta pelistä lähtien"
 
 #: qcsrc/menu/xonotic/dialog_settings_user_languagewarning.qc:18
 msgid "Disconnect now"
@@ -13770,7 +13781,7 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/guide/pages.qc:57
 msgid "Tracking is completely opt-in, and no login is required."
-msgstr ""
+msgstr "Seuranta on täysin vapaaehtoista, eikä siihen vaadita kirjautumista."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:58
 #, c-format
@@ -14033,6 +14044,9 @@ msgid ""
 "just before the ramp and keep %s pressed so you jump again once you hit the "
 "ramp."
 msgstr ""
+"Tehdäksesi ramppihypyn lähesty kaltevaa pintaa (\"ramppia\"), hyppää juuri "
+"ennen ramppia ja pidä %s painettuna, jotta hyppäät uudestaan osuttuasi "
+"ramppiin."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:156
 msgid ""
@@ -14040,6 +14054,9 @@ msgid ""
 "the stronger the upwards boost. As always, you can gain speed before the "
 "ramp by bunny hopping."
 msgstr ""
+"Mitä suurempi vauhti osuessa ramppiin (oikeassa kulmassa), sitä voimakkaampi "
+"ponnahdus ylöspäin. Kuten aina, pupuhyppelyllä voi kerätä lisää vauhtia "
+"ennen ramppia."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:158
 msgid ""
@@ -14111,6 +14128,8 @@ msgid ""
 "%s (\"Xonotic Pro-Mode\") is a set of gameplay settings often used for "
 "competitive play, particularly in %s."
 msgstr ""
+"%s (\"Xonotic Pro-Mode\") on joukko peliasetuksia, joita usein käytetään "
+"kilpapelaamisessa, erityisesti %s."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:187
 #, c-format
