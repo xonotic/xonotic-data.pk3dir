@@ -57,7 +57,7 @@ void turret_draw2d(entity this)
 	// NOTE: similar to Draw_WaypointSprite
 	if (this.netname == "")
 		return;
-	if (!autocvar_cl_waypoints_turrets || autocvar_cl_hidewaypoints)
+	if (!autocvar_cl_waypoints_turrets || autocvar_cl_waypoints != WAYPOINTS_ALL)
 		return;
 
 	float dist = vlen(this.origin - view_origin);

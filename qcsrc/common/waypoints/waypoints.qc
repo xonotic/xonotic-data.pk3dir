@@ -259,9 +259,9 @@ void Draw_WaypointSprite(entity this)
 
 	if (this.hideflags & 2)
 		return; // radar only
-	if (autocvar_cl_hidewaypoints >= 2)
+	if (autocvar_cl_waypoints == WAYPOINTS_NONE)
 		return;
-	if ((this.hideflags & 1) && autocvar_cl_hidewaypoints)
+	if (autocvar_cl_waypoints == WAYPOINTS_TEAMONLY && (this.hideflags & 1))
 		return; // fixed waypoint
 
 	InterpolateOrigin_Do(this);
@@ -695,7 +695,7 @@ entity WaypointSprite_Spawn(
 	entity ref, vector ofs, // position
 	entity showto, float t, // show to whom? Use a flag to indicate a team
 	entity own, .entity ownfield, // remove when own gets killed
-	float hideable, // true when it should be controlled by cl_hidewaypoints
+	float hideable, // true when it should be controlled by cl_waypoints
 	entity icon // initial icon
 )
 {

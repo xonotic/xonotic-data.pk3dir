@@ -30,8 +30,13 @@ classfield(WaypointSprite) .float build_started;
 classfield(WaypointSprite) .float build_starthealth;
 classfield(WaypointSprite) .float build_finished;
 
-bool autocvar_cl_hidewaypoints;
-
+enum
+{
+	WAYPOINTS_NONE,
+	WAYPOINTS_TEAMONLY,
+	WAYPOINTS_ALL
+};
+int autocvar_cl_waypoints = WAYPOINTS_ALL;
 float autocvar_cl_waypoints_alpha = 1;
 float autocvar_cl_waypoints_crosshairfadealpha = 0.25;
 float autocvar_cl_waypoints_crosshairfadedistance = 150;
@@ -185,7 +190,7 @@ entity WaypointSprite_Spawn(
 	entity ref, vector ofs, // position
 	entity showto, float t, // show to whom? Use a flag to indicate a team
 	entity own, .entity ownfield, // remove when own gets killed
-	float hideable, // true when it should be controlled by cl_hidewaypoints
+	float hideable, // true when it should be controlled by cl_waypoints
 	entity icon // initial icon
 );
 
