@@ -191,7 +191,7 @@ void cvar_changes_init()
 		BADPREFIX("con_");
 		BADPREFIX("scoreboard_");
 		BADPREFIX("g_campaign");
-		BADPREFIX("g_waypointsprite_");
+		BADPREFIX("cl_waypoints_");
 		BADPREFIX("gl_");
 		BADPREFIX("joy");
 		BADPREFIX("hud_");

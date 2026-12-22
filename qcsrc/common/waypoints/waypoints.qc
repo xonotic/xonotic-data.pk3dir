@@ -31,7 +31,7 @@ vector spritelookupcolor(entity this, string s, vector def)
 
 string spritelookuptext(entity this, string s)
 {
-	if (autocvar_g_waypointsprite_spam && waypointsprite_count >= autocvar_g_waypointsprite_spam)
+	if (autocvar_cl_waypoints_spam && waypointsprite_count >= autocvar_cl_waypoints_spam)
 		return "Spam"; // no need to translate this debug string
 	if (s == WP_RaceStartFinish.netname)
 		return (race_checkpointtime || race_mycheckpointtime) ? _("Finish") : _("Start");
@@ -273,8 +273,8 @@ void Draw_WaypointSprite(entity this)
 	switch (this.rule)
 	{
 		case SPRITERULE_SPECTATOR:
-			if (!((autocvar_g_waypointsprite_itemstime == 1 && t == NUM_SPECTATOR + 1)
-			|| (autocvar_g_waypointsprite_itemstime == 2 && (t == NUM_SPECTATOR + 1 || warmup_stage || STAT(ITEMSTIME) == 2))))
+			if (!((autocvar_cl_waypoints_itemstime == 1 && t == NUM_SPECTATOR + 1)
+			|| (autocvar_cl_waypoints_itemstime == 2 && (t == NUM_SPECTATOR + 1 || warmup_stage || STAT(ITEMSTIME) == 2))))
 				return;
 			spriteimage = this.netname;
 			break;
@@ -366,11 +366,11 @@ void Draw_WaypointSprite(entity this)
 		ang = atan2(-d.x, -d.y);
 		o = d * (1 / edge_current) + vec2(0.5 * vid_conwidth, 0.5 * vid_conheight);
 	}
-	else if (autocvar_g_waypointsprite_edgesmooth < 1) // arrow isn't at the edge, smoothly transition it towards the edge
+	else if (autocvar_cl_waypoints_edgesmooth < 1) // arrow isn't at the edge, smoothly transition it towards the edge
 	{
 		// Instead of snapping from 'pointing down' to 'pointing outward', rotate the arrow so it transitions smoothly
 		// Arrow still points directly at the projected point the whole way
-		float edge_start = max(0, autocvar_g_waypointsprite_edgesmooth);
+		float edge_start = max(0, autocvar_cl_waypoints_edgesmooth);
 		if (edge_current > edge_start)
 		{
 			// Transition from straight down to the outward angle
@@ -431,7 +431,7 @@ void Draw_WaypointSprite(entity this)
 
 	string pic = "";
 	bool is_text = true;
-	if (!autocvar_g_waypointsprite_text)
+	if (!autocvar_cl_waypoints_text)
 	{
 		string spr_icon = spritelookupicon(this, spriteimage);
 		pic = spr_icon;
@@ -458,22 +458,22 @@ void Draw_WaypointSprite(entity this)
 		txt = spritelookuptext(this, spriteimage);
 		if (this.helpme && time < this.helpme)
 			txt = sprintf(_("%s needing help!"), txt);
-		if (autocvar_g_waypointsprite_uppercase)
+		if (autocvar_cl_waypoints_uppercase)
 			txt = strtoupper(txt);
 		sz = waypointsprite_fontsize * '1 1 0';
 	}
 	else
 	{
 		txt = pic; // icon path
-		if (autocvar_g_waypointsprite_iconcolor == 0)
+		if (autocvar_cl_waypoints_iconcolor == 0)
 			col = '1 1 1';
-		else if (autocvar_g_waypointsprite_iconcolor > 0 && autocvar_g_waypointsprite_iconcolor != 1)
+		else if (autocvar_cl_waypoints_iconcolor > 0 && autocvar_cl_waypoints_iconcolor != 1)
 		{
 			col = rgb_to_hsv(col);
-			col.y *= autocvar_g_waypointsprite_iconcolor; // scale saturation
+			col.y *= autocvar_cl_waypoints_iconcolor; // scale saturation
 			col = hsv_to_rgb(col);
 		}
-		sz = autocvar_g_waypointsprite_iconsize * '1 1 0';
+		sz = autocvar_cl_waypoints_iconsize * '1 1 0';
 	}
 
 	draw_beginBoldFont();
@@ -546,27 +546,27 @@ STATIC_INIT(WaypointSprite_Load)
 void WaypointSprite_Load()
 {
 	waypointsprite_fadedistance = vlen(mi_scale);
-	waypointsprite_normdistance = autocvar_g_waypointsprite_normdistance;
-	waypointsprite_minscale = autocvar_g_waypointsprite_minscale;
-	waypointsprite_minalpha = autocvar_g_waypointsprite_minalpha;
-	waypointsprite_distancealphaexponent = autocvar_g_waypointsprite_distancealphaexponent;
-	waypointsprite_timealphaexponent = autocvar_g_waypointsprite_timealphaexponent;
-	waypointsprite_scale = autocvar_g_waypointsprite_scale;
-	waypointsprite_fontsize = autocvar_g_waypointsprite_fontsize;
-	waypointsprite_edgefadealpha = autocvar_g_waypointsprite_edgefadealpha;
-	waypointsprite_edgefadescale = autocvar_g_waypointsprite_edgefadescale;
-	waypointsprite_edgefadedistance = autocvar_g_waypointsprite_edgefadedistance;
-	waypointsprite_edgeoffset_bottom = autocvar_g_waypointsprite_edgeoffset_bottom;
-	waypointsprite_edgeoffset_left = autocvar_g_waypointsprite_edgeoffset_left;
-	waypointsprite_edgeoffset_right = autocvar_g_waypointsprite_edgeoffset_right;
-	waypointsprite_edgeoffset_top = autocvar_g_waypointsprite_edgeoffset_top;
-	waypointsprite_crosshairfadealpha = autocvar_g_waypointsprite_crosshairfadealpha;
-	waypointsprite_crosshairfadescale = autocvar_g_waypointsprite_crosshairfadescale;
-	waypointsprite_crosshairfadedistance = autocvar_g_waypointsprite_crosshairfadedistance;
-	waypointsprite_distancefadealpha = autocvar_g_waypointsprite_distancefadealpha;
-	waypointsprite_distancefadescale = autocvar_g_waypointsprite_distancefadescale;
-	waypointsprite_distancefadedistance = waypointsprite_fadedistance * autocvar_g_waypointsprite_distancefadedistancemultiplier;
-	waypointsprite_alpha = autocvar_g_waypointsprite_alpha * (1 - autocvar__menu_alpha);
+	waypointsprite_normdistance = autocvar_cl_waypoints_normdistance;
+	waypointsprite_minscale = autocvar_cl_waypoints_minscale;
+	waypointsprite_minalpha = autocvar_cl_waypoints_minalpha;
+	waypointsprite_distancealphaexponent = autocvar_cl_waypoints_distancealphaexponent;
+	waypointsprite_timealphaexponent = autocvar_cl_waypoints_timealphaexponent;
+	waypointsprite_scale = autocvar_cl_waypoints_scale;
+	waypointsprite_fontsize = autocvar_cl_waypoints_fontsize;
+	waypointsprite_edgefadealpha = autocvar_cl_waypoints_edgefadealpha;
+	waypointsprite_edgefadescale = autocvar_cl_waypoints_edgefadescale;
+	waypointsprite_edgefadedistance = autocvar_cl_waypoints_edgefadedistance;
+	waypointsprite_edgeoffset_bottom = autocvar_cl_waypoints_edgeoffset_bottom;
+	waypointsprite_edgeoffset_left = autocvar_cl_waypoints_edgeoffset_left;
+	waypointsprite_edgeoffset_right = autocvar_cl_waypoints_edgeoffset_right;
+	waypointsprite_edgeoffset_top = autocvar_cl_waypoints_edgeoffset_top;
+	waypointsprite_crosshairfadealpha = autocvar_cl_waypoints_crosshairfadealpha;
+	waypointsprite_crosshairfadescale = autocvar_cl_waypoints_crosshairfadescale;
+	waypointsprite_crosshairfadedistance = autocvar_cl_waypoints_crosshairfadedistance;
+	waypointsprite_distancefadealpha = autocvar_cl_waypoints_distancefadealpha;
+	waypointsprite_distancefadescale = autocvar_cl_waypoints_distancefadescale;
+	waypointsprite_distancefadedistance = waypointsprite_fadedistance * autocvar_cl_waypoints_distancefadedistancemultiplier;
+	waypointsprite_alpha = autocvar_cl_waypoints_alpha * (1 - autocvar__menu_alpha);
 
 	waypointsprite_count = waypointsprite_newcount;
 	waypointsprite_newcount = 0;

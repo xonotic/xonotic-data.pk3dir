@@ -57,7 +57,7 @@ void turret_draw2d(entity this)
 	// NOTE: similar to Draw_WaypointSprite
 	if (this.netname == "")
 		return;
-	if (!autocvar_g_waypointsprite_turrets || autocvar_cl_hidewaypoints)
+	if (!autocvar_cl_waypoints_turrets || autocvar_cl_hidewaypoints)
 		return;
 
 	float dist = vlen(this.origin - view_origin);
@@ -120,7 +120,7 @@ void turret_draw2d(entity this)
 			a *= spritelookupblinkvalue(this, spriteimage);
 	}
 
-	if (autocvar_g_waypointsprite_uppercase)
+	if (autocvar_cl_waypoints_uppercase)
 		txt = strtoupper(txt);
 
 	if (a > 1)
@@ -168,11 +168,11 @@ void turret_draw2d(entity this)
 		t *= 1 - (1 - waypointsprite_crosshairfadescale) * (1 - bound(0, crosshairdistance / waypointsprite_crosshairfadedistance, 1));
 	}
 
-	bool draw_healthbar = ((this.helpme && time < this.helpme) || !autocvar_g_waypointsprite_turrets_onlyhurt || hud != HUD_NORMAL);
+	bool draw_healthbar = ((this.helpme && time < this.helpme) || !autocvar_cl_waypoints_turrets_onlyhurt || hud != HUD_NORMAL);
 
-	if (draw_healthbar || autocvar_g_waypointsprite_turrets_text) // make sure it's actually being drawn
+	if (draw_healthbar || autocvar_cl_waypoints_turrets_text) // make sure it's actually being drawn
 		o = drawspritearrow(o, M_PI, rgb, a, SPRITE_ARROW_SCALE * t);
-	if (autocvar_g_waypointsprite_turrets_text)
+	if (autocvar_cl_waypoints_turrets_text)
 		o = drawsprite_TextOrIcon(true, o, M_PI, (SPRITE_HEALTHBAR_WIDTH + 2 * SPRITE_HEALTHBAR_BORDER) * t, rgb, a, waypointsprite_fontsize * '1 1 0', txt);
 	if (draw_healthbar)
 		drawhealthbar(
@@ -231,7 +231,7 @@ void turret_construct(entity this, bool isNew)
 	this.tur_head.drawmask   = MASK_NORMAL;
 	this.anim_start_time     = 0;
 	this.draw2d = turret_draw2d;
-	this.maxdistance = autocvar_g_waypointsprite_turrets_maxdist;
+	this.maxdistance = autocvar_cl_waypoints_turrets_maxdist;
 	this.alpha = 1;
 
 	if (isNew)
