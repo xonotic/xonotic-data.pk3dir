@@ -99,6 +99,8 @@ const float SPRITE_HELPME_BLINK = 2;
 
 float waypointsprite_count, waypointsprite_newcount;
 
+void Ent_RemoveWaypointSprite(entity this);
+
 void drawrotpic(vector org, float rot, string pic, vector sz, vector hotspot, vector rgb, float a, float f);
 
 void drawquad(vector o, vector ri, vector up, string pic, vector rgb, float a, float f);

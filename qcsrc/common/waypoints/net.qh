@@ -1,0 +1,18 @@
+#pragma once
+
+#ifdef GAMEQC
+REGISTER_NET_LINKED(waypointsprites)
+#endif
+
+#ifdef SVQC
+void WaypointSprite_UpdateSprites(entity e, entity _m1, entity _m2, entity _m3);
+void WaypointSprite_UpdateHealth(entity e, float f);
+void WaypointSprite_UpdateMaxHealth(entity e, float f);
+void WaypointSprite_UpdateBuildFinished(entity e, float f);
+void WaypointSprite_UpdateOrigin(entity e, vector o);
+void WaypointSprite_UpdateRule(entity e, float t, float r);
+void WaypointSprite_UpdateTeamRadar(entity e, entity icon, vector col);
+void WaypointSprite_Ping(entity e);
+void WaypointSprite_HelpMePing(entity e);
+void WaypointSprite_FadeOutIn(entity e, float t);
+#endif // SVQC
