@@ -72,10 +72,10 @@ void turret_draw2d(entity this)
 		// TODO: Vehicle tactical hud
 		o = project_3d_to_2d(this.origin + '0 0 32');
 		if (o.z < 0
-		||  o.x < vid_conwidth * waypointsprite_edgeoffset_left
-		||  o.y < vid_conheight * waypointsprite_edgeoffset_top
-		||  o.x > vid_conwidth - (vid_conwidth * waypointsprite_edgeoffset_right)
-		||  o.y > vid_conheight - (vid_conheight * waypointsprite_edgeoffset_bottom))
+		||  o.x < vid_conwidth * autocvar_cl_waypoints_edgeoffset_left
+		||  o.y < vid_conheight * autocvar_cl_waypoints_edgeoffset_top
+		||  o.x > vid_conwidth - (vid_conwidth * autocvar_cl_waypoints_edgeoffset_right)
+		||  o.y > vid_conheight - (vid_conheight * autocvar_cl_waypoints_edgeoffset_bottom))
 			return; // Dont draw wp's for turrets out of view
 		o.z = 0;
 		if (hud != HUD_NORMAL)
@@ -96,10 +96,10 @@ void turret_draw2d(entity this)
 	float a = this.alpha * autocvar_hud_panel_fg_alpha;
 	vector rgb = spritelookupcolor(this, spriteimage, this.teamradar_color);
 
-	if (this.maxdistance > waypointsprite_normdistance)
-		a *= (bound(0, (this.maxdistance - dist) / (this.maxdistance - waypointsprite_normdistance), 1) ** waypointsprite_distancealphaexponent);
+	if (this.maxdistance > autocvar_cl_waypoints_normdistance)
+		a *= (bound(0, (this.maxdistance - dist) / (this.maxdistance - autocvar_cl_waypoints_normdistance), 1) ** autocvar_cl_waypoints_distancealphaexponent);
 	else if (this.maxdistance > 0)
-		a *= (bound(0, (waypointsprite_fadedistance - dist) / (waypointsprite_fadedistance - waypointsprite_normdistance), 1) ** waypointsprite_distancealphaexponent) * (1 - waypointsprite_minalpha) + waypointsprite_minalpha;
+		a *= (bound(0, (waypointsprite_fadedistance - dist) / (waypointsprite_fadedistance - autocvar_cl_waypoints_normdistance), 1) ** autocvar_cl_waypoints_distancealphaexponent) * (1 - autocvar_cl_waypoints_minalpha) + autocvar_cl_waypoints_minalpha;
 
 	if (rgb == '0 0 0')
 	{
@@ -135,37 +135,37 @@ void turret_draw2d(entity this)
 
 	o = project_3d_to_2d(this.origin + '0 0 64');
 	if (o.z < 0
-	||  o.x < vid_conwidth * waypointsprite_edgeoffset_left
-	||  o.y < vid_conheight * waypointsprite_edgeoffset_top
-	||  o.x > vid_conwidth - (vid_conwidth * waypointsprite_edgeoffset_right)
-	||  o.y > vid_conheight - (vid_conheight * waypointsprite_edgeoffset_bottom))
+	||  o.x < vid_conwidth * autocvar_cl_waypoints_edgeoffset_left
+	||  o.y < vid_conheight * autocvar_cl_waypoints_edgeoffset_top
+	||  o.x > vid_conwidth - (vid_conwidth * autocvar_cl_waypoints_edgeoffset_right)
+	||  o.y > vid_conheight - (vid_conheight * autocvar_cl_waypoints_edgeoffset_bottom))
 		return; // Dont draw wp's for turrets out of view
 	o.z = 0;
 
 	float edgedistance_min = min(
-		o.y - (vid_conheight * waypointsprite_edgeoffset_top),
-		o.x - (vid_conwidth  * waypointsprite_edgeoffset_left),
-		vid_conwidth  - (vid_conwidth  * waypointsprite_edgeoffset_right)  - o.x,
-		vid_conheight - (vid_conheight * waypointsprite_edgeoffset_bottom) - o.y
+		o.y - (vid_conheight * autocvar_cl_waypoints_edgeoffset_top),
+		o.x - (vid_conwidth  * autocvar_cl_waypoints_edgeoffset_left),
+		vid_conwidth  - (vid_conwidth  * autocvar_cl_waypoints_edgeoffset_right)  - o.x,
+		vid_conheight - (vid_conheight * autocvar_cl_waypoints_edgeoffset_bottom) - o.y
 	);
 
 	float crosshairdistance = sqrt((o.x - vid_conwidth * 0.5) ** 2 + (o.y - vid_conheight * 0.5) ** 2);
 
 	a *= waypointsprite_alpha;
-	t = waypointsprite_scale;
+	t = autocvar_cl_waypoints_scale;
 	{
-		a *= 1 - (1 - waypointsprite_distancefadealpha) * (bound(0, dist / waypointsprite_distancefadedistance, 1));
-		t *= 1 - (1 - waypointsprite_distancefadescale) * (bound(0, dist / waypointsprite_distancefadedistance, 1));
+		a *= 1 - (1 - autocvar_cl_waypoints_distancefadealpha) * (bound(0, dist / waypointsprite_distancefadedistance, 1));
+		t *= 1 - (1 - autocvar_cl_waypoints_distancefadescale) * (bound(0, dist / waypointsprite_distancefadedistance, 1));
 	}
-	if (edgedistance_min < waypointsprite_edgefadedistance)
+	if (edgedistance_min < autocvar_cl_waypoints_edgefadedistance)
 	{
-		a *= 1 - (1 - waypointsprite_edgefadealpha) * (1 - bound(0, edgedistance_min / waypointsprite_edgefadedistance, 1));
-		t *= 1 - (1 - waypointsprite_edgefadescale) * (1 - bound(0, edgedistance_min / waypointsprite_edgefadedistance, 1));
+		a *= 1 - (1 - autocvar_cl_waypoints_edgefadealpha) * (1 - bound(0, edgedistance_min / autocvar_cl_waypoints_edgefadedistance, 1));
+		t *= 1 - (1 - autocvar_cl_waypoints_edgefadescale) * (1 - bound(0, edgedistance_min / autocvar_cl_waypoints_edgefadedistance, 1));
 	}
-	if (crosshairdistance < waypointsprite_crosshairfadedistance)
+	if (crosshairdistance < autocvar_cl_waypoints_crosshairfadedistance)
 	{
-		a *= 1 - (1 - waypointsprite_crosshairfadealpha) * (1 - bound(0, crosshairdistance / waypointsprite_crosshairfadedistance, 1));
-		t *= 1 - (1 - waypointsprite_crosshairfadescale) * (1 - bound(0, crosshairdistance / waypointsprite_crosshairfadedistance, 1));
+		a *= 1 - (1 - autocvar_cl_waypoints_crosshairfadealpha) * (1 - bound(0, crosshairdistance / autocvar_cl_waypoints_crosshairfadedistance, 1));
+		t *= 1 - (1 - autocvar_cl_waypoints_crosshairfadescale) * (1 - bound(0, crosshairdistance / autocvar_cl_waypoints_crosshairfadedistance, 1));
 	}
 
 	bool draw_healthbar = ((this.helpme && time < this.helpme) || !autocvar_cl_waypoints_turrets_onlyhurt || hud != HUD_NORMAL);
@@ -173,7 +173,7 @@ void turret_draw2d(entity this)
 	if (draw_healthbar || autocvar_cl_waypoints_turrets_text) // make sure it's actually being drawn
 		o = drawspritearrow(o, M_PI, rgb, a, SPRITE_ARROW_SCALE * t);
 	if (autocvar_cl_waypoints_turrets_text)
-		o = drawsprite_TextOrIcon(true, o, M_PI, (SPRITE_HEALTHBAR_WIDTH + 2 * SPRITE_HEALTHBAR_BORDER) * t, rgb, a, waypointsprite_fontsize * '1 1 0', txt);
+		o = drawsprite_TextOrIcon(true, o, M_PI, (SPRITE_HEALTHBAR_WIDTH + 2 * SPRITE_HEALTHBAR_BORDER) * t, rgb, a, autocvar_cl_waypoints_fontsize * '1 1 0', txt);
 	if (draw_healthbar)
 		drawhealthbar(
 			o,
@@ -183,7 +183,7 @@ void turret_draw2d(entity this)
 			'0 0 0',
 			0.5 * t * SPRITE_HEALTHBAR_WIDTH,
 			0.5 * t * SPRITE_HEALTHBAR_HEIGHT,
-			t * SPRITE_HEALTHBAR_MARGIN + 0.5 * waypointsprite_fontsize,
+			t * SPRITE_HEALTHBAR_MARGIN + 0.5 * autocvar_cl_waypoints_fontsize,
 			t * SPRITE_HEALTHBAR_BORDER,
 			0,
 			rgb,
