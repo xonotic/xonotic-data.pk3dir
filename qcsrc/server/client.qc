@@ -2063,7 +2063,7 @@ void ShowRespawnCountdown(entity this)
 
 bool ShowTeamSelection(entity this)
 {
-	if (!teamplay || autocvar_g_campaign || autocvar_g_balance_teams || this.team_selected || Player_HasRealForcedTeam(this))
+	if (!teamplay || autocvar_g_campaign || this.team_selected || Player_HasRealForcedTeam(this))
 		return false;
 	if (QueuedPlayersReady(this, true))
 		return false;
@@ -2709,7 +2709,7 @@ void PlayerPreThink (entity this)
 		// don't do this in ClientConnect
 		// many things can go wrong if a client is spawned as player on connection
 		if (early_join_requested || MUTATOR_CALLHOOK(AutoJoinOnConnection, this)
-		|| (!(autocvar_sv_spectate || autocvar_g_campaign) && (!teamplay || autocvar_g_balance_teams)))
+		|| !(autocvar_sv_spectate || autocvar_g_campaign || teamplay))
 		{
 			if(joinAllowed(this, this.wants_join))
 				Join(this, teamplay);

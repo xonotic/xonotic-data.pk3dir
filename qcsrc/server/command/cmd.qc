@@ -287,11 +287,8 @@ void ClientCommand_clientversion(entity caller, int request, int argc)  // inter
 						CS(caller).version_mismatch = true;
 						ClientKill_TeamChange(caller, -2);  // observe
 					}
-					else if (autocvar_g_campaign || autocvar_g_balance_teams)
-					{
-						// JoinBestTeam(caller, false, true);
-					}
-					else if (teamplay && !autocvar_sv_spectate && !(Player_GetForcedTeamIndex(caller) > 0))
+					else if (!autocvar_g_campaign && !autocvar_sv_spectate
+					&& teamplay && !(Player_GetForcedTeamIndex(caller) > 0))
 					{
 						TRANSMUTE(Observer, caller);  // really?
 						stuffcmd(caller, "team_selection_show\n");
