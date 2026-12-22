@@ -10,6 +10,7 @@
 #include <server/world.qh>
 #include <common/mapobjects/defs.qh>
 #include <common/mapobjects/triggers.qh>
+#include <common/waypoints/_mod.qh>
 
 bool g_onslaught;
 
@@ -2019,7 +2020,7 @@ MUTATOR_HOOKFUNCTION(ons, SendWaypoint)
     int sf = M_ARGV(2, int);
     int wp_flag = M_ARGV(3, int);
 
-	if(sf & 16)
+	if(sf & SF_WAYPOINTS_TEAMRADAR)
 	{
 		if(wp.owner.classname == "onslaught_controlpoint")
 		{

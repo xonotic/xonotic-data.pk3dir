@@ -7,6 +7,7 @@
 #include <common/ent_cs.qh>
 #include <common/mapobjects/triggers.qh>
 #include <common/mutators/base.qh>
+#include <common/waypoints/_mod.qh>
 
 .entity ballcarried;
 
@@ -929,7 +930,7 @@ MUTATOR_HOOKFUNCTION(nb, DropSpecialItems)
 
 MUTATOR_HOOKFUNCTION(nb, SendWaypoint)
 {
-	M_ARGV(2, int) &= ~0x80;
+	M_ARGV(2, int) &= ~SF_WAYPOINTS_HEALTH;
 }
 
 void nb_Initialize()
