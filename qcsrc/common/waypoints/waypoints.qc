@@ -339,7 +339,7 @@ void Draw_WaypointSprite(entity this)
 		rgb *= a;
 		a = 1;
 	}
-	else if (a <= 0.003)
+	else if (a <= 0)
 		return;
 
 	rgb = fixrgbexcess(rgb);
