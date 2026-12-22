@@ -29,7 +29,7 @@ ENDCLASS(Waypoint)
 
 #define REGISTER_WAYPOINT(id, text, icon, color, blink) REGISTER_WAYPOINT_(id, NEW(Waypoint, #id, text, icon, color, blink))
 
-REGISTRY(RadarIcons, BITS(7))
+REGISTRY(RadarIcons, BIT(5))
 REGISTER_REGISTRY(RadarIcons)
 REGISTRY_CHECK(RadarIcons)
 
