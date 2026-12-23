@@ -8,13 +8,6 @@ REPLICATE(cvar_cl_multijump, bool, "cl_multijump");
 #endif
 #include <common/physics/player.qh>
 
-
-#ifdef SVQC
-REGISTER_MUTATOR(multijump, autocvar_g_multijump);
-#elifdef CSQC
-REGISTER_MUTATOR(multijump, true);
-#endif
-
 #define PHYS_MULTIJUMP(s) 				STAT(MULTIJUMP, s)
 #define PHYS_MULTIJUMP_SPEED(s) 		STAT(MULTIJUMP_SPEED, s)
 #define PHYS_MULTIJUMP_ADD(s) 			STAT(MULTIJUMP_ADD, s)
@@ -32,32 +25,27 @@ int autocvar_cl_multijump = -1;
 	#define PHYS_MULTIJUMP_CLIENT(s)	CS_CVAR(s).cvar_cl_multijump
 #endif
 
-MUTATOR_HOOKFUNCTION(multijump, PlayerPhysics)
+void multijump_Physics(entity player)
 {
-	entity player = M_ARGV(0, entity);
-
 #ifdef CSQC
 	player.multijump_count = PHYS_MULTIJUMP_COUNT(player);
 #endif
-	if (!PHYS_MULTIJUMP(player))
-		return;
 
 	if (IS_ONGROUND(player))
 		player.multijump_count = 0;
 }
 
-MUTATOR_HOOKFUNCTION(multijump, PlayerJump)
+/// Returns the new value of airjump
+bool multijump_Jump(entity player, bool airjump)
 {
-	entity player = M_ARGV(0, entity);
-
 	if (!PHYS_MULTIJUMP(player))
-		return;
+		return airjump;
 
 	int client_multijump = PHYS_MULTIJUMP_CLIENT(player);
 	if (client_multijump == -1)
 		client_multijump = PHYS_MULTIJUMP_CLIENTDEFAULT(player);
 	if (client_multijump > 1)
-		return; // nope
+		return airjump; // nope
 
 	if (!IS_JUMP_HELD(player) && !IS_ONGROUND(player) && client_multijump) // jump button pressed this frame and we are in midair
 		player.multijump_ready = true; // this is necessary to check that we released the jump button and pressed it again
@@ -66,8 +54,7 @@ MUTATOR_HOOKFUNCTION(multijump, PlayerJump)
 
 	int phys_multijump = PHYS_MULTIJUMP(player);
 
-	if (!M_ARGV(2, bool)
-	&& player.multijump_ready
+	if (!airjump && player.multijump_ready
 	&& (PHYS_MULTIJUMP_COUNT(player) < phys_multijump || phys_multijump == -1)
 	&& player.velocity.z > PHYS_MULTIJUMP_SPEED(player)
 	&& (!PHYS_MULTIJUMP_MAXSPEED(player) || vdist(player.velocity, <=, PHYS_MULTIJUMP_MAXSPEED(player))))
@@ -78,14 +65,14 @@ MUTATOR_HOOKFUNCTION(multijump, PlayerJump)
 			{
 				if (player.velocity.z < PHYS_JUMPVELOCITY(player))
 				{
-					M_ARGV(2, bool) = true;
+					airjump = true;
 					player.velocity.z = 0;
 				}
 			}
 			else
-				M_ARGV(2, bool) = true;
+				airjump = true;
 
-			if (M_ARGV(2, bool))
+			if (airjump)
 			{
 				if (PHYS_MULTIJUMP_DODGING(player)
 				&& (PHYS_CS(player).movement.x || PHYS_CS(player).movement.y)) // don't remove all speed if player isnt pressing any movement keys
@@ -114,6 +101,19 @@ MUTATOR_HOOKFUNCTION(multijump, PlayerJump)
 		}
 		player.multijump_ready = false; // require releasing and pressing the jump button again for the next jump
 	}
+	return airjump;
+}
+
+MUTATOR_HOOKFUNCTION(multijump, PlayerPhysics)
+{
+	entity player = M_ARGV(0, entity);
+	multijump_Physics(player);
+}
+
+MUTATOR_HOOKFUNCTION(multijump, PlayerJump)
+{
+	entity player = M_ARGV(0, entity);
+	M_ARGV(2, bool) = multijump_Jump(player, M_ARGV(2, bool));
 }
 
 #ifdef SVQC

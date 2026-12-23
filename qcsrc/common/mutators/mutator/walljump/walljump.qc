@@ -1,12 +1,6 @@
 #include "walljump.qh"
 
 #ifdef GAMEQC
-#ifdef CSQC
-REGISTER_MUTATOR(walljump, true);
-#elifdef SVQC
-REGISTER_MUTATOR(walljump, autocvar_g_walljump);
-#endif
-
 #define PHYS_WALLJUMP(s) 						STAT(WALLJUMP, s)
 #define PHYS_WALLJUMP_VELOCITY_Z_FACTOR(s) 		STAT(WALLJUMP_VELOCITY_Z_FACTOR, s)
 #define PHYS_WALLJUMP_VELOCITY_XY_FACTOR(s) 	STAT(WALLJUMP_VELOCITY_XY_FACTOR, s)
@@ -35,10 +29,9 @@ vector PlayerTouchWall(entity this)
 	return '0 0 0';
 }
 
-MUTATOR_HOOKFUNCTION(walljump, PlayerJump)
+/// Returns true if the player walljumped
+bool walljump_Jump(entity player)
 {
-	entity player = M_ARGV(0, entity);
-
 	if (PHYS_WALLJUMP(player)
 	&& time - STAT(LASTWJ, player) > PHYS_WALLJUMP_DELAY(player) // can't do this on client, as it's too stupid to obey counters
 	&& !IS_ONGROUND(player)
@@ -73,10 +66,19 @@ MUTATOR_HOOKFUNCTION(walljump, PlayerJump)
 			animdecide_setaction(player, ANIMACTION_JUMP, true);
 #endif
 
-			M_ARGV(2, bool) = true; // multijump
+			return true;
 		}
 	}
+	return false;
 }
+
+MUTATOR_HOOKFUNCTION(walljump, PlayerJump)
+{
+	entity player = M_ARGV(0, entity);
+	if (walljump_Jump(player))
+		M_ARGV(2, bool) = true; // multijump
+}
+
 #endif // GAMEQC
 #ifdef MENUQC
 METHOD(MutatorWallJump, describe, string(MutatorWallJump this))
