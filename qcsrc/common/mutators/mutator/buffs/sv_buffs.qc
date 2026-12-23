@@ -581,9 +581,17 @@ MUTATOR_HOOKFUNCTION(buffs, Damage_Calculate)
 		dmgent.nextthink = time + 0.1;
 	}
 
+	if (StatusEffects_active(BUFF_LUCK, frag_attacker)
+	&& frag_attacker != frag_target)
+	{
+		float multiplier = buff_Luck_CalculateMultiplier();
+		frag_damage *= multiplier;
+		if (autocvar_g_buffs_luck_force)
+			frag_force *= multiplier;
+	}
+
 	if (StatusEffects_active(BUFF_BASH, frag_target))
 		frag_force = buff_Bash_TargetCalculateForce(frag_force, frag_target, frag_attacker);
-
 	if (StatusEffects_active(BUFF_BASH, frag_attacker))
 		frag_force = buff_Bash_AttackerCalculateForce(frag_force, frag_target, frag_attacker);
 
@@ -598,16 +606,11 @@ MUTATOR_HOOKFUNCTION(buffs, Damage_Calculate)
 			frag_damage *= 0.5; // TODO: cvarize?
 	}
 
-	if (frag_attacker != frag_target)
+	if (StatusEffects_active(BUFF_INFERNO, frag_attacker)
+	&& frag_attacker != frag_target)
 	{
-		if (StatusEffects_active(BUFF_LUCK, frag_attacker))
-			frag_damage = buff_Luck_CalculateDamage(frag_damage);
-
-		if (StatusEffects_active(BUFF_INFERNO, frag_attacker))
-		{
-			float btime = buff_Inferno_CalculateTime(frag_damage);
-			Fire_AddDamage(frag_target, frag_attacker, buff_Inferno_CalculateDamage(frag_damage), btime, DEATH_BUFF_INFERNO.m_id);
-		}
+		float btime = buff_Inferno_CalculateTime(frag_damage);
+		Fire_AddDamage(frag_target, frag_attacker, buff_Inferno_CalculateDamage(frag_damage), btime, DEATH_BUFF_INFERNO.m_id);
 	}
 
 	M_ARGV(4, float) = frag_damage;
