@@ -3,7 +3,7 @@
 #ifdef GAMEQC
 #ifdef CSQC
 REGISTER_MUTATOR(walljump, true);
-#elif defined(SVQC)
+#elifdef SVQC
 REGISTER_MUTATOR(walljump, autocvar_g_walljump);
 #endif
 
@@ -39,27 +39,31 @@ MUTATOR_HOOKFUNCTION(walljump, PlayerJump)
 {
 	entity player = M_ARGV(0, entity);
 
-	if(PHYS_WALLJUMP(player))
-	if(time - STAT(LASTWJ, player) > PHYS_WALLJUMP_DELAY(player)) // can't do this on client, as it's too stupid to obey counters
-	if(!IS_ONGROUND(player))
-	if(player.move_movetype != MOVETYPE_NONE && player.move_movetype != MOVETYPE_FOLLOW && player.move_movetype != MOVETYPE_FLY && player.move_movetype != MOVETYPE_NOCLIP)
-	if(!IS_JUMP_HELD(player))
-	if(!STAT(FROZEN, player) && !StatusEffects_active(STATUSEFFECT_Frozen, player))
-	if(!IS_DEAD(player))
+	if (PHYS_WALLJUMP(player)
+	&& time - STAT(LASTWJ, player) > PHYS_WALLJUMP_DELAY(player) // can't do this on client, as it's too stupid to obey counters
+	&& !IS_ONGROUND(player)
+	&& player.move_movetype != MOVETYPE_NONE
+	&& player.move_movetype != MOVETYPE_FOLLOW
+	&& player.move_movetype != MOVETYPE_FLY
+	&& player.move_movetype != MOVETYPE_NOCLIP
+	&& !IS_JUMP_HELD(player)
+	&& !STAT(FROZEN, player) && !StatusEffects_active(STATUSEFFECT_Frozen, player)
+	&& !IS_DEAD(player))
 	{
 		vector plane_normal = PlayerTouchWall(player);
 
-		if(plane_normal != '0 0 0')
+		if (plane_normal != '0 0 0')
 		{
 			float wj_force = PHYS_WALLJUMP_FORCE(player);
 			float wj_xy_factor = PHYS_WALLJUMP_VELOCITY_XY_FACTOR(player);
 			float wj_z_factor = PHYS_WALLJUMP_VELOCITY_Z_FACTOR(player);
-			player.velocity_x += plane_normal_x * wj_force;
-			player.velocity_x /= wj_xy_factor;
-			player.velocity_y += plane_normal_y * wj_force;
-			player.velocity_y /= wj_xy_factor;
-			player.velocity_z = PHYS_JUMPVELOCITY(player) * wj_z_factor;
-			if(PHYS_INPUT_BUTTON_CROUCH(player)) player.velocity_z *= -1;
+			player.velocity.x += plane_normal.x * wj_force;
+			player.velocity.x /= wj_xy_factor;
+			player.velocity.y += plane_normal.y * wj_force;
+			player.velocity.y /= wj_xy_factor;
+			player.velocity.z = PHYS_JUMPVELOCITY(player) * wj_z_factor;
+			if (PHYS_INPUT_BUTTON_CROUCH(player))
+				player.velocity.z = -player.velocity.z;
 
 #ifdef SVQC
 			STAT(LASTWJ, player) = time;
@@ -73,8 +77,7 @@ MUTATOR_HOOKFUNCTION(walljump, PlayerJump)
 		}
 	}
 }
-
-#endif
+#endif // GAMEQC
 #ifdef MENUQC
 METHOD(MutatorWallJump, describe, string(MutatorWallJump this))
 {
@@ -85,4 +88,4 @@ METHOD(MutatorWallJump, describe, string(MutatorWallJump this))
 	PAR(_("This mutator adds a bit of versatility, allowing for more dynamic and unpredictable movement."));
 	return PAGE_TEXT;
 }
-#endif
+#endif // MENUQC
