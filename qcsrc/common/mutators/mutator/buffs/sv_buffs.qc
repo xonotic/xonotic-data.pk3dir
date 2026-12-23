@@ -603,7 +603,7 @@ MUTATOR_HOOKFUNCTION(buffs, Damage_Calculate)
 		if (frag_deathtype == DEATH_FIRE.m_id)
 			frag_damage = 0;
 		if (frag_deathtype == DEATH_LAVA.m_id)
-			frag_damage *= 0.5; // TODO: cvarize?
+			frag_damage *= autocvar_g_buffs_inferno_lava_damagemultiplier;
 	}
 
 	if (StatusEffects_active(BUFF_INFERNO, frag_attacker)
