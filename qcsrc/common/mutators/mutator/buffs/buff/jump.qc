@@ -19,7 +19,7 @@ MUTATOR_HOOKFUNCTION(buffs, PlayerPhysics)
 		multijump_Physics(player);
 
 	// these automatically reset, no need to worry
-	if (StatusEffects_active(BUFF_JUMP, player))
+	if (autocvar_g_buffs_jump_velocity && StatusEffects_active(BUFF_JUMP, player))
 		STAT(MOVEVARS_JUMPVELOCITY, player) = autocvar_g_buffs_jump_velocity;
 }
 
