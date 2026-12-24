@@ -1,4 +1,5 @@
 #include "sv_nades.qh"
+#include <common/mvdemo.qh>
 
 #include <common/gametypes/_mod.qh>
 #include <common/weapons/all.qh>
@@ -541,6 +542,7 @@ void spawn_held_nade(entity player, entity nowner, float ntime, string ntype, st
 	setmodel(fn, MDL_NADE_VIEW);
 	//setattachment(fn, player.(weaponentity), "");
 	fn.viewmodelforclient = player;
+	MVDEMO_HIDE_FROM_RECORDER(fn); // first-person nade view model
 	fn.realowner = fn.owner = player;
 	fn.colormod = def.m_color;
 	fn.colormap = player.colormap;

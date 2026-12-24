@@ -703,6 +703,8 @@ void ignore_list_apply()
 NET_HANDLE(ENT_CLIENT_CLIENTDATA, bool isnew)
 {
 	make_pure(this);
+	if (net_mv)
+		return MVD_ClientData_Read(this); // multiview demo: a player's data, kept in that player's store
 	int newspectatee_status;
 
 	int f = ReadByte();
@@ -850,6 +852,8 @@ NET_HANDLE(ENT_CLIENT_RANDOMSEED, bool isnew)
 NET_HANDLE(ENT_CLIENT_ACCURACY, bool isnew)
 {
 	make_pure(this);
+	if (net_mv)
+		return MVD_Accuracy_Read(this); // multiview demo: a player's accuracy, kept in that player's store
 	int sf = ReadInt24_t();
 	if (sf == 0) {
 		for (int w = 0; w <= WEP_LAST - WEP_FIRST; ++w)
@@ -879,6 +883,18 @@ void CSQC_Ent_Update(entity this, bool isnew)
 {
 	this.sourceLoc = __FILE__":"STR(__LINE__);
 	int t = ReadByte();
+	// multiview demo recorder copy: [NET_MV_PREFIX][real id][guard][MV block][payload] (common/mvdemo.qh)
+	net_mv = false;
+	if (t == NET_MV_PREFIX)
+	{
+		net_mv = true;
+		mvd_stream = true;
+		t = ReadByte();
+#if !(NDEBUG)
+		if (!isdemo())
+			LOG_FATAL("MV prefix in live stream");
+#endif
+	}
 
 	// set up the "time" global for received entities to be correct for interpolation purposes
 	float savetime = time;
@@ -924,6 +940,7 @@ void CSQC_Ent_Update(entity this, bool isnew)
 		MUTATOR_CALLHOOK(Ent_Update, this, isnew);
 		break;
 	});
+	net_mv = false; // readers shared with temp entities (ReadWepent) must never see a stale value
 	time = savetime;
 	if (!done)
 	{
@@ -987,6 +1004,14 @@ void Gametype_Init()
 void CSQC_Parse_StuffCmd(string strMessage)
 {
 	if (autocvar_developer_csqcentities) LOG_INFOF("CSQC_Parse_StuffCmd(\"%s\")", strMessage);
+	if (MVD_FilterActive())
+	{
+		// multiview demo: recorded per-player stuffcmds (name, seta, disconnect, ...) must not run
+		// on the viewer's machine; only an allowlist, rebuilt from tokens
+		strMessage = MVD_FilterStuffCmd(strMessage);
+		if (strMessage == "")
+			return;
+	}
 	localcmd(strMessage);
 }
 
@@ -1011,6 +1036,14 @@ bool CSQC_Parse_TempEntity()
 {
 	// Acquire TE ID
 	int nTEID = ReadByte();
+	// multiview demo recorder copy of an effect one player must not see: [0xFF][u16 hide entnum][real id]
+	net_mv_te_hide = 0;
+	if (nTEID == NET_MV_TE_PREFIX)
+	{
+		mvd_stream = true;
+		net_mv_te_hide = ReadShort();
+		nTEID = ReadByte();
+	}
 
 	FOREACH(TempEntities, it.m_id == nTEID, {
 		if (autocvar_developer_csqcentities)

@@ -1,5 +1,7 @@
 #include "cl_damagetext.qh"
 
+#include <client/mvdemo.qh>
+
 CLASS(DamageText, Object)
 	ATTRIB(DamageText, m_color, vector, autocvar_cl_damagetext_color);
 	ATTRIB(DamageText, m_color_friendlyfire, vector, autocvar_cl_damagetext_friendlyfire_color);
@@ -219,6 +221,13 @@ float current_alpha(entity damage_text)
 NET_HANDLE(damagetext, bool isNew)
 {
 	make_pure(this);
+	// multiview demo recorder copy: attacker entnum and the server's visibility mode
+	int mv_attacker = 0, mv_mode = 0;
+	if (net_mv)
+	{
+		mv_attacker = ReadShort();
+		mv_mode = ReadByte();
+	}
 	int server_entity_index = ReadByte();
 	int deathtype = ReadInt24_t();
 	int flags = ReadByte();
@@ -236,6 +245,18 @@ NET_HANDLE(damagetext, bool isNew)
 
 	return = true;
 	if (!isNew) return;
+	if (net_mv)
+	{
+		// mode bits: 1 everyone, 2 the attacker, 4 spectators (of the attacker) and observers
+		int pov = MVD_POV();
+		bool mv_show = ((mv_mode & 1) || ((mv_mode & 6) && pov > 0 && mv_attacker == pov) || (pov == 0 && (mv_mode & 4)));
+		if (!mv_show)
+		{
+			++mvd_dt_dropped;
+			return;
+		}
+		++mvd_dt_shown;
+	}
 	if (autocvar_cl_damagetext == 0) return;
 	if (friendlyfire)
 	{

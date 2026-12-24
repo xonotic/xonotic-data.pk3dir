@@ -1,4 +1,5 @@
 #include "ent_cs.qh"
+#include <common/mvdemo.qh>
 
 #ifdef CSQC
 	#include <common/gametypes/_mod.qh>
@@ -228,7 +229,8 @@ ENTCS_PROP(SOLID, true, sv_solid, solid, ENTCS_SET_NORMAL,
 		while (0);
 
 		sf |= this.m_forceupdate;
-		this.m_forceupdate = 0;
+		if (!IS_RECORDER(to))
+			this.m_forceupdate = 0; // the recorder path is pure: it runs after every live client
 		if (chan == MSG_ENTITY)
 			WriteHeader(chan, ENT_CLIENT_ENTCS);
 		else

@@ -1,4 +1,5 @@
 #include "all.qh"
+#include <common/mvdemo.qh>
 
 REGISTER_NET_TEMP(net_effect)
 const int SF_EFF_VELOCITY   = BIT(0);
@@ -9,6 +10,8 @@ const int SF_EFF_ALPHA_MAX  = BIT(4);
 const int SF_EFF_FADE       = BIT(5);
 
 #ifdef CSQC
+#include <client/mvdemo.qh>
+
 NET_HANDLE(net_effect, bool isNew)
 {
 	int sf = ReadByte();
@@ -62,6 +65,9 @@ NET_HANDLE(net_effect, bool isNew)
 	}
 
 	int eff_cnt = ReadByte();
+	// multiview demo: the server did not show this effect to that player (Send_Effect's ignore)
+	if (net_mv_te_hide && net_mv_te_hide == MVD_POV())
+		return true;
 	if (eff.eent_eff_trail)
 		WarpZone_TrailParticles_WithMultiplier(NULL, particleeffectnum(eff), org, vel, eff_cnt, eff_flags);
 	else
@@ -115,41 +121,56 @@ void Send_Effect_Core(entity eff, vector eff_loc, vector eff_vel, int eff_cnt, v
 		eff_alpha_fade = rint(bound(0, eff_alpha_fade, 1) * BITS(8));
 	}
 
-	// now network to every client
-	FOREACH_CLIENT(IS_REAL_CLIENT(it) && it != ignore && !(IS_SPEC(it) && it.enemy && it.enemy == ignore),
+	// body after the header, the same for every recipient
+	#define SEND_EFFECT_BODY(chan) MACRO_BEGIN \
+		WriteByte(chan, sf); \
+		WriteRegistered(Effects, chan, eff); \
+		WriteVector(chan, eff_loc); \
+		/* attempt to save a tiny bit more bandwidth by not sending velocity if it isn't set */ \
+		if (sf & SF_EFF_VELOCITY) \
+			WriteVector(chan, eff_vel); \
+		if (sf & SF_EFF_COLOR_MIN) \
+		{ \
+			WriteByte(chan, eff_col_min.x); \
+			WriteByte(chan, eff_col_min.y); \
+			WriteByte(chan, eff_col_min.z); \
+		} \
+		if (sf & SF_EFF_COLOR_MAX) \
+		{ \
+			WriteByte(chan, eff_col_max.x); \
+			WriteByte(chan, eff_col_max.y); \
+			WriteByte(chan, eff_col_max.z); \
+		} \
+		if (sf & SF_EFF_ALPHA_MIN) \
+			WriteByte(chan, eff_alpha_min); \
+		if (sf & SF_EFF_ALPHA_MAX) \
+			WriteByte(chan, eff_alpha_max); \
+		if (sf & SF_EFF_FADE) \
+			WriteByte(chan, eff_alpha_fade); \
+		WriteByte(chan, eff_cnt); \
+	MACRO_END
+
+	// now network to every client (the same bytes for everyone: no private multiview demo copies)
+	MVDEMO_NOTEE(
+		FOREACH_CLIENT(IS_REAL_CLIENT(it) && it != ignore && !(IS_SPEC(it) && it.enemy && it.enemy == ignore),
+		{
+			msg_entity = it;
+			WriteHeader(MSG_ONE, net_effect);
+			SEND_EFFECT_BODY(MSG_ONE);
+		})
+	);
+	// one copy for the multiview demo recorder; an effect that skips `ignore` is hidden in ignore's POV only
+	if (MVDEMO_CAN_COPY)
 	{
-		msg_entity = it;
-		WriteHeader(MSG_ONE, net_effect);
-		WriteByte(MSG_ONE, sf);
-		WriteRegistered(Effects, MSG_ONE, eff);
-		WriteVector(MSG_ONE, eff_loc);
-
-		// attempt to save a tiny bit more bandwidth by not sending velocity if it isn't set
-		if (sf & SF_EFF_VELOCITY)
-			WriteVector(MSG_ONE, eff_vel);
-
-		if (sf & SF_EFF_COLOR_MIN)
-		{
-			WriteByte(MSG_ONE, eff_col_min.x);
-			WriteByte(MSG_ONE, eff_col_min.y);
-			WriteByte(MSG_ONE, eff_col_min.z);
-		}
-		if (sf & SF_EFF_COLOR_MAX)
-		{
-			WriteByte(MSG_ONE, eff_col_max.x);
-			WriteByte(MSG_ONE, eff_col_max.y);
-			WriteByte(MSG_ONE, eff_col_max.z);
-		}
-
-		if (sf & SF_EFF_ALPHA_MIN)
-			WriteByte(MSG_ONE, eff_alpha_min);
-		if (sf & SF_EFF_ALPHA_MAX)
-			WriteByte(MSG_ONE, eff_alpha_max);
-		if (sf & SF_EFF_FADE)
-			WriteByte(MSG_ONE, eff_alpha_fade);
-
-		WriteByte(MSG_ONE, eff_cnt);
-	});
+		MVDEMO_TO_RECORDER(
+			if (ignore)
+				WriteHeader_MVTE(MSG_ONE, etof(ignore), net_effect);
+			else
+				WriteHeader(MSG_ONE, net_effect);
+			SEND_EFFECT_BODY(MSG_ONE);
+		);
+	}
+	#undef SEND_EFFECT_BODY
 }
 
 void Send_Effect(entity eff, vector eff_loc, vector eff_vel, int eff_cnt)

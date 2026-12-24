@@ -1,4 +1,5 @@
 #include "server.qh"
+#include <common/mvdemo.qh>
 
 #include "common.qh"
 #ifdef SVQC
@@ -71,6 +72,8 @@ void WarpZone_TeleportPlayer(entity teleporter, entity player, vector to, vector
 #ifdef SVQC
 bool WarpZone_Teleported_Send(entity this, entity to, int sf)
 {
+	if (IS_RECORDER(to))
+		return false; // private "you were teleported" view event; the POV view comes from the demo's POV records
 	WriteHeader(MSG_ENTITY, ENT_CLIENT_WARPZONE_TELEPORTED);
 	WriteVector(MSG_ENTITY, this.angles);
 	return true;
