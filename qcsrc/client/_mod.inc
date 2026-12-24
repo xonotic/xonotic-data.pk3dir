@@ -5,6 +5,8 @@
 #include <client/demotimeline.qc>
 #include <client/draw.qc>
 #include <client/main.qc>
+#include <client/mvdemo.qc>
+#include <client/mvdemo_slots.qc>
 #include <client/player_skeleton.qc>
 #include <client/shownames.qc>
 #include <client/spawnpoints.qc>

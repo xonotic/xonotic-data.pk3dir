@@ -13,6 +13,7 @@
 #include <client/hud/panel/scoreboard.qh>
 #include <client/hud/panel/vote.qh>
 #include <client/mutators/_mod.qh>
+#include <client/mvdemo.qh>
 #include <client/view.qh>
 #include <common/command/_mod.qh>
 #include <common/mapinfo.qh>
@@ -435,6 +436,33 @@ void LocalCommand_localprint(int request, int argc)
 	}
 }
 
+void LocalCommand_mvdemo(int request, int argc)
+{
+	TC(int, request); TC(int, argc);
+	switch (request)
+	{
+		case CMD_REQUEST_COMMAND:
+		{
+			string cmd = argv(1);
+			if (cmd == "stores")
+			{
+				MVD_PrintStores();
+				return;
+			}
+			// fall through
+		}
+
+		default:
+		case CMD_REQUEST_USAGE:
+		{
+			LOG_HELP("Usage:^3 cl_cmd mvdemo <command>");
+			LOG_HELP("  Multiview demo playback:");
+			LOG_HELP("  stores              - print the per-player HUD data stores and what is applied");
+			return;
+		}
+	}
+}
+
 void LocalCommand_mv_download(int request, int argc)
 {
 	TC(int, request); TC(int, argc);
@@ -557,6 +585,7 @@ CLIENT_COMMAND(handlevote, "System to handle selecting a vote or option") { Loca
 CLIENT_COMMAND(hud, "Commands regarding/controlling the HUD system") { LocalCommand_hud(request, arguments); }
 CLIENT_COMMAND(localprint, "Create your own centerprint sent to yourself") { LocalCommand_localprint(request, arguments); }
 CLIENT_COMMAND(mv_download, "Retrieve mapshot picture from the server") { LocalCommand_mv_download(request, arguments); }
+CLIENT_COMMAND(mvdemo, "Multiview demo playback control") { LocalCommand_mvdemo(request, arguments); }
 CLIENT_COMMAND(print_cptimes, "Print the stored checkpoint times for current or last run") { LocalCommand_print_cptimes(request); }
 CLIENT_COMMAND(sendcvar, "Send a cvar to the server (like cl_weaponpriority)") { LocalCommand_sendcvar(request, arguments); }
 

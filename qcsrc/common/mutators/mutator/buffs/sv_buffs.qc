@@ -1,4 +1,5 @@
 #include "sv_buffs.qh"
+#include <common/mvdemo.qh>
 
 #include <common/mapobjects/target/music.qh>
 #include <common/mutators/mutator/status_effects/_mod.qh>
@@ -15,6 +16,14 @@ bool buffs_BuffModel_Customize(entity this, entity client)
 
 	if (!heldbuff)
 		return false;
+
+	if (IS_RECORDER(client))
+	{
+		// third-person variant, never hidden
+		this.effects = EF_FULLBRIGHT | EF_LOWPRECISION;
+		this.alpha = myowner.alpha;
+		return true;
+	}
 
 	if (myowner.alpha <= 0.5 && myowner.alpha != 0 && DIFF_TEAM(player, myowner))
 		return false;
@@ -404,7 +413,8 @@ void buff_Reset(entity this)
 bool buff_Customize(entity this, entity client)
 {
 	entity player = WaypointSprite_getviewentity(client);
-	if ((!this.buff_active || !this.buffdef) || (this.team_forced && player.team != this.team_forced))
+	// the recorder gets the active variant of team-forced buffs
+	if ((!this.buff_active || !this.buffdef) || (this.team_forced && player.team != this.team_forced && !IS_RECORDER(client)))
 	{
 		this.alpha = 0.3;
 		if (this.effects & EF_FULLBRIGHT)
