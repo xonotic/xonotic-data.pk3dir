@@ -54,7 +54,8 @@ void HUD_StrafeHUD(bool should_draw)
 	bool is_local = !(spectatee_status > 0 || isdemo());
 	entity strafeplayer = StrafeHUD_GetStrafeplayer(is_local);
 
-	if (!csqcplayer || !strafeplayer)
+	// multiview demos have no csqcplayer; strafeplayer is the POV and pmove_vel its velocity
+	if (!strafeplayer || (!mvd_active && !csqcplayer))
 	{
 		hud_lasttime = time;
 		return;
@@ -98,7 +99,7 @@ void HUD_StrafeHUD(bool should_draw)
 		onground_expired = (time - onground_lasttime) >= autocvar_hud_panel_strafehud_timeout_ground; // timeout for slick ramps
 
 	// only the local csqcplayer entity contains this information even when spectating
-	float maxspeed_mod = IS_DUCKED(csqcplayer) ? 0.5 : 1;
+	float maxspeed_mod = IS_DUCKED(mvd_active ? strafeplayer : csqcplayer) ? 0.5 : 1;
 	float maxspeed_phys = onground ? PHYS_MAXSPEED(strafeplayer) : PHYS_MAXAIRSPEED(strafeplayer);
 	float maxspeed = !autocvar__hud_configure ? maxspeed_phys * maxspeed_mod : 320;
 	float maxaccel_phys = onground ? PHYS_ACCELERATE(strafeplayer) : PHYS_AIRACCELERATE(strafeplayer);
@@ -192,7 +193,7 @@ void HUD_StrafeHUD(bool should_draw)
 	float bestspeed = max(movespeed - maxaccel, 0); // target speed to gain maximum acceleration
 
 	// use local csqcmodel entity for this even when spectating, flickers too much otherwise
-	vector strafevelocity = csqcplayer.velocity;
+	vector strafevelocity = mvd_active ? pmove_vel : csqcplayer.velocity;
 
 	float speed = !autocvar__hud_configure ? vlen(vec2(strafevelocity)) : 1337;
 	bool moving = speed > 0;

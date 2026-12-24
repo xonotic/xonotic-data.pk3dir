@@ -2,7 +2,7 @@
 
 #ifdef CSQC
 	#include <client/csqcmodel_hooks.qh>
-	#include <client/main.qh> // for playerslots
+	#include <client/main.qh> // for playerslots, View_POVEntnum
 #endif
 
 REGISTER_NET_LINKED(ENT_CLIENT_ENTCS)
@@ -62,7 +62,7 @@ REGISTER_NET_TEMP(CLIENT_ENTCS)
 	#define EVAL_entcs_receiver(...) __VA_ARGS__
 	#define entcs_receiver_1(i) AL_gete(_entcs, i)
 	#define entcs_receiver_2(i, v) AL_sete(_entcs, i, v)
-	#define entcs_is_self(e) ((e).sv_entnum == player_localentnum - 1)
+	#define entcs_is_self(e) ((e).sv_entnum == View_POVEntnum() - 1)
 
 	.int frags;
 	.int handicap_level;

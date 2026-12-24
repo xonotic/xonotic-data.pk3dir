@@ -99,12 +99,12 @@ void HUD_Mod_Survival(vector pos, vector mySize, bool should_draw)
 
 	mod_active = 1; // survival should always show the mod HUD
 
-	int mystatus = playerslots[player_localnum].survival_status;
+	int mystatus = playerslots[View_SelfSlot()].survival_status;
 	string player_text = "";
 	vector player_color = '1 1 1';
 	//string player_icon = "";
 
-	if(STAT(GAMESTARTTIME) > time || STAT(ROUNDSTARTTIME) > time || entcs_IsSpectating(player_localnum))
+	if(STAT(GAMESTARTTIME) > time || STAT(ROUNDSTARTTIME) > time || entcs_IsSpectating(View_SelfSlot()))
 		return;
 
 	if(mystatus == SURV_STATUS_HUNTER)

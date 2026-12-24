@@ -595,8 +595,9 @@ void Hud_Dynamic_Frame()
 
 	if (autocvar_hud_dynamic_follow)
 	{
-		entity view = CSQCModel_server2csqc(player_localentnum - 1);
-		calc_followmodel_ofs(view);
+		entity view = View_POVEntity();
+		if (view || !mvd_active) // no POV player in multiview free camera
+			calc_followmodel_ofs(view);
 		ofs = -cl_followmodel_ofs * autocvar_hud_dynamic_follow_scale;
 		ofs.x *= autocvar_hud_dynamic_follow_scale_xyz.z;
 		ofs.y *= autocvar_hud_dynamic_follow_scale_xyz.x;

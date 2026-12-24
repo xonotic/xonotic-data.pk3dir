@@ -7,6 +7,7 @@
 #include <client/hud/panel/radar.qh>
 #include <client/hud/panel/scoreboard.qh>
 #include <client/main.qh>
+#include <client/mvdemo.qh>
 #include <client/view.qh>
 #include <common/minigames/cl_minigames_hud.qh>
 
@@ -19,6 +20,10 @@
 //   cl_demo_speed (rw), cl_demo_skipstep (rw)
 //   demo_seek <t>, demo_skip [+-seconds], demo_speedup, demo_speeddown, pausedemo
 // An engine without them never gets past the cl_demo_length check of DemoTimeline_Frame().
+//
+// Multiview demos (client/mvdemo.qc) extend it: their seeks and skips go through MVD_SeekAbs (the
+// playback state is saved for the VM restart of the seek), Multiview_InputEvent runs first and owns mouse1 and the mouse grab, the cursor follows
+// Multiview_WantsCursor, and the timeline keys stay taken while the panel is off or hidden with H.
 
 void DemoTimeline_RestoreMouseGrab()
 {
@@ -64,7 +69,9 @@ void DemoTimeline_Frame()
 
 	// the emulated cursor of hud_cursormode 0 (update_mousepos) needs relative mouse deltas, which only
 	// arrive while the mouse is grabbed
-	if (DemoTimeline_WantsCursor() && !autocvar_hud_cursormode)
+	if (MVD_Detect())
+		DemoTimeline_RestoreMouseGrab(); // multiview playback grabs the mouse itself (free camera)
+	else if (DemoTimeline_WantsCursor() && !autocvar_hud_cursormode)
 	{
 		if (!demotl_mousegrab_set)
 		{
@@ -91,6 +98,8 @@ bool DemoTimeline_Shown()
 
 bool DemoTimeline_WantsCursor()
 {
+	if (mvd_active)
+		return Multiview_WantsCursor();
 	// not with the demo camera (camera_enable), it is steered with the mouse
 	return DemoTimeline_Shown() && autocvar_cl_demo_timeline_cursor && !camera_active;
 }
@@ -105,6 +114,11 @@ bool DemoTimeline_CursorShown()
 void DemoTimeline_Seek(float t)
 {
 	if (!demotl_active) return;
+	if (mvd_active)
+	{
+		MVD_SeekAbs(t);
+		return;
+	}
 	t = bound(0, t, (demotl_length > 0) ? demotl_length : max(0, t));
 	localcmd(sprintf("\ndemo_seek %.3f\n", t));
 }
@@ -112,6 +126,11 @@ void DemoTimeline_Seek(float t)
 void DemoTimeline_Skip(int dir)
 {
 	if (!demotl_active) return;
+	if (mvd_active)
+	{
+		MVD_Skip(dir); // one absolute seek from the pending target
+		return;
+	}
 	// relative to a seek that is still pending, so repeated presses add up (done by the engine)
 	localcmd(sprintf("\ndemo_skip %s%g\n", ((dir < 0) ? "-" : "+"), max(1, cvar("cl_demo_skipstep"))));
 }
@@ -219,9 +238,9 @@ void DemoTimeline_KeyAction(int b)
 float DemoTimeline_InputEvent(int bInputType, float nPrimary, float nSecondary)
 {
 	TC(int, bInputType);
-	if (!demotl_active || !autocvar_hud_panel_demotimeline) return false;
-
 	// release of a key the timeline holds: before the yield checks, the UI may have changed since the press
+	// (and before the demotl_active check: after the VM restart of a multiview seek the bits are restored
+	// in CSQC_Init, and the release can arrive before the first frame)
 	if (bInputType == 1)
 	{
 		int rb = DemoTimeline_KeyBit(nPrimary);
@@ -235,6 +254,8 @@ float DemoTimeline_InputEvent(int bInputType, float nPrimary, float nSecondary)
 		return false;
 	}
 
+	// multiview playback takes the timeline keys whether the panel is shown or not, like its own keys
+	if (!demotl_active || !(autocvar_hud_panel_demotimeline || mvd_active)) return false;
 	if (DemoTimeline_InputYield())
 		return false;
 
@@ -252,7 +273,7 @@ float DemoTimeline_InputEvent(int bInputType, float nPrimary, float nSecondary)
 	// key press
 	int b = DemoTimeline_KeyBit(nPrimary);
 	if (!b) return false;
-	if (!autocvar_cl_demo_timeline && b != DEMOTL_KB_TIMELINE) return false; // hidden: only H shows it again
+	if (!autocvar_cl_demo_timeline && b != DEMOTL_KB_TIMELINE && !mvd_active) return false; // hidden: only H shows it again
 	if (demotl_keys_down & b) return true; // key repeat
 	if (b == DEMOTL_KB_MOUSE1 && !(DemoTimeline_CursorShown() && DemoTimeline_Press(mousepos)))
 		return false; // not on the bar: left to the binds

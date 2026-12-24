@@ -444,10 +444,73 @@ void LocalCommand_mvdemo(int request, int argc)
 		case CMD_REQUEST_COMMAND:
 		{
 			string cmd = argv(1);
+			if (cmd == "state")
+			{
+				MVD_PrintState();
+				return;
+			}
 			if (cmd == "stores")
 			{
 				MVD_PrintStores();
 				return;
+			}
+			if (cmd != "" && !mvd_active)
+			{
+				LOG_INFO("mvdemo: not playing a multiview demo");
+				return;
+			}
+			switch (cmd)
+			{
+				case "next": MVD_NextPrev(+1, "cmd"); return;
+				case "prev": MVD_NextPrev(-1, "cmd"); return;
+				case "pov":
+				{
+					if (argc < 3) break;
+					int e = stof(argv(2));
+					if (e > 0 && !MVD_SlotEligible(e))
+					{
+						LOG_INFOF("mvdemo: %d is not a selectable player", e);
+						return;
+					}
+					MVD_SetPOV(e, "cmd");
+					return;
+				}
+				case "free": MVD_ToggleFreecam(); return;
+				case "speedup": localcmd("\ndemo_speedup\n"); return;
+				case "speeddown": localcmd("\ndemo_speeddown\n"); return;
+				case "speedreset": cvar_set("cl_demo_speed", "1"); return;
+				case "pause": localcmd("\npausedemo\n"); return;
+				case "skip":
+				{
+					if (argc < 3) break;
+					float d = stof(argv(2));
+					if (d == 0) break;
+					MVD_Skip((d > 0) ? 1 : -1);
+					return;
+				}
+				case "seek":
+				{
+					if (argc < 3) break;
+					MVD_SeekAbs(stof(argv(2)));
+					return;
+				}
+				case "scroll":
+				{
+					if (argc < 3) break;
+					MVD_ListScroll(stof(argv(2)));
+					return;
+				}
+				case "click":
+				{
+					if (argc < 4) break;
+					// panel-relative coordinates [0..1] of the panel drawn in the last frame
+					vector p = mvd_rect_panel_pos + vec2(stof(argv(2)) * mvd_rect_panel_size.x, stof(argv(3)) * mvd_rect_panel_size.y);
+					MVD_Click(p);
+					return;
+				}
+				case "key": if (argc < 3) break; MVD_KeyCommand(argv(2), 3); return;
+				case "hold": if (argc < 3) break; MVD_KeyCommand(argv(2), 1); return;
+				case "release": if (argc < 3) break; MVD_KeyCommand(argv(2), 2); return;
 			}
 			// fall through
 		}
@@ -456,8 +519,41 @@ void LocalCommand_mvdemo(int request, int argc)
 		case CMD_REQUEST_USAGE:
 		{
 			LOG_HELP("Usage:^3 cl_cmd mvdemo <command>");
-			LOG_HELP("  Multiview demo playback:");
+			LOG_HELP("  Multiview demo playback control (the same actions as the playback keys):");
+			LOG_HELP("  next / prev         - watch the next / previous player");
+			LOG_HELP("  pov <entnum>        - watch that player (0 = free camera)");
+			LOG_HELP("  free                - toggle the free camera");
+			LOG_HELP("  speedup / speeddown / speedreset - playback speed");
+			LOG_HELP("  pause               - toggle pause");
+			LOG_HELP("  skip <+1|-1>        - skip cl_demo_skipstep seconds forward / back");
+			LOG_HELP("  seek <seconds>      - seek to that demo time");
+			LOG_HELP("  scroll <n>          - scroll the player list by n lines");
+			LOG_HELP("  click <u> <v>       - left click at panel-relative coordinates (0..1) of the demo timeline panel");
+			LOG_HELP("  key <keyname>       - press and release a key as if typed (e.g. key f, key RIGHTARROW)");
+			LOG_HELP("  hold / release <keyname> - only press / only release a key (free camera movement: hold w)");
+			LOG_HELP("  state               - print the multiview state and slot table");
 			LOG_HELP("  stores              - print the per-player HUD data stores and what is applied");
+			return;
+		}
+	}
+}
+
+void LocalCommand_mvdemo_test(int request)
+{
+	TC(int, request);
+	switch (request)
+	{
+		case CMD_REQUEST_COMMAND:
+		{
+			MVD_TestLine();
+			return;
+		}
+
+		default:
+		case CMD_REQUEST_USAGE:
+		{
+			LOG_HELP("Usage:^3 cl_cmd mvdemo_test");
+			LOG_HELP("  Print one MVTEST line with the multiview playback state (for test harnesses).");
 			return;
 		}
 	}
@@ -586,6 +682,7 @@ CLIENT_COMMAND(hud, "Commands regarding/controlling the HUD system") { LocalComm
 CLIENT_COMMAND(localprint, "Create your own centerprint sent to yourself") { LocalCommand_localprint(request, arguments); }
 CLIENT_COMMAND(mv_download, "Retrieve mapshot picture from the server") { LocalCommand_mv_download(request, arguments); }
 CLIENT_COMMAND(mvdemo, "Multiview demo playback control") { LocalCommand_mvdemo(request, arguments); }
+CLIENT_COMMAND(mvdemo_test, "Print the multiview demo test line") { LocalCommand_mvdemo_test(request); }
 CLIENT_COMMAND(print_cptimes, "Print the stored checkpoint times for current or last run") { LocalCommand_print_cptimes(request); }
 CLIENT_COMMAND(sendcvar, "Send a cvar to the server (like cl_weaponpriority)") { LocalCommand_sendcvar(request, arguments); }
 

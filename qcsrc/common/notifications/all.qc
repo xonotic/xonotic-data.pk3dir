@@ -1382,6 +1382,8 @@ bool Read_Notification_Body(bool isNew, int mv_b, int mv_r, int mv_t)
 		{
 			if (deliver) ++mvd_notif_delivered;
 			else ++mvd_notif_dropped;
+			if (autocvar_cl_mvdemo_test >= 2)
+				MVD_TestEvent("notif", sprintf("%s b=%d r=%d t=%d type=%d name=%d", (deliver ? "deliver" : "drop"), mv_b, mv_r, mv_t, ORDINAL(net_type), net_name));
 		}
 	}
 

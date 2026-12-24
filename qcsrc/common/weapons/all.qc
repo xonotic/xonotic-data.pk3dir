@@ -759,7 +759,7 @@ NET_HANDLE(w_muzzleflash, bool isNew)
 
 	entity wepent = viewmodels[slot];
 	// get the local player entity to calculate shot origin
-	entity rlplayer = CSQCModel_server2csqc(player_localentnum - 1);
+	entity rlplayer = View_POVEntity();
 	if (!rlplayer)
 		rlplayer = csqcplayer; // fall back to the global
 

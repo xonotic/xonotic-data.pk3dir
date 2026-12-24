@@ -1,7 +1,9 @@
 #pragma once
 
 // Multiview demo playback (CSQC side).
-// Everything here is inert unless the demo being played is a multiview recording, so live play and
+// The engine owns POV, time, speed and seek state through the cl_demo_* cvars; this file only holds
+// state derived from them once per frame by Multiview_Frame(), plus UI state.
+// Everything here is inert unless mvd_active (isdemo() && cl_demo_multiview >= 1), so live play and
 // ordinary demos behave exactly as before.
 
 #include <common/mvdemo.qh> // NET_MV_PREFIX, NET_MV_TE_PREFIX, MVDEMO_QC_VERSION (shared with the server)
@@ -14,12 +16,90 @@ int   mvd_stream_qcversion;  // MVDEMO_QC_VERSION of the server QC that wrote th
 int   mvd_stream_maxclients; // maxclients of the recording server (0 = unknown)
 bool  mvd_stream_warned;     // "newer version" warning printed
 
-// ---- engine-derived ----
+// ---- engine-derived, refreshed once per frame by Multiview_Frame() ----
 bool  mvd_active;          // isdemo() && cvar("cl_demo_multiview") >= 1
 int   mvd_pov;             // cvar("cl_demo_pov_active") sampled at frame start; 0 = freecam
+bool  mvd_freecam;         // free camera is active (driven through CSQC_Demo_Camera)
+bool  mvd_freecam_forced;  // free camera because nobody was left to watch (not chosen with F, and
+                           // cl_mvdemo_follow_on_leave on): shows the
+                           // cursor and goes back to a player as soon as one is there again
+bool  mvd_freecam_asked;   // the pending POV 0 was requested by the viewer (F), not by a leave
+int   mvd_pov_prev;        // mvd_pov of the previous frame (change detection)
+int   mvd_pov_gen;         // generation of mvd_pov when it was selected (slot-reuse detection, persisted across seek)
+int   mvd_leave_from;      // POV whose leave QC already requested (and printed) in step 6
+int   mvd_restore_lost_pov; // POV saved before a seek that the engine no longer showed at the restore (test hook)
+int   mvd_restore_lost_gen; // its saved generation
+float mvd_settle_until;    // realtime before which leave handling is suppressed (fresh VM / seek end)
+bool  mvd_seeking_prev;
+bool  mvd_need_resync;     // run View_HitSounds_Resync() on the next Multiview_Frame
+float mvd_saved_mousegrab; // user's cl_demo_mousegrab before multiview touched it (persisted)
+bool  mvd_mousegrab_set;   // mvd_saved_mousegrab is valid
+float mvd_mousegrab_cur;   // last value multiview wrote to cl_demo_mousegrab (-1 = never written)
+float mvd_seek_local_target; int mvd_seek_local_frame; bool mvd_seek_local_pending;
+bool  mvd_seeking;         // cvar("cl_demo_seeking") != 0
+float mvd_time, mvd_length, mvd_speed;  // cl_demo_time/length/speed
+bool  mvd_paused;
+float mvd_speed_prev; bool mvd_paused_prev; // change detection for MVTEV speed/pause
+bool  mvd_was_active;      // mvd_active of the previous frame
+bool  mvd_fallback;        // stock-engine fallback (mvd_stream && !mvd_active during a demo) is running
+float mvd_init_time;       // realtime of Multiview_Init (autopick timeout)
+int   mvd_base_spectatee_status = -1; // spectatee status the recorder stream's own ClientData says (restored on leave)
 const int MVD_MAXSLOTS = 255; // engine maxclients cap
+// slot table (index = entnum-1)
+int   mvd_slot_gen[MVD_MAXSLOTS];   // generation, -1 = not present
+int   mvd_slot_flags[MVD_MAXSLOTS]; // bit0 bot, bit1 observer
+int   mvd_slot_count;               // number of present slots
+string mvd_slots_str_prev;          // last parsed cl_demo_mvslots (strzone'd)
+const int MVD_SLOTFLAG_BOT = BIT(0);
+const int MVD_SLOTFLAG_OBSERVER = BIT(1);
+// keyframes
+const int MVD_MAX_KEYFRAMES = 1024;
+float mvd_keyframe[MVD_MAX_KEYFRAMES]; int mvd_keyframe_count;
+string mvd_keyframes_str_prev;
+// UI
+int   mvd_list_scroll;     // first visible row of the player list
+bool  mvd_autopick_pending;// fresh playback, user has not chosen yet
+int   mvd_last_pov;        // last non-zero POV, for F toggle back
+vector mvd_last_vieworigin, mvd_last_viewangles; // final camera of the last frame (test + freecam entry)
+bool  mvd_have_lastview;   // mvd_last_view* hold a real camera pose
+float mvd_test_next;       // realtime of the next MVTEST line
+
+// ---- input (Multiview_InputEvent) ----
+// keys seen by Multiview_InputEvent, for free camera movement (derived each frame, not counted)
+const int MVD_MAX_HELD = 16;
+float mvd_held_key[MVD_MAX_HELD]; int mvd_held_count;
+// keys multiview handles in Multiview_InputEvent (before the timeline keys of client/demotimeline.qc);
+// the bit is set on the swallowed press and cleared (and swallowed) on release.
+// The bits in between are those of the timeline keys in the state string and in "mvdemo state"
+// (MVD_KeysDown: speed 4-8, Left/Right 9-10, Space/Pause 11-12, H 16).
+const int MVD_KB_MOUSE1    = BIT(0);  // also on the bar (DemoTimeline_Press / DemoTimeline_Release)
+const int MVD_KB_MOUSE2    = BIT(1);
+const int MVD_KB_WHEELUP   = BIT(2);
+const int MVD_KB_WHEELDOWN = BIT(3);
+const int MVD_KB_FREECAM   = BIT(13); // 'f'
+const int MVD_KB_UP        = BIT(14); // previous player
+const int MVD_KB_DOWN      = BIT(15); // next player
+const int MVD_KB_ALL       = MVD_KB_MOUSE1 | MVD_KB_MOUSE2 | MVD_KB_WHEELUP | MVD_KB_WHEELDOWN
+	| MVD_KB_FREECAM | MVD_KB_UP | MVD_KB_DOWN;
+int   mvd_keys_down;       // bitset of handled keys currently held (MVD_KB_*)
+
+// ---- rects cached by the last draw of the demo timeline panel (click and hover hit tests) ----
+// (the bar is demotl_rect_bar_*, valid while DemoTimeline_RectsValid())
+vector mvd_rect_panel_pos, mvd_rect_panel_size; // whole panel (screen coordinates, after the dynamic HUD transform)
+const int MVD_MAX_ROWS = 256;
+vector mvd_row_pos[MVD_MAX_ROWS];
+vector mvd_row_size[MVD_MAX_ROWS];
+int   mvd_row_entnum[MVD_MAX_ROWS];
+int   mvd_row_count;
+int   mvd_list_rows_total;   // list lines (rows, or chip rows in the horizontal layout) of the last draw
+int   mvd_list_rows_visible; // lines that fit in the panel
+int   mvd_list_scroll_pov;   // POV the list last auto-scrolled to
+int   mvd_hover_row = -1;    // index into mvd_row_* under the cursor, -1 = none
 
 // cvars
+bool  autocvar_cl_mvdemo_follow_on_leave = true;
+float autocvar_cl_mvdemo_hitsounds_maxspeed = 4;
+int   autocvar_cl_mvdemo_test = 0;
 bool  autocvar_cl_mvdemo_notify_as_player = false;
 
 // API
@@ -27,9 +107,56 @@ bool   MVD_Detect();
 // a multiview seek is running right now (cvar read at call time: messages parsed before the first
 // Multiview_Frame of a seek, or between CSQC_Init and the first frame after its VM restart, count too)
 bool   MVD_SeekingNow();
+int    View_POVEntnum();
+entity View_POVEntity();
+int    View_SelfSlot();
+bool   MVD_SlotPresent(int entnum);   // engine-side: in cl_demo_mvslots
+bool   MVD_SlotEligible(int entnum);  // present + scores known + playing (for picking/cycling)
+bool   MVD_SlotShouldLeave(int entnum); // for the watched POV only
+int    MVD_CycleFrom(int entnum, int dir);    // dir +1/-1, returns 0 if none
+void   MVD_SetPOV(int entnum, string reason); // request only; entnum 0 = freecam
+void   MVD_NextPrev(int dir, string reason); // next/previous player from the pending request
+void   MVD_ToggleFreecam();
+void   MVD_SeekAbs(float t);
+void   MVD_Skip(int dir);
+void   MVD_WriteState();
+// minimap bounds (get_mi_min_max mode 1) reused across a seek's VM restart; Get sets mi_min/mi_max
+bool   MVD_MiCacheGet(string shortname, vector mi, vector ma);
+void   MVD_MiCachePut(string shortname, vector mi, vector ma);
+void   MVD_SlotReset(int entnum);
+void   MVD_TestEvent(string ev, string reason);
+void   MVD_TestLine();
+void   MVD_PrintState();
+void   Multiview_Init();      // end of CSQC_Init
+void   Multiview_Shutdown();  // start of Shutdown()
+void   Multiview_Frame();     // start of CSQC_UpdateView
+void   Multiview_PostStats();  // right after stats_get()
+void   Multiview_PostCamera();// after View_DemoCamera, before the drawables
+void   Multiview_SnapshotList(); // end of CSQC_UpdateView
+float  MVD_ServerTimeAtStart(); // server time at demo time 0
+float  Multiview_InputEvent(int bInputType, float nPrimary, float nSecondary); // first in CSQC_InputEvent
+bool   Multiview_WantsCursor();   // DemoTimeline_WantsCursor() while mvd_active
+void   Multiview_Mouse();     // from HUD_Mouse
+bool   MVD_FreecamLookFrozen(); // free camera mouse look is suspended (cursor shown)
+void   MVD_ListScroll(int n);
+void   MVD_Click(vector pos);   // mouse1 press + release at a screen position, through the panel hit test
+void   MVD_KeyCommand(string keyname, int halves); // cl_cmd mvdemo key/hold/release; halves bit0 press, bit1 release
+const int MVD_NOSLOT_MAX = 254; // see View_SelfSlot
 // stuffcmd filter of multiview playback: the allowed lines rebuilt from their tokens
 string MVD_FilterStuffCmd(string msg);
 bool   MVD_FilterActive(); // CSQC_Parse_StuffCmd filters, CSQC_Parse_Print may drop lines
 
 // ---- per-slot stores of owner-tagged recorder data (client/mvdemo_slots.qc) ----
 #include "mvdemo_slots.qh"
+
+// ---- scoreboard rows (TAB): click a row to watch that player ----
+const int MVD_MAX_SB_ROWS = 255;
+vector mvd_sb_row_pos[MVD_MAX_SB_ROWS];
+vector mvd_sb_row_size[MVD_MAX_SB_ROWS];
+int    mvd_sb_row_entnum[MVD_MAX_SB_ROWS];
+int    mvd_sb_row_count;
+int    mvd_sb_rows_frame = -2;
+// from Scoreboard_DrawItem: remember the row (screen coordinates); true = draw the hover highlight
+bool   Multiview_ScoreboardRow(vector pos, vector size, int entnum);
+bool MVD_ScoreboardShown();
+bool MVD_CursorShown();

@@ -129,7 +129,7 @@ void Draw_ShowNames(entity this)
 		this.alpha = min(1, this.alpha + SHOWNAMES_FADESPEED * frametime);
 	}
 	float a = autocvar_hud_shownames_alpha * this.alpha;
-	if (!this.sameteam || (this.sv_entnum == player_localentnum))
+	if (!this.sameteam || (this.sv_entnum == View_POVEntnum()))
 	{
 		float f = entcs_GetAlpha(this.sv_entnum - 1);
 		if (f == 0) f = 1;

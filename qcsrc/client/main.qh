@@ -65,6 +65,7 @@ void AuditLists();
 float RegisterPlayer(entity player);
 
 void RemovePlayer(entity player);
+void Playerchecker_Update(); // adds connected players to the player list, removes disconnected ones
 
 void MoveToLast(entity e);
 
@@ -198,6 +199,8 @@ int binddb;
 // >0 - id of spectated player
 int spectatee_status = -1; ///< the -1 disables HUD panels before CSQC receives necessary data
 float spectatee_status_changed_time;
+/// sets spectatee_status (>0 spectating that entnum, -1 observing, 0 playing) and resets the HUD state tied to it
+void SpectateeStatus_Set(int newstatus);
 
 #define player_currententnum (spectatee_status > 0 ? spectatee_status : player_localnum + 1)
 

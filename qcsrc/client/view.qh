@@ -104,6 +104,16 @@ vector project_3d_to_2d(vector vec);
 void update_mousepos();
 
 void CSQC_Demo_Camera();
+bool IsZooming(bool ignore_spectatorbutton_zoom);
+
+// multiview demo playback support (client/mvdemo.qc)
+void MVD_FreecamEnter(vector org, vector ang);
+void MVD_FreecamLeave();
+void View_ResetModelEffects();
+void View_HitSounds_Resync();
+void View_ResetPOVState();
+bool view_zoom_snap;       // multiview demo: next GetCurrentFov sets the zoom without animation
+float view_zoom_realtime;  // multiview demo: real clock of the last paused frame (zoom animation)
 
 entity viewmodels[MAX_WEAPONSLOTS];
 

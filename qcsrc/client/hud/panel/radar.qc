@@ -302,7 +302,8 @@ void HUD_Radar(bool should_draw)
 
 	bool mutator_returnvalue = MUTATOR_CALLHOOK(TeamRadar_Draw); // TODO: allow players to show on the radar as well!
 
-	IL_EACH(g_radaricons, it.teamradar_icon,
+	// multiview demo: waypoints the watched player did not get are not shown (MVD_WaypointVisible)
+	IL_EACH(g_radaricons, it.teamradar_icon && MVD_WaypointVisible(it),
 	{
 		if (hud_panel_radar_mouse
 			&& GetResource(it, RES_HEALTH) >= 0
@@ -329,7 +330,8 @@ void HUD_Radar(bool should_draw)
 		color2 = entcs_GetTeam(it.sv_entnum);
 		draw_teamradar_player(it.origin, it.angles, Team_ColorRGB(color2));
 	});
-	draw_teamradar_player(entcs_receiver(current_player).origin, view_angles, '1 1 1');
+	// multiview free camera: current_player is not a client, draw the arrow at the camera
+	draw_teamradar_player(((mvd_active && mvd_freecam) ? view_origin : entcs_receiver(current_player).origin), view_angles, '1 1 1');
 
 	drawresetcliparea();
 

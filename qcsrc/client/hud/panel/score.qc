@@ -56,7 +56,7 @@ void HUD_Score_Rankings(vector pos, vector mySize, entity me)
 			{
 				rgb = '1 1 0';
 				drawfill(pos, vec2(mySize.x, fontsize.y), rgb, highlight_alpha * panel_fg_alpha, DRAWFLAG_NORMAL);
-				s = entcs_GetName(player_localnum);
+				s = entcs_GetName(View_SelfSlot());
 				score = 7;
 			}
 			else

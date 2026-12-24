@@ -1,0 +1,20 @@
+#pragma once
+
+// Multiview demo playback on the demo timeline panel (client/hud/panel/demotimeline.qc): the watched
+// player's name and the player list.
+// Only used while a multiview demo plays (mvd_active), and the list also in hud_configure.
+
+// the player list in display order (scoreboard order, teams first); LMB/RMB next/prev walk it too
+int mvd_list_ent[255];
+int mvd_list_n;
+void MVD_BuildList();
+
+// ---- hooks of the demo timeline panel ----
+/** text in the middle of the bar: the watched player's name, or "Free camera" */
+string MVD_TimelineCentre();
+/** the multiview keys, in front of the timeline keys on the help line */
+string MVD_HelpText();
+/** the player list in the list area of the panel (horiz: entries in lines under the bar) */
+void   MVD_DrawPlayerList(vector pos, vector sz, vector fontsize, bool horiz, bool demo);
+/** rects of the drawn panel for the hit tests in client/mvdemo.qc (screen coordinates) */
+void   MVD_TimelinePost(vector panel_pos, vector panel_size, float ih);

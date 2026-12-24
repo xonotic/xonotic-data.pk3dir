@@ -250,6 +250,8 @@ NET_HANDLE(damagetext, bool isNew)
 		// mode bits: 1 everyone, 2 the attacker, 4 spectators (of the attacker) and observers
 		int pov = MVD_POV();
 		bool mv_show = ((mv_mode & 1) || ((mv_mode & 6) && pov > 0 && mv_attacker == pov) || (pov == 0 && (mv_mode & 4)));
+		if (autocvar_cl_mvdemo_test >= 2)
+			MVD_TestEvent("damagetext", sprintf("%s att=%d mode=%d", (mv_show ? "show" : "drop"), mv_attacker, mv_mode));
 		if (!mv_show)
 		{
 			++mvd_dt_dropped;

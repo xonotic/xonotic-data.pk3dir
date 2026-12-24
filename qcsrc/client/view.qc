@@ -111,6 +111,21 @@ MACRO_END
 	highpass(value.z, frac, ref_store.z, ref_out.z); \
 MACRO_END
 
+// filter state of the viewmodel effects; file scope so View_ResetModelEffects() can clear it when a
+// multiview demo switches to another player
+vector followmodel_vel_average;
+vector followmodel_gunorg_adjustment_highpass;
+vector followmodel_gunorg_adjustment_lowpass;
+vector leanmodel_gunangles_prev;
+vector leanmodel_gunangles_highpass;
+vector leanmodel_gunangles_adjustment_highpass;
+vector leanmodel_gunangles_adjustment_lowpass;
+bool bobmodel_oldonground;
+float bobmodel_hitgroundtime;
+float bobmodel_scale;
+float bobmodel_time_ofs; // makes the effect always restart in the same way
+float bobmodel_avg_xyspeed; // makes the effect always restart in the same way
+
 void calc_followmodel_ofs(entity view)
 {
 	if(cl_followmodel_time == time)
@@ -118,9 +133,6 @@ void calc_followmodel_ofs(entity view)
 
 	float frac;
 	vector gunorg = '0 0 0';
-	static vector vel_average;
-	static vector gunorg_adjustment_highpass;
-	static vector gunorg_adjustment_lowpass;
 
 	vector vel;
 	if (autocvar_cl_followmodel_velocity_absolute)
@@ -134,21 +146,21 @@ void calc_followmodel_ofs(entity view)
 		vel.z = view.velocity * up;
 	}
 
-	vel.x = bound(vel_average.x - autocvar_cl_followmodel_limit, vel.x, vel_average.x + autocvar_cl_followmodel_limit);
-	vel.y = bound(vel_average.y - autocvar_cl_followmodel_limit, vel.y, vel_average.y + autocvar_cl_followmodel_limit);
-	vel.z = bound(vel_average.z - autocvar_cl_followmodel_limit, vel.z, vel_average.z + autocvar_cl_followmodel_limit);
+	vel.x = bound(followmodel_vel_average.x - autocvar_cl_followmodel_limit, vel.x, followmodel_vel_average.x + autocvar_cl_followmodel_limit);
+	vel.y = bound(followmodel_vel_average.y - autocvar_cl_followmodel_limit, vel.y, followmodel_vel_average.y + autocvar_cl_followmodel_limit);
+	vel.z = bound(followmodel_vel_average.z - autocvar_cl_followmodel_limit, vel.z, followmodel_vel_average.z + autocvar_cl_followmodel_limit);
 
 	frac = avg_factor(autocvar_cl_followmodel_velocity_lowpass);
-	lowpass3(vel, frac, vel_average, gunorg);
+	lowpass3(vel, frac, followmodel_vel_average, gunorg);
 
 	gunorg *= -autocvar_cl_followmodel_speed * 0.042;
 
 	// perform highpass/lowpass on the adjustment vectors (turning velocity into acceleration!)
 	// trick: we must do the lowpass LAST, so the lowpass vector IS the final vector!
 	frac = avg_factor(autocvar_cl_followmodel_highpass);
-	highpass3(gunorg, frac, gunorg_adjustment_highpass, gunorg);
+	highpass3(gunorg, frac, followmodel_gunorg_adjustment_highpass, gunorg);
 	frac = avg_factor(autocvar_cl_followmodel_lowpass);
-	lowpass3(gunorg, frac, gunorg_adjustment_lowpass, gunorg);
+	lowpass3(gunorg, frac, followmodel_gunorg_adjustment_lowpass, gunorg);
 
 	if (autocvar_cl_followmodel_velocity_absolute)
 	{
@@ -169,32 +181,28 @@ vector leanmodel_ofs(entity view)
 {
 	float frac;
 	vector gunangles = '0 0 0';
-	static vector gunangles_prev = '0 0 0';
-	static vector gunangles_highpass = '0 0 0';
-	static vector gunangles_adjustment_highpass;
-	static vector gunangles_adjustment_lowpass;
 
 	if (view.csqcmodel_teleported)
-		gunangles_prev = view_angles;
+		leanmodel_gunangles_prev = view_angles;
 
 	// in the highpass, we _store_ the DIFFERENCE to the actual view angles...
-	gunangles_highpass += gunangles_prev;
-	PITCH(gunangles_highpass) += 360 * floor((PITCH(view_angles) - PITCH(gunangles_highpass)) / 360 + 0.5);
-	YAW(gunangles_highpass) += 360 * floor((YAW(view_angles) - YAW(gunangles_highpass)) / 360 + 0.5);
-	ROLL(gunangles_highpass) += 360 * floor((ROLL(view_angles) - ROLL(gunangles_highpass)) / 360 + 0.5);
+	leanmodel_gunangles_highpass += leanmodel_gunangles_prev;
+	PITCH(leanmodel_gunangles_highpass) += 360 * floor((PITCH(view_angles) - PITCH(leanmodel_gunangles_highpass)) / 360 + 0.5);
+	YAW(leanmodel_gunangles_highpass) += 360 * floor((YAW(view_angles) - YAW(leanmodel_gunangles_highpass)) / 360 + 0.5);
+	ROLL(leanmodel_gunangles_highpass) += 360 * floor((ROLL(view_angles) - ROLL(leanmodel_gunangles_highpass)) / 360 + 0.5);
 	frac = avg_factor(autocvar_cl_leanmodel_highpass1);
-	highpass2_limited(view_angles, frac, autocvar_cl_leanmodel_limit, gunangles_highpass, gunangles);
-	gunangles_prev = view_angles;
-	gunangles_highpass -= gunangles_prev;
+	highpass2_limited(view_angles, frac, autocvar_cl_leanmodel_limit, leanmodel_gunangles_highpass, gunangles);
+	leanmodel_gunangles_prev = view_angles;
+	leanmodel_gunangles_highpass -= leanmodel_gunangles_prev;
 
 	PITCH(gunangles) *= -autocvar_cl_leanmodel_speed;
 	YAW(gunangles) *= -autocvar_cl_leanmodel_speed;
 
 	// we assume here: PITCH = 0, YAW = 1, ROLL = 2
 	frac = avg_factor(autocvar_cl_leanmodel_highpass);
-	highpass2(gunangles, frac, gunangles_adjustment_highpass, gunangles);
+	highpass2(gunangles, frac, leanmodel_gunangles_adjustment_highpass, gunangles);
 	frac = avg_factor(autocvar_cl_leanmodel_lowpass);
-	lowpass2(gunangles, frac, gunangles_adjustment_lowpass, gunangles);
+	lowpass2(gunangles, frac, leanmodel_gunangles_adjustment_lowpass, gunangles);
 
 	gunangles.x = -gunangles.x; // pitch was inverted, now that actually matters
 
@@ -204,25 +212,20 @@ vector leanmodel_ofs(entity view)
 vector bobmodel_ofs(entity view)
 {
 	bool clonground = !(view.anim_implicit_state & ANIMIMPLICITSTATE_INAIR);
-	static bool oldonground;
-	static float hitgroundtime;
 	if (clonground)
 	{
 		float f = time; // cl.movecmd[0].time
-		if (!oldonground)
-			hitgroundtime = f;
+		if (!bobmodel_oldonground)
+			bobmodel_hitgroundtime = f;
 	}
-	oldonground = clonground;
+	bobmodel_oldonground = clonground;
 
 	// calculate for swinging gun model
 	// the gun bobs when running on the ground, but doesn't bob when you're in the air.
 	vector gunorg = '0 0 0';
-	static float bobmodel_scale = 0;
-	static float time_ofs = 0; // makes the effect always restart in the same way
-	static float avg_xyspeed = 0; // makes the effect always restart in the same way
 	if (clonground)
 	{
-		if (time - hitgroundtime > 0.05)
+		if (time - bobmodel_hitgroundtime > 0.05)
 			bobmodel_scale = min(1, bobmodel_scale + frametime * 5);
 	}
 	else
@@ -234,33 +237,52 @@ vector bobmodel_ofs(entity view)
 		// smooth speed changes to get rid of weapon stuttering on direction changes
 		const float avg_time = 0.1;
 		float frac = 1 - exp(-frametime / max(0.001, avg_time));
-		avg_xyspeed = frac * xyspeed + (1 - frac) * avg_xyspeed;
+		bobmodel_avg_xyspeed = frac * xyspeed + (1 - frac) * bobmodel_avg_xyspeed;
 		// stop bobbing at a very low value of avg_xyspeed instead of 0
 		// since the averaging formula takes a very long time to reach exactly 0
-		if (avg_xyspeed < 1)
-			time_ofs = time;
+		if (bobmodel_avg_xyspeed < 1)
+			bobmodel_time_ofs = time;
 		else
 		{
-			if (avg_xyspeed < 400) // reduce bob frequency too when player walks crouching
-				time_ofs += frametime * map_bound_ranges(avg_xyspeed, 150, 400, 0.08, 0);
+			if (bobmodel_avg_xyspeed < 400) // reduce bob frequency too when player walks crouching
+				bobmodel_time_ofs += frametime * map_bound_ranges(bobmodel_avg_xyspeed, 150, 400, 0.08, 0);
 
-			float bspeed = avg_xyspeed * 0.01 * bobmodel_scale;
-			float s = (time - time_ofs) * autocvar_cl_bobmodel_speed;
+			float bspeed = bobmodel_avg_xyspeed * 0.01 * bobmodel_scale;
+			float s = (time - bobmodel_time_ofs) * autocvar_cl_bobmodel_speed;
 			gunorg.y = bspeed * autocvar_cl_bobmodel_side * sin(s);
 			gunorg.z = bspeed * autocvar_cl_bobmodel_up * cos(s * 2);
 		}
 	}
 	else
-		time_ofs = time;
+		bobmodel_time_ofs = time;
 
 	return gunorg;
+}
+
+void View_ResetModelEffects()
+{
+	followmodel_vel_average = '0 0 0';
+	followmodel_gunorg_adjustment_highpass = '0 0 0';
+	followmodel_gunorg_adjustment_lowpass = '0 0 0';
+	leanmodel_gunangles_prev = view_angles;
+	leanmodel_gunangles_highpass = '0 0 0';
+	leanmodel_gunangles_adjustment_highpass = '0 0 0';
+	leanmodel_gunangles_adjustment_lowpass = '0 0 0';
+	bobmodel_oldonground = false;
+	bobmodel_hitgroundtime = 0;
+	bobmodel_scale = 0;
+	bobmodel_time_ofs = 0;
+	bobmodel_avg_xyspeed = 0;
+	cl_followmodel_ofs = '0 0 0';
+	cl_followmodel_time = 0;
 }
 
 void viewmodel_animate(entity this)
 {
 	if (autocvar_chase_active || STAT(HEALTH) <= 0) return;
 
-	entity view = CSQCModel_server2csqc(player_localentnum - 1);
+	entity view = View_POVEntity();
+	if (!view && mvd_active) return; // multiview free camera: no POV player
 
 	if (autocvar_cl_followmodel)
 	{
@@ -300,13 +322,15 @@ void viewmodel_draw(entity this)
 	float a = (amin >= amax) ? amax : bound(amin, this.m_alpha, amax);
 
 	int mask = (intermission || (STAT(HEALTH) <= 0) || autocvar_chase_active) ? 0 : MASK_NORMAL;
+	if (mvd_active && mvd_pov == 0) mask = 0; // no viewmodel in multiview free camera
 	int wepskin = this.m_skin;
-	bool invehicle = player_localentnum > maxclients;
+	// in multiview player_localentnum follows the POV's view entity and is not a reliable vehicle signal
+	bool invehicle = mvd_active ? (hud != HUD_NORMAL) : (player_localentnum > maxclients);
 	if (invehicle) a = -1;
 	Weapon wep = this.activeweapon;
 	int c = entcs_GetClientColors(current_player);
 	vector g = weaponentity_glowmod(wep, c, this);
-	entity me = CSQCModel_server2csqc(player_localentnum - 1);
+	entity me = View_POVEntity();
 	int fx = ((me.csqcmodel_effects & EFMASK_CHEAP)
 		| EF_NODEPTHTEST)
 		&~ (EF_FULLBRIGHT); // can mask team color, so get rid of it
@@ -506,7 +530,21 @@ vector GetCurrentFov(float fov)
 	if(zoomdir)
 		zoomin_effect = 0;
 
-	if (spectatee_status > 0 && STAT(CAMERA_SPECTATOR) == 2)
+	// multiview demo: drawframetime is game time, ~0 while paused, so a zoom reset by a seek's VM restart
+	// or a POV switch would stay half way until unpause. Snap once to the watched player's zoom
+	// (view_zoom_snap) and animate with the real frame time while paused.
+	float zoomframetime = drawframetime;
+	if (mvd_active && mvd_paused)
+	{
+		float rt = gettime(GETTIME_UPTIME);
+		if (view_zoom_realtime > 0)
+			zoomframetime = bound(0.000001, rt - view_zoom_realtime, 1);
+		view_zoom_realtime = rt;
+	}
+	else
+		view_zoom_realtime = 0;
+
+	if (!mvd_active && spectatee_status > 0 && STAT(CAMERA_SPECTATOR) == 2)
 		current_viewzoom = 1;
 	else if (camera_active)
 		current_viewzoom = min(1, current_viewzoom + drawframetime);
@@ -544,7 +582,7 @@ vector GetCurrentFov(float fov)
 			zoomfactor = zoomscroll_factor;
 		}
 
-		if(zoomspeed < 0) // instant zoom
+		if(zoomspeed < 0 || (mvd_active && view_zoom_snap)) // instant zoom
 		{
 			if(zoomdir)
 				current_viewzoom = 1 / zoomfactor;
@@ -554,11 +592,12 @@ vector GetCurrentFov(float fov)
 		else
 		{
 			if(zoomdir)
-				current_viewzoom = 1 / bound(1, 1 / current_viewzoom + drawframetime * zoomspeed * (zoomfactor - 1), zoomfactor);
+				current_viewzoom = 1 / bound(1, 1 / current_viewzoom + zoomframetime * zoomspeed * (zoomfactor - 1), zoomfactor);
 			else
-				current_viewzoom = bound(1 / zoomfactor, current_viewzoom + drawframetime * zoomspeed * (1 - 1 / zoomfactor), 1);
+				current_viewzoom = bound(1 / zoomfactor, current_viewzoom + zoomframetime * zoomspeed * (1 - 1 / zoomfactor), 1);
 		}
 	}
+	view_zoom_snap = false;
 
 	if(zoomfactor == 1 || current_viewzoom > 0.999) // zoomfactor check prevents a division by 0
 		current_zoomfraction = 0;
@@ -574,7 +613,7 @@ vector GetCurrentFov(float fov)
 
 	if(autocvar_cl_velocityzoom_enabled && autocvar_cl_velocityzoom_type && !autocvar_cl_lockview) // _type = 0 disables velocity zoom too
 	{
-		if (intermission || (spectatee_status > 0 && STAT(CAMERA_SPECTATOR) == 2))
+		if (intermission || (!mvd_active && spectatee_status > 0 && STAT(CAMERA_SPECTATOR) == 2))
 			curspeed = 0;
 		else
 		{
@@ -657,6 +696,8 @@ bool View_SpectatorCamera()
 {
 	static int waiting_CAMERA_SPECTATOR_update;
 	static bool camera_spectator_3rd_person;
+	// multiview demo: CAMERA_SPECTATOR is the watched player's own stat, and impulses are dead in demos
+	if (mvd_active) return false;
 	if(spectatee_status > 0)
 	{
 		if(autocvar_chase_active > 0)
@@ -749,7 +790,9 @@ int WantEventchase(entity this, bool want_vehiclechase)
 			if(autocvar_cl_eventchase_death == 2)
 			{
 				// don't stop eventchase once it's started (even if velocity changes afterwards)
-				if(this.velocity == '0 0 0' || eventchase_running)
+				// multiview: this is the POV player's networked model, whose velocity follows the corpse;
+				// the live view entity (csqcplayer) has pmove_vel, as CSQCPlayer_SetCamera sets it
+				if((mvd_active ? pmove_vel : this.velocity) == '0 0 0' || eventchase_running)
 					return 1;
 			}
 			else return 1;
@@ -805,7 +848,8 @@ void View_EventChase(entity this)
 			eventchase_running = true;
 
 			// make special vector since we can't use view_origin (It is one frame old as of this code, it gets set later with the results this code makes.)
-			vector current_view_origin = (csqcplayer ? csqcplayer.origin : pmove_org);
+			// multiview: csqcplayer is NULL and pmove_org is the recorder in free camera, use the POV's model
+			vector current_view_origin = ((mvd_active && this) ? this.origin : (csqcplayer ? csqcplayer.origin : pmove_org));
 			if (custom_eventchase)
 				current_view_origin = current_view_origin_override;
 
@@ -888,15 +932,31 @@ void View_EventChase(entity this)
 
 vector damage_blurpostprocess, content_blurpostprocess;
 
+// hit/kill sound change detection; file scope so View_HitSounds_Resync() can re-base it
+float damage_total_prev;
+float damage_dealt_time_prev;
+float hitsound_time_prev;
+float typehit_time_prev;
+float kill_time_prev;
+
+// Re-base the hit/kill sound detectors on the current stats, so the next frame plays nothing.
+// Used when a multiview demo switches to another player (whose counters differ) and during seeks.
+void View_HitSounds_Resync()
+{
+	damage_total_prev = STAT(HITSOUND_DAMAGE_DEALT_TOTAL);
+	damage_dealt_time_prev = STAT(HIT_TIME);
+	typehit_time_prev = STAT(TYPEHIT_TIME);
+	kill_time_prev = STAT(KILL_TIME);
+	unaccounted_damage = 0;
+}
+
 void UpdateDamage()
 {
 	// accumulate damage with each stat update
-	static float damage_total_prev = 0;
 	float damage_total = STAT(HITSOUND_DAMAGE_DEALT_TOTAL);
 	float unaccounted_damage_new = COMPARE_INCREASING(damage_total, damage_total_prev);
 	damage_total_prev = damage_total;
 
-	static float damage_dealt_time_prev = 0;
 	float damage_dealt_time = STAT(HIT_TIME);
 	if (damage_dealt_time != damage_dealt_time_prev)
 	{
@@ -914,6 +974,13 @@ void UpdateDamage()
 
 void HitSound()
 {
+	// multiview demo: no hit sounds while seeking or at high playback speed
+	if (mvd_active && (mvd_seeking || mvd_speed > autocvar_cl_mvdemo_hitsounds_maxspeed))
+	{
+		View_HitSounds_Resync();
+		return;
+	}
+
 	// varying sound pitch
 
 	bool have_arc = false;
@@ -925,7 +992,6 @@ void HitSound()
 			have_arc = true;
 	}
 
-	static float hitsound_time_prev = 0;
 	// HACK: the only way to get the arc to sound consistent with pitch shift is to ignore cl_hitsound_antispam_time
 	bool arc_hack = have_arc && autocvar_cl_hitsound >= 2;
 	if (arc_hack || COMPARE_INCREASING(time, hitsound_time_prev) > autocvar_cl_hitsound_antispam_time)
@@ -961,7 +1027,6 @@ void HitSound()
 		hitsound_time_prev = time;
 	}
 
-	static float typehit_time_prev = 0;
 	float typehit_time = STAT(TYPEHIT_TIME);
 	if (COMPARE_INCREASING(typehit_time, typehit_time_prev) > autocvar_cl_hitsound_antispam_time)
 	{
@@ -969,7 +1034,6 @@ void HitSound()
 		typehit_time_prev = typehit_time;
 	}
 
-	static float kill_time_prev = 0;
 	float kill_time = STAT(KILL_TIME);
 	if (COMPARE_INCREASING(kill_time, kill_time_prev) > autocvar_cl_hitsound_antispam_time)
 	{
@@ -1106,6 +1170,8 @@ void HUD_Mouse(entity player)
 			HUD_Radar_Mouse();
 		if (DemoTimeline_WantsCursor())
 			DemoTimeline_Mouse();
+		if (Multiview_WantsCursor())
+			Multiview_Mouse();
 	}
 
 	prevMouseClicked = mouseClicked;
@@ -1423,6 +1489,14 @@ void View_Lock()
 
 void View_DemoCamera()
 {
+	// multiview demos (and the stock-engine fallback) drive the free camera themselves; keep the
+	// legacy camera_enable path from toggling chase_active/cl_demo_mousegrab underneath them
+	if (mvd_active || mvd_fallback)
+	{
+		if (mvd_freecam)
+			CSQC_Demo_Camera();
+		return;
+	}
 	if(camera_active) // Camera for demo playback
 	{
 		if(autocvar_camera_enable)
@@ -1663,11 +1737,25 @@ void View_UpdateFov()
 	setproperty(VF_FOV, fov);
 }
 
+// Multiview demo POV switch: forget the view state that belonged to the previous player.
+// Stat-dependent parts (hit sound counters, view height) run later through Multiview_PostStats().
+void View_ResetPOVState()
+{
+	View_ResetModelEffects();
+	current_viewzoom = 1;
+	view_zoom_snap = true; // GetCurrentFov: the new player's zoom at once
+	zoomin_effect = 0;
+	eventchase_current_distance = 0;
+	eventchase_running = false;
+	avgspeed = 0;
+}
+
 void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 {
 	TC(int, w); TC(int, h);
 
-	DemoTimeline_Frame();
+	DemoTimeline_Frame(); // demo time, length, speed, pause and seek state for the demo timeline panel
+	Multiview_Frame(); // must run before stats_get() and CSQCPlayer_SetCamera()
 
 	execute_next_frame();
 
@@ -1675,6 +1763,7 @@ void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 
 	stats_get();
 	hud = STAT(HUD);
+	Multiview_PostStats();
 
 	ReplicateVars(REPLICATEVARS_CHECK);
 
@@ -1721,13 +1810,15 @@ void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 
 	CSQCPlayer_SetCamera();
 
-	if(player_localentnum <= maxclients) // is it a client?
+	if (mvd_active) // multiview demo: the watched POV, or a non-client slot in free camera
+		current_player = View_SelfSlot();
+	else if(player_localentnum <= maxclients) // is it a client?
 		current_player = player_localentnum - 1;
 	else // then player_localentnum is the vehicle I'm driving
 		current_player = player_localnum;
 	myteam = entcs_GetTeam(current_player);
 
-	entity local_player = ((csqcplayer) ? csqcplayer : CSQCModel_server2csqc(player_localentnum - 1));
+	entity local_player = (mvd_active ? View_POVEntity() : ((csqcplayer) ? csqcplayer : CSQCModel_server2csqc(player_localentnum - 1)));
 	if(!local_player)
 		local_player = this; // fall back!
 
@@ -1803,7 +1894,7 @@ void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 			localcmd("\ncl_hook_gameintermission\n");
 			calledhooks |= HOOK_INTERMISSION;
 		}
-		else
+		else if (!mvd_seeking) // multiview: fire once the seek has finished, never for a skipped-over intermission
 		{
 			localcmd("\ncl_hook_demointermission\n");
 			calledhooks |= HOOK_INTERMISSION;
@@ -1839,6 +1930,7 @@ void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 	View_UpdateFov();
 
 	View_DemoCamera();
+	Multiview_PostCamera();
 
 	setproperty(VF_DRAWCROSSHAIR, 0); // hide engine crosshair
 	setproperty(VF_DRAWENGINESBAR, 0); // hide engine status bar
@@ -1883,6 +1975,7 @@ void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 	}
 
 	HUD_Mouse(local_player);
+	Multiview_SnapshotList(); // the player order as drawn this frame, for next/prev input
 
 	cl_notice_run();
 	unpause_update();
@@ -1903,7 +1996,7 @@ void CSQC_Demo_Camera()
 	float speed, attenuation, dimensions;
 	vector tmp;
 
-	if( autocvar_camera_reset || !camera_mode )
+	if( (autocvar_camera_reset && !mvd_freecam) || !camera_mode )
 	{
 		camera_offset = '0 0 0';
 		current_angles = '0 0 0';
@@ -1921,7 +2014,7 @@ void CSQC_Demo_Camera()
 	if( camera_roll )
 		mouse_angles.z += camera_roll * autocvar_camera_speed_roll;
 
-	if(autocvar_camera_look_player)
+	if(autocvar_camera_look_player && !mvd_freecam)
 	{
 		vector dir;
 		float n;
@@ -1932,7 +2025,7 @@ void CSQC_Demo_Camera()
 		mouse_angles.x = -mouse_angles.x;
 		mouse_angles.z = n;
 	}
-	else
+	else if (!MVD_FreecamLookFrozen()) // multiview: the look freezes while the cursor is shown
 	{
 		tmp = getmousepos() * 0.1;
 		if(vdist(tmp, >, autocvar_camera_mouse_threshold))
@@ -1942,7 +2035,7 @@ void CSQC_Demo_Camera()
 		}
 	}
 
-	if(autocvar_camera_look_player)
+	if(autocvar_camera_look_player && !mvd_freecam)
 		attenuation = autocvar_camera_look_attenuation;
 	else
 		attenuation = autocvar_camera_speed_attenuation;
@@ -1967,7 +2060,7 @@ void CSQC_Demo_Camera()
 	{
 		tmp.x = camera_direction.x * cos(current_angles.y * DEG2RAD);
 		tmp.y = camera_direction.x * sin(current_angles.y * DEG2RAD);
-		if( autocvar_camera_forward_follows && !autocvar_camera_look_player )
+		if( autocvar_camera_forward_follows && !(autocvar_camera_look_player && !mvd_freecam) )
 			tmp.z = camera_direction.x * -sin(current_angles.x * DEG2RAD);
 		++dimensions;
 	}
@@ -1986,7 +2079,7 @@ void CSQC_Demo_Camera()
 		++dimensions;
 	}
 
-	if(autocvar_camera_free)
+	if(autocvar_camera_free || mvd_freecam)
 		speed = autocvar_camera_speed_free;
 	else
 		speed = autocvar_camera_speed_chase;
@@ -2000,7 +2093,7 @@ void CSQC_Demo_Camera()
 	current_camera_offset += (camera_offset - current_camera_offset) * attenuation;
 
 	// Camera modes
-	if( autocvar_camera_free )
+	if( autocvar_camera_free || mvd_freecam )
 	{
 		if ( camera_mode == CAMERA_CHASE )
 		{
@@ -2032,4 +2125,26 @@ void CSQC_Demo_Camera()
 
 	setproperty(VF_ANGLES, current_angles);
 	setproperty(VF_ORIGIN, current_position);
+}
+
+// Multiview demo free camera: CSQC_Demo_Camera in free mode, without touching the user's camera_* cvars.
+void MVD_FreecamEnter(vector org, vector ang)
+{
+	camera_offset = current_camera_offset = current_position = org;
+	current_origin = org;
+	mouse_angles = current_angles = ang;
+	mouse_angles.z = current_angles.z = 0;
+	camera_direction = '0 0 0';
+	camera_roll = 0;
+	camera_mode = CAMERA_FREE; // keeps CSQC_Demo_Camera's reset branch from zeroing the angles
+	camera_active = true; // enables +forward etc. (ConsoleCommand_macro_movement)
+	mvd_freecam = true;
+}
+
+void MVD_FreecamLeave()
+{
+	mvd_freecam = false;
+	camera_active = false;
+	camera_direction = '0 0 0';
+	camera_roll = 0;
 }

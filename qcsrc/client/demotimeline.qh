@@ -52,3 +52,11 @@ float DemoTimeline_TimeAt(float x); // demo time under a screen x on the bar of 
 void  DemoTimeline_Click(vector pos); // mouse1 press + release at a screen position, through the bar hit test
 void  DemoTimeline_KeyCommand(string keyname); // press and release a key through CSQC_InputEvent
 void  DemoTimeline_PrintState();
+// for the multiview extensions (client/mvdemo.qc)
+bool  DemoTimeline_InputYield(); // another UI owns the input
+bool  DemoTimeline_CursorShown();
+int   DemoTimeline_KeyBit(float k); // DEMOTL_KB_* of a key, 0 if the timeline does not handle it
+bool  DemoTimeline_RectsValid(); // the panel was drawn in this or the previous frame
+bool  DemoTimeline_OverBar(vector p);
+bool  DemoTimeline_Press(vector p);   // mouse1 press: false if not over the bar
+void  DemoTimeline_Release(vector p); // mouse1 release: the seek of a drag

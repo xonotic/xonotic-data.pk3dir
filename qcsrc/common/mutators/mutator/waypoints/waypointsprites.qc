@@ -676,7 +676,7 @@ void Draw_WaypointSprite(entity this)
 
     InterpolateOrigin_Do(this);
 
-    float t = entcs_GetTeam(player_localnum) + 1;
+    float t = entcs_GetTeam(View_SelfSlot()) + 1;
     string spriteimage = "";
 
     // choose the sprite
