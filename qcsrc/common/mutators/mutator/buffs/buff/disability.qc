@@ -14,6 +14,8 @@ MUTATOR_HOOKFUNCTION(buffs, PlayerPhysics_UpdateStats)
 
 	if (StatusEffects_active(STATUSEFFECT_Stunned, player))
 		STAT(MOVEVARS_HIGHSPEED, player) *= autocvar_g_buffs_disability_speed;
+
+	buff_Jump_UpdateStats(player);
 }
 
 MUTATOR_HOOKFUNCTION(buffs, MonsterMove)

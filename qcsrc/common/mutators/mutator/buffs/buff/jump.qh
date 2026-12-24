@@ -4,8 +4,11 @@
 
 #ifdef SVQC
 float autocvar_g_buffs_jump_velocity;
+bool autocvar_g_buffs_jump_walljump;
+int autocvar_g_buffs_jump_multijump;
 
 float buff_Jump_ChangeDamage(float frag_damage, float frag_deathtype);
+void buff_Jump_UpdateStats(entity player);
 #endif // SVQC
 
 CLASS(JumpBuff, Buff)
