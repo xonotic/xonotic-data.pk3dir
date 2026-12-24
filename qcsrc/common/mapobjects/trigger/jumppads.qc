@@ -134,7 +134,8 @@ vector trigger_push_calculatevelocity(vector org, entity tgt, float ht, entity p
 			flighttime = solution.y;
 		}
 	}
-	vs = sdist / flighttime;
+	// no ballistic solution without gravity (sv_gravity 0, or a demo recorded without the gravity stat)
+	vs = (flighttime > 0) ? sdist / flighttime : 0;
 
 	// finally calculate the velocity
 	return sdir * vs + '0 0 1' * vz;
