@@ -33,6 +33,152 @@ void Inventory_MVStoreFor(entity player); // common/items/inventory.qh
 entity Inventory_OwnedBy(entity player);
 bool mvdemo_warned_recorder;
 int mvdemo_warned_mvwrites;
+// ---------------------------------------------------------------------------------------------
+// Timeline events (kills, deaths, joins, match start and those the server config defines), stored in
+// the demo itself as console comment lines on the recorder's reliable stream
+// ("\n//MVEV1 <matchid> <tokens>\n"). A comment is a no-op for every client, stock ones included; the
+// playback QC reads the lines back from the .dem file (cl_demo_mvfile). Events are queued and written
+// at the end of the frame they happened in, so they survive however the recording ends.
+// Tokens: j:<time>:<entnum>  k:<time>:<attacker entnum, 0 = none/self>:<victim entnum>
+//         s:<time written>:<game start time>   (times are server times)
+//         d:<name>:<a|p>:<r>:<g>:<b>:<label, _ for spaces>[:<icon>]   definition, before the first use
+//         e:<time>:<name>:<entnum, 0 = nobody>
+int mvdemo_ev_buf = -1; // tokens queued in this frame, -1 = not recording
+string mvdemo_ev_names; // " <name> <name> " of this recording's defined events, ignored ones included
+float mvdemo_ev_laststart;
+bool MVDemo_Charset(string s, string allowed);
+
+void MVDemo_EventAdd(string tok)
+{
+	if (mvdemo_ev_buf >= 0)
+		bufstr_add(mvdemo_ev_buf, tok, true);
+}
+
+void MVDemo_EventsBegin()
+{
+	mvdemo_ev_buf = buf_create();
+	strcpy(mvdemo_ev_names, " ");
+	mvdemo_ev_laststart = 0;
+	FOREACH_CLIENT(true, MVDemo_EventAdd(sprintf("j:%.3f:%d", time, etof(it))));
+}
+
+void MVDemo_EventsReset()
+{
+	if (mvdemo_ev_buf >= 0)
+		buf_del(mvdemo_ev_buf);
+	mvdemo_ev_buf = -1;
+	strfree(mvdemo_ev_names);
+}
+
+void MVDemo_PlayerDied(entity victim, entity attacker)
+{
+	if (mvdemo_ev_buf < 0 || !IS_CLIENT(victim)) return;
+	int a = (IS_CLIENT(attacker) && attacker != victim) ? etof(attacker) : 0;
+	MVDemo_EventAdd(sprintf("k:%.3f:%d:%d", time, a, etof(victim)));
+}
+
+void MVDemo_Event(string name, entity player)
+{
+	if (mvdemo_ev_buf < 0) return;
+	string cv = strcat("sv_mvdemo_event_", name);
+	if (!(cvar_type(cv) & CVAR_TYPEFLAG_EXISTS) || cvar_string(cv) == "") return;
+	MVDemo_EventAdd(sprintf("e:%.3f:%s:%d", time, name, ((player && IS_CLIENT(player)) ? etof(player) : 0)));
+}
+
+void MVDemo_ScoreEvent(entity player, string label, float score)
+{
+	if (mvdemo_ev_buf < 0 || score <= 0 || label == "") return;
+	MVDemo_Event(strcat(GetGametype(), "_", label), player);
+}
+
+void MVDemo_ItemEvent(entity player, string item)
+{
+	if (mvdemo_ev_buf < 0 || item == "" || !IS_CLIENT(player)) return;
+	MVDemo_Event(strcat("item_", item), player);
+}
+
+// the d: token of an event defined by sv_mvdemo_event_<name> "<all|player> <r> <g> <b> [icon=<name>] <label>", "" if invalid
+string MVDemo_EventDefinition(string name)
+{
+	string def = cvar_string(strcat("sv_mvdemo_event_", name));
+	int n = tokenize_console(def);
+	string scope = argv(0);
+	string label = "", icon = "";
+	int first = 4;
+	if (n > 4 && substring(argv(4), 0, 5) == "icon=")
+	{
+		icon = substring(argv(4), 5, -1);
+		first = 5;
+	}
+	for (int i = first; i < n; ++i)
+		label = strcat(label, (i > first ? "_" : ""), argv(i));
+	label = strreplace(" ", "_", label);
+	if (n <= first || (scope != "all" && scope != "player") || strlen(name) > 32 || strlen(label) > 32 || strlen(icon) > 32
+		|| !MVDemo_Charset(name, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")
+		|| !MVDemo_Charset(icon, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-")
+		|| !MVDemo_Charset(label, "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_-"))
+	{
+		LOG_WARNF("sv_mvdemo_event_%s \"%s\" is invalid, expected \"<all|player> <r> <g> <b> [icon=<name>] <label>\"; label: at most 32 letters, digits, spaces, - and _", name, def);
+		return "";
+	}
+	return strcat("d:", name, ":", substring(scope, 0, 1),
+		sprintf(":%.2f:%.2f:%.2f:", bound(0, stof(argv(1)), 1), bound(0, stof(argv(2)), 1), bound(0, stof(argv(3)), 1)), label,
+		(icon != "" ? ":" : ""), icon);
+}
+
+void MVDemo_EventsWriteLine(string mid, string toks)
+{
+	entity e = msg_entity;
+	msg_entity = sv_mvdemo_recorder; // WriteDest routes it to the recorder (its file) only
+	WriteByte(MSG_ONE, SVC_STUFFTEXT);
+	WriteString(MSG_ONE, strcat("\n//MVEV1 ", mid, toks, "\n"));
+	msg_entity = e;
+}
+
+void MVDemo_EventsFlush(bool final)
+{
+	if (mvdemo_ev_buf < 0 || !MVDEMO_RECORDING || !mvdemo_have_ext) return;
+	int n = buf_getsize(mvdemo_ev_buf);
+	if (!n && !final) return;
+	string mid = mvdemo_command("matchid", ""); // not always matchid: "mvdemo_start <id>"
+	if (!MVDemo_Charset(mid, "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789._-"))
+		mid = "-";
+	string line = "";
+	for (int i = 0; i < n; ++i)
+	{
+		string tok = bufstr_get(mvdemo_ev_buf, i);
+		if (substring(tok, 0, 2) == "e:")
+		{
+			tokenizebyseparator(tok, ":");
+			string name = argv(2);
+			if (strstrofs(mvdemo_ev_names, strcat(" ", name, " "), 0) < 0)
+			{
+				string names = strcat(mvdemo_ev_names, name, " "); // strcpy frees its destination first
+				strcpy(mvdemo_ev_names, names);
+				string def = MVDemo_EventDefinition(name);
+				if (def != "")
+					tok = strcat(def, " ", tok);
+			}
+		}
+		if (strlen(line) + strlen(tok) > 900)
+		{
+			MVDemo_EventsWriteLine(mid, line);
+			line = "";
+		}
+		line = strcat(line, " ", tok);
+	}
+	if (line != "")
+		MVDemo_EventsWriteLine(mid, line);
+	if (final)
+		MVDemo_EventsWriteLine(mid, " end"); // lets the reader stop before the end of the file
+	buf_del(mvdemo_ev_buf);
+	mvdemo_ev_buf = buf_create();
+}
+
+void MVDemo_EndFrame()
+{
+	MVDemo_EventsFlush(false);
+}
 
 // deferred stop: the engine closes the file at the end of this frame
 void MVDemo_StopNow()
@@ -40,6 +186,7 @@ void MVDemo_StopNow()
 	mvdemo_stop_at = 0;
 	if (MVDEMO_RECORDING && mvdemo_have_ext)
 	{
+		MVDemo_EventsFlush(true);
 		string closing = mvdemo_command("stop", "");
 		if (closing != "")
 			strcpy(mvdemo_closing, closing);
@@ -59,6 +206,16 @@ bool MVDemo_StopBeforeBotsLeave()
 
 void MVDemo_Frame()
 {
+	if (!MVDEMO_RECORDING)
+		MVDemo_EventsReset();
+	else if (mvdemo_have_ext && mvdemo_ev_buf < 0)
+		MVDemo_EventsBegin();
+	if (mvdemo_ev_buf >= 0 && game_starttime != mvdemo_ev_laststart)
+	{
+		mvdemo_ev_laststart = game_starttime;
+		if (game_starttime > 0)
+			MVDemo_EventAdd(sprintf("s:%.3f:%.3f", time, game_starttime));
+	}
 	// MatchEnd tail elapsed
 	if (mvdemo_stop_at && time >= mvdemo_stop_at)
 		MVDemo_StopNow();
@@ -250,6 +407,8 @@ void MVDemo_AnnounceTo(entity cl)
 
 void MVDemo_ClientConnect(entity this)
 {
+	if (mvdemo_ev_buf >= 0)
+		MVDemo_EventAdd(sprintf("j:%.3f:%d", time, etof(this)));
 	if (intermission_running && mvdemo_last_url != "" && IS_REAL_CLIENT(this))
 		MVDemo_AnnounceTo(this);
 }

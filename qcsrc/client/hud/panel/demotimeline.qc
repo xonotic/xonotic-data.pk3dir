@@ -14,7 +14,7 @@
 // which hit-tests the bar rect cached in demotl_rect_*).
 // Outside hud_configure the panel shrinks to the bar (and the help line) at its top, and it moves off
 // the scoreboard while that is shown and would be covered.
-// Multiview demos (client/mvdemo_hud.qc) add the
+// Multiview demos (client/mvdemo_hud.qc) add marks and icons on the bar, a legend under the panel, the
 // watched player's name in the middle of the bar and, with hud_panel_demotimeline_list, a player list:
 // then the panel keeps its whole size (bar on top and the list under it, or the list on top and the bar
 // at the bottom of a vertical panel), unless the scoreboard is shown and the panel would cover it.
@@ -83,6 +83,8 @@ void DemoTimeline_DrawBar(vector pos, vector sz, vector fontsize, float ih, bool
 	{
 		float frac = bound(0, t / len, 1);
 		drawfill(pos, vec2(sz.x * frac, sz.y), DEMOTL_COLOR_PROGRESS, 0.6 * a, DRAWFLAG_NORMAL);
+		if (!demo && mvd_active && autocvar_hud_panel_demotimeline_timeline_events)
+			MVD_DrawTimelineEvents(pos, sz, len, ih, a);
 		if (seektarget >= 0)
 			drawfill(vec2(pos.x + sz.x * bound(0, seektarget / len, 1) - 1, pos.y), vec2(2, sz.y), DEMOTL_COLOR_SEEK, a, DRAWFLAG_NORMAL);
 		drawfill(vec2(pos.x + sz.x * frac - 1, pos.y), vec2(2, sz.y), '1 1 1', a, DRAWFLAG_NORMAL);
@@ -110,10 +112,12 @@ void DemoTimeline_DrawBar(vector pos, vector sz, vector fontsize, float ih, bool
 		DemoTimeline_DrawText(vec2(pos.x + (sz.x - w) * 0.5, pos.y), sz.y, centre, cw, fontsize, a);
 	}
 
-	// tooltip with the time under the cursor, above the bar
+	// tooltip with the time under the cursor (and the multiview mark there), above the bar and the icons
 	if (!demo && len > 0 && demotl_hover_time >= 0 && DemoTimeline_WantsCursor() && cursor_active > 0)
 	{
 		string tip = DemoTimeline_TimeString(demotl_hover_time);
+		string mark = mvd_active ? MVD_MarkTooltip() : "";
+		if (mark != "") tip = strcat(tip, "  ", mark);
 		float tw = stringwidth(tip, true, fontsize);
 		vector tp = vec2(pos.x + sz.x * bound(0, demotl_hover_time / len, 1) - tw * 0.5, pos.y - ih - fontsize.y * 1.2);
 		tp.x = bound(0, tp.x, vid_conwidth - tw);
@@ -205,6 +209,8 @@ void HUD_DemoTimeline(bool should_draw)
 	}
 
 	float ih = 0; // height of the multiview event icons above the bar
+	if (!demo && mvd_active)
+		ih = MVD_TimelinePre(outer_pos, outer_size, fontsize);
 	DemoTimeline_DrawBar(bar_pos, bar_size, fontsize, ih, demo);
 	if (list)
 		MVD_DrawPlayerList(list_pos, list_size, fontsize, horiz, demo);

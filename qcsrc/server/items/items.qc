@@ -751,6 +751,7 @@ LABEL(pickup)
 	int ch = ((def.instanceOfPowerup && def.m_itemid != IT_RESOURCE) ? CH_TRIGGER_SINGLE : CH_TRIGGER);
 	_sound(toucher, ch, this.item_pickupsound, VOL_BASE, ATTEN_NORM);
 
+	MVDemo_ItemEvent(toucher, def.netname);
 	MUTATOR_CALLHOOK(ItemTouched, this, toucher);
 	if (wasfreed(this))
 	{

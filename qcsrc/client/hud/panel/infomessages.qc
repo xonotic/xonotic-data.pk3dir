@@ -105,7 +105,7 @@ void HUD_InfoMessages(bool should_draw)
 			// multiview demo: the spectator hints name weapnext/+fire2, which do not apply here
 			InfoMessage((mvd_freecam ? _("^1Multiview: free camera") : sprintf(_("^1Multiview: ^7%s"), entcs_GetName(current_player))));
 			if (autocvar_cl_demo_timeline) // H: hidden for undisturbed watching
-				InfoMessage(_("^1LMB/RMB or Up/Down next/prev player, TAB click a player, F free camera, Space pause, H hide timeline"));
+				InfoMessage(_("^1LMB/RMB or Up/Down next/prev player, TAB click a player, F free camera, Space pause, H hide timeline, L legend"));
 		}
 		else if (spectatee_status)
 		{

@@ -521,6 +521,7 @@ void MVD_Activate()
 		if (mvd_freecam) MVD_FreecamLeave();
 	}
 	bool restored = MVD_RestoreState();
+	MVD_EventsStart(); // the timeline events stored in the demo
 	if (!restored)
 	{
 		mvd_autopick_pending = true;
@@ -578,6 +579,7 @@ void Multiview_Init()
 // multiview playback ended without a VM restart, or the VM shuts down outside a seek
 void MVD_Leave()
 {
+	MVD_EventsReset();
 	MVD_RestoreMouseGrab();
 	// must run before the body of Shutdown(): it restores chase_active whenever camera_active is set
 	if (mvd_freecam) MVD_FreecamLeave();
@@ -659,6 +661,7 @@ void Multiview_Frame()
 		return;
 	}
 	if (!mvd_was_active) MVD_Activate();
+	MVD_EventsStep(); // reading the timeline events from the demo file, a slice per frame
 
 	// 2. time, speed, pause, seek state
 	mvd_time = cvar("cl_demo_time");
@@ -871,6 +874,13 @@ bool MVD_InRect(vector p, vector rpos, vector rsize)
 	return p.x >= rpos.x && p.x < rpos.x + rsize.x && p.y >= rpos.y && p.y < rpos.y + rsize.y;
 }
 
+bool MVD_OverTimelineIcon(vector p) // an event icon above the timeline bar
+{
+	return mvd_rect_icons_h > 0
+		&& MVD_InRect(p, demotl_rect_bar_pos - vec2(mvd_rect_icons_h, mvd_rect_icons_h), vec2(demotl_rect_bar_size.x + 2 * mvd_rect_icons_h, mvd_rect_icons_h))
+		&& MVD_MarkAt(p) >= 0;
+}
+
 int MVD_RowAt(vector p) // index into mvd_row_*, -1 if none
 {
 	for (int i = 0; i < mvd_row_count; ++i)
@@ -926,14 +936,83 @@ bool MVD_ScoreboardPress(vector p)
 	return false;
 }
 
-// mouse1 press at a screen position: a scoreboard row, the timeline bar (a drag of the demo
+bool mvd_legend_hide_start, mvd_legend_hide_kill, mvd_legend_hide_death;
+
+string MVD_LegendName(int type)
+{
+	if (type == MVD_MK_START) return "start";
+	if (type == MVD_MK_KILL) return "kills";
+	if (type == MVD_MK_DEATH) return "deaths";
+	return mvd_evd_name[type];
+}
+
+bool MVD_LegendListed(int type)
+{
+	return strstrofs(strcat(" ", autocvar_cl_mvdemo_legend_hidden, " "), strcat(" ", MVD_LegendName(type), " "), 0) >= 0;
+}
+
+bool MVD_LegendHidden(int type)
+{
+	if (type == MVD_MK_START) return mvd_legend_hide_start;
+	if (type == MVD_MK_KILL) return mvd_legend_hide_kill;
+	if (type == MVD_MK_DEATH) return mvd_legend_hide_death;
+	return mvd_evd_hidden[type];
+}
+
+void MVD_LegendUpdate()
+{
+	mvd_legend_hide_start = MVD_LegendListed(MVD_MK_START);
+	mvd_legend_hide_kill = MVD_LegendListed(MVD_MK_KILL);
+	mvd_legend_hide_death = MVD_LegendListed(MVD_MK_DEATH);
+	for (int i = 0; i < mvd_evd_n; ++i)
+	{
+		mvd_evd_hidden[i] = MVD_LegendListed(i);
+		mvd_evd_has_icon[i] = (mvd_evd_icon[i] != ""
+			&& (precache_pic(strcat(hud_skin_path, "/", mvd_evd_icon[i])) != ""
+				|| precache_pic(strcat("gfx/hud/default/", mvd_evd_icon[i])) != ""));
+	}
+}
+
+// the list keeps names this demo does not have: the choice holds for other demos too
+void MVD_LegendToggle(int type)
+{
+	string name = MVD_LegendName(type);
+	string out = "";
+	bool found = false;
+	int n = tokenize_console(autocvar_cl_mvdemo_legend_hidden);
+	for (int i = 0; i < n; ++i)
+	{
+		if (argv(i) == name) found = true;
+		else out = strcat(out, (out == "" ? "" : " "), argv(i));
+	}
+	if (!found)
+		out = strcat(out, (out == "" ? "" : " "), name);
+	cvar_set("cl_mvdemo_legend_hidden", out);
+}
+
+int MVD_LegendAt(vector p) // index into mvd_legend_*, -1 if none
+{
+	for (int i = 0; i < mvd_legend_count; ++i)
+		if (MVD_InRect(p, mvd_legend_pos[i], mvd_legend_size[i]))
+			return i;
+	return -1;
+}
+
+// mouse1 press at a screen position: a scoreboard row, the legend, the timeline bar (a drag of the demo
 // timeline, client/demotimeline.qc) or a list row of the panel.
 // Returns false if the position is not over any of them (or not over a panel drawn in the last frame).
 bool MVD_PanelPress(vector p)
 {
 	if (MVD_ScoreboardPress(p))
 		return true;
-	if (DemoTimeline_Press(p)) // the bar; checks DemoTimeline_RectsValid()
+	if (DemoTimeline_RectsValid() && mvd_legend_count && MVD_InRect(p, mvd_rect_legend_pos, mvd_rect_legend_size))
+	{
+		int l = MVD_LegendAt(p);
+		if (l >= 0)
+			MVD_LegendToggle(mvd_legend_type[l]);
+		return true;
+	}
+	if (DemoTimeline_Press(p)) // the bar or an event icon above it; checks DemoTimeline_RectsValid()
 		return true;
 	if (!DemoTimeline_RectsValid() || !MVD_InRect(p, mvd_rect_panel_pos, mvd_rect_panel_size))
 		return false;
@@ -959,6 +1038,7 @@ int MVD_KeyBit(float k)
 		case K_MWHEELUP: return MVD_KB_WHEELUP;
 		case K_MWHEELDOWN: return MVD_KB_WHEELDOWN;
 		case 'f': return MVD_KB_FREECAM;
+		case 'l': return MVD_KB_LEGEND;
 		case K_UPARROW: return MVD_KB_UP;
 		case K_DOWNARROW: return MVD_KB_DOWN;
 	}
@@ -1023,6 +1103,11 @@ void MVD_KeyAction(int b)
 		case MVD_KB_UP: MVD_NextPrev(-1, "key"); return;
 		case MVD_KB_DOWN: MVD_NextPrev(+1, "key"); return;
 		case MVD_KB_FREECAM: MVD_ToggleFreecam(); return;
+		case MVD_KB_LEGEND:
+			// with the timeline hidden there is no legend either: show both
+			cvar_set("cl_mvdemo_legend", ((autocvar_cl_mvdemo_legend && autocvar_cl_demo_timeline) ? "0" : "1"));
+			cvar_set("cl_demo_timeline", "1");
+			return;
 	}
 }
 
@@ -1072,14 +1157,18 @@ float Multiview_InputEvent(int bInputType, float nPrimary, float nSecondary)
 }
 
 // From HUD_Mouse while the cursor is shown, after DemoTimeline_Mouse (the time under the cursor on the
-// bar): hover row from the rects of the last panel draw.
+// bar): hover row and legend entry from the rects of the last panel draw.
 void Multiview_Mouse()
 {
 	cursor_type = CURSOR_NORMAL;
 	mvd_hover_row = -1;
+	mvd_hover_legend = -1;
 	if (!DemoTimeline_RectsValid()) return;
 	if (!(demotl_drag || (demotl_length > 0 && DemoTimeline_OverBar(mousepos))))
+	{
+		mvd_hover_legend = MVD_LegendAt(mousepos);
 		mvd_hover_row = MVD_RowAt(mousepos);
+	}
 }
 
 // cl_cmd mvdemo key/hold/release: the real key path (whole CSQC_InputEvent chain, so modifier

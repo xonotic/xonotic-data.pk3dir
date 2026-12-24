@@ -6,6 +6,7 @@
 #include <client/draw.qc>
 #include <client/main.qc>
 #include <client/mvdemo.qc>
+#include <client/mvdemo_events.qc>
 #include <client/mvdemo_hud.qc>
 #include <client/mvdemo_slots.qc>
 #include <client/player_skeleton.qc>

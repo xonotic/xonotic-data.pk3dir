@@ -22,7 +22,8 @@
 // An engine without them never gets past the cl_demo_length check of DemoTimeline_Frame().
 //
 // Multiview demos (client/mvdemo.qc) extend it: their seeks and skips go through MVD_SeekAbs (the
-// playback state is saved for the VM restart of the seek), Multiview_InputEvent runs first and owns mouse1 and the mouse grab, the cursor follows
+// playback state is saved for the VM restart of the seek), the bar hit test includes the event icons above
+// the bar, Multiview_InputEvent runs first and owns mouse1 and the mouse grab, the cursor follows
 // Multiview_WantsCursor, and the timeline keys stay taken while the panel is off or hidden with H.
 
 void DemoTimeline_RestoreMouseGrab()
@@ -142,11 +143,12 @@ bool DemoTimeline_RectsValid() // the panel was drawn in this or the previous fr
 	return demotl_rect_frame == framecount || demotl_rect_frame == framecount - 1;
 }
 
-bool DemoTimeline_OverBar(vector p)
+bool DemoTimeline_OverBar(vector p) // the bar, or a multiview event icon above it
 {
 	return DemoTimeline_RectsValid()
-		&& p.x >= demotl_rect_bar_pos.x && p.x < demotl_rect_bar_pos.x + demotl_rect_bar_size.x
-		&& p.y >= demotl_rect_bar_pos.y && p.y < demotl_rect_bar_pos.y + demotl_rect_bar_size.y;
+		&& ((p.x >= demotl_rect_bar_pos.x && p.x < demotl_rect_bar_pos.x + demotl_rect_bar_size.x
+			&& p.y >= demotl_rect_bar_pos.y && p.y < demotl_rect_bar_pos.y + demotl_rect_bar_size.y)
+		|| (mvd_active && MVD_OverTimelineIcon(p)));
 }
 
 float DemoTimeline_TimeAt(float x)

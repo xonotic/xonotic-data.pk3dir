@@ -31,8 +31,17 @@ void MVDemo_RecorderJoin(entity recorder, float iskeyframe);
 
 // called at the end of MatchEnd (server/world.qc): stop recording sv_mvdemo_tail seconds later
 void MVDemo_MatchEnd();
+void MVDemo_PlayerDied(entity victim, entity attacker); // timeline kill/death event
+/** timeline event defined by the cvar sv_mvdemo_event_<name>; nothing without that cvar or while not
+ * recording. player: who did it, NULL = nobody. For game modes and mods: any code can call it. */
+void MVDemo_Event(string name, entity player);
+/** PlayerScore_Add: a raised score column is the event <gametype>_<column label>, e.g. ctf_caps */
+void MVDemo_ScoreEvent(entity player, string label, float score);
+/** a picked up item is the event item_<item netname>, e.g. item_health_mega */
+void MVDemo_ItemEvent(entity player, string item);
+void MVDemo_EndFrame(); // end of EndFrame: writes this frame's timeline events
 bool MVDemo_StopBeforeBotsLeave(); // bot_serverframe: true = the file closes this frame, drop the bots next frame
-// called at the end of ClientConnect: repeat the demo URL to clients joining during intermission
+// called at the end of ClientConnect: timeline join event, repeat the demo URL to clients joining during intermission
 void MVDemo_ClientConnect(entity this);
 
 // file announcement state

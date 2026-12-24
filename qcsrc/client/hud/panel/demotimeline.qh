@@ -12,6 +12,10 @@ bool  autocvar_hud_panel_demotimeline_showhelp = false;
 /** text centred vertically in a box, clipped to width */
 void DemoTimeline_DrawText(vector pos, float h, string s, float width, vector fontsize, float a);
 
-// multiview demos (client/mvdemo_hud.qc): the player list
+// multiview demos (client/mvdemo_hud.qc): the player list and the timeline marks
 bool  autocvar_hud_panel_demotimeline_list = false;           // player list; off: one "Multiview: <player>" line
 int   autocvar_hud_panel_demotimeline_list_rows = 2;          // rows of player entries (horizontal layout)
+bool  autocvar_hud_panel_demotimeline_timeline_events = true; // kill/death/match start marks on the timeline
+vector autocvar_hud_panel_demotimeline_timeline_kill_color = '0 1 0';
+vector autocvar_hud_panel_demotimeline_timeline_death_color = '1 0 0';
+vector autocvar_hud_panel_demotimeline_timeline_start_color = '0.6 0.2 1';

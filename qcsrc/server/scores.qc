@@ -379,6 +379,7 @@ float PlayerScore_Add(entity player, PlayerScoreField scorefield, float score)
 	if(!warmup_stage)
 		PlayerStats_GameReport_Event_Player(s.owner, strcat(PLAYERSTATS_TOTAL, scores_label(scorefield)), score);
 	s.(scores(scorefield)) += score;
+	MVDemo_ScoreEvent(player, scores_label(scorefield), score);
 	MUTATOR_CALLHOOK(AddedPlayerScore, scorefield, score, player);
 	return s.(scores(scorefield));
 }

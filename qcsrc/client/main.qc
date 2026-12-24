@@ -510,7 +510,7 @@ void Release_Common_Keys()
 float CSQC_InputEvent(int bInputType, float nPrimary, float nSecondary)
 {
 	TC(int, bInputType);
-	// multiview keys (players, free camera, player list) before the generic demo timeline keys
+	// multiview keys (players, free camera, legend, player list) before the generic demo timeline keys
 	if (Multiview_InputEvent(bInputType, nPrimary, nSecondary))
 		return true;
 	if (DemoTimeline_InputEvent(bInputType, nPrimary, nSecondary))

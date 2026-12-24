@@ -2508,6 +2508,7 @@ void EndFrame()
 		antilag_record(it, it, altime);
 	});
 	systems_update();
+	MVDemo_EndFrame();
 	IL_ENDFRAME();
 }
 

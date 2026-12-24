@@ -1,4 +1,5 @@
 #pragma once
+#include "mvdemo_events.qh"
 
 // Multiview demo playback (CSQC side).
 // The engine owns POV, time, speed and seek state through the cl_demo_* cvars; this file only holds
@@ -79,12 +80,14 @@ const int MVD_KB_WHEELDOWN = BIT(3);
 const int MVD_KB_FREECAM   = BIT(13); // 'f'
 const int MVD_KB_UP        = BIT(14); // previous player
 const int MVD_KB_DOWN      = BIT(15); // next player
+const int MVD_KB_LEGEND    = BIT(17); // 'l'
 const int MVD_KB_ALL       = MVD_KB_MOUSE1 | MVD_KB_MOUSE2 | MVD_KB_WHEELUP | MVD_KB_WHEELDOWN
-	| MVD_KB_FREECAM | MVD_KB_UP | MVD_KB_DOWN;
+	| MVD_KB_FREECAM | MVD_KB_UP | MVD_KB_DOWN | MVD_KB_LEGEND;
 int   mvd_keys_down;       // bitset of handled keys currently held (MVD_KB_*)
 
 // ---- rects cached by the last draw of the demo timeline panel (click and hover hit tests) ----
 // (the bar is demotl_rect_bar_*, valid while DemoTimeline_RectsValid())
+float  mvd_rect_icons_h; // height of the event icons above the timeline bar, 0 = none drawn
 vector mvd_rect_panel_pos, mvd_rect_panel_size; // whole panel (screen coordinates, after the dynamic HUD transform)
 const int MVD_MAX_ROWS = 256;
 vector mvd_row_pos[MVD_MAX_ROWS];
@@ -95,8 +98,18 @@ int   mvd_list_rows_total;   // list lines (rows, or chip rows in the horizontal
 int   mvd_list_rows_visible; // lines that fit in the panel
 int   mvd_list_scroll_pov;   // POV the list last auto-scrolled to
 int   mvd_hover_row = -1;    // index into mvd_row_* under the cursor, -1 = none
+// timeline legend: one entry per kind of mark, a click hides or shows it
+const int MVD_MAX_LEGEND = MVD_EVDEF_MAX + 3;
+vector mvd_legend_pos[MVD_MAX_LEGEND];
+vector mvd_legend_size[MVD_MAX_LEGEND];
+int   mvd_legend_type[MVD_MAX_LEGEND]; // MVD_MK_* or a definition index
+int   mvd_legend_count;
+vector mvd_rect_legend_pos, mvd_rect_legend_size; // all of it
+int   mvd_hover_legend = -1; // index into mvd_legend_* under the cursor, -1 = none
 
 // cvars
+bool  autocvar_cl_mvdemo_legend = true;
+string autocvar_cl_mvdemo_legend_hidden; // names (MVD_LegendName) separated by spaces
 bool  autocvar_cl_mvdemo_follow_on_leave = true;
 float autocvar_cl_mvdemo_hitsounds_maxspeed = 4;
 int   autocvar_cl_mvdemo_test = 0;
@@ -136,6 +149,7 @@ void   Multiview_SnapshotList(); // end of CSQC_UpdateView
 float  MVD_ServerTimeAtStart(); // server time at demo time 0
 float  Multiview_InputEvent(int bInputType, float nPrimary, float nSecondary); // first in CSQC_InputEvent
 bool   Multiview_WantsCursor();   // DemoTimeline_WantsCursor() while mvd_active
+bool   MVD_OverTimelineIcon(vector p); // an event icon above the timeline bar (DemoTimeline_OverBar)
 void   Multiview_Mouse();     // from HUD_Mouse
 bool   MVD_FreecamLookFrozen(); // free camera mouse look is suspended (cursor shown)
 void   MVD_ListScroll(int n);
@@ -160,3 +174,9 @@ int    mvd_sb_rows_frame = -2;
 bool   Multiview_ScoreboardRow(vector pos, vector size, int entnum);
 bool MVD_ScoreboardShown();
 bool MVD_CursorShown();
+
+// ---- timeline legend ----
+string MVD_LegendName(int type);   // name of a kind of mark in cl_mvdemo_legend_hidden
+bool   MVD_LegendHidden(int type); // switched off
+void   MVD_LegendUpdate();         // once per panel draw: reads the cvar for MVD_LegendHidden
+void   MVD_LegendToggle(int type);

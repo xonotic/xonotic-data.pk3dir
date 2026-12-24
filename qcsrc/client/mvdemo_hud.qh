@@ -1,7 +1,7 @@
 #pragma once
 
-// Multiview demo playback on the demo timeline panel (client/hud/panel/demotimeline.qc): the watched
-// player's name and the player list.
+// Multiview demo playback on the demo timeline panel (client/hud/panel/demotimeline.qc): marks and
+// icons on the timeline, their legend, the watched player's name and the player list.
 // Only used while a multiview demo plays (mvd_active), and the list also in hud_configure.
 
 // the player list in display order (scoreboard order, teams first); LMB/RMB next/prev walk it too
@@ -9,9 +9,18 @@ int mvd_list_ent[255];
 int mvd_list_n;
 void MVD_BuildList();
 
+/** index into mvd_mk_* of the shown mark at a screen position on the timeline or on the icons above it, -1 = none */
+int MVD_MarkAt(vector p);
+
 // ---- hooks of the demo timeline panel ----
+/** before the timeline is drawn: legend under (or above) the panel; returns the height of the event icons above the bar */
+float  MVD_TimelinePre(vector panel_pos, vector panel_size, vector fontsize);
+/** marks and icons on the bar, after the progress and before the seek target and the position */
+void   MVD_DrawTimelineEvents(vector pos, vector sz, float len, float ih, float a);
 /** text in the middle of the bar: the watched player's name, or "Free camera" */
 string MVD_TimelineCentre();
+/** "label (player)" of the mark under the cursor, "" if there is none */
+string MVD_MarkTooltip();
 /** the multiview keys, in front of the timeline keys on the help line */
 string MVD_HelpText();
 /** the player list in the list area of the panel (horiz: entries in lines under the bar) */
