@@ -154,7 +154,7 @@ void Vehicles_drawHUD(
 	if (teamplay && autocvar_hud_panel_bg_color_team)
 		drawpic(vehicleHud_Pos, frame, vehicleHud_Size, myteamcolors * autocvar_hud_panel_bg_color_team, autocvar_hud_panel_bg_alpha * hud_fade_alpha, DRAWFLAG_NORMAL);
 	else
-		drawpic(vehicleHud_Pos, frame, vehicleHud_Size, autocvar_hud_panel_bg_color, autocvar_hud_panel_bg_alpha * hud_fade_alpha, DRAWFLAG_NORMAL);
+		drawpic(vehicleHud_Pos, frame, vehicleHud_Size, HUD_Panel_GetBgColor(autocvar_hud_panel_bg_color), autocvar_hud_panel_bg_alpha * hud_fade_alpha, DRAWFLAG_NORMAL);
 
 	if (!autocvar__vehicles_shownchasemessage && time < vh_notice_time)
 	{

@@ -120,6 +120,15 @@ vector HUD_GetFontsize(string cvarname)
 	return v;
 }
 
+vector HUD_Panel_GetBgColor(string s)
+{
+	if (s == "shirt")
+		return colormapPaletteColor(floor(entcs_GetClientColors(current_player) / 16), 0);
+	else if (s == "pants")
+		return colormapPaletteColor(entcs_GetClientColors(current_player) % 16, 1);
+	return stov(s);
+}
+
 vector HUD_Get_Num_Color(float hp, float maxvalue, bool blink)
 {
 	const vector COLOR100  = '0 1 0'; // green
@@ -428,12 +437,12 @@ void DrawNumIcon_expanding(vector myPos, vector mySize, float theTime, string ic
 		}
 
 		newSize.y *= 0.5;
-		drawpic_aspect_skin(picpos, icon, newSize, '1 1 1', panel_fg_alpha * theAlpha, DRAWFLAG_NORMAL);
+		drawpic_aspect_skin_expanding(picpos, icon, newSize, '1 1 1', panel_fg_alpha * theAlpha, DRAWFLAG_NORMAL, fadelerp);
 		// make number smaller than icon, it looks better
 		// reduce only y to draw numbers with different number of digits with the same y size
 		numpos.y += newSize.y * ((1 - 0.7) / 2);
 		newSize.y *= 0.7;
-		drawstring_aspect(numpos, text, newSize, color, panel_fg_alpha * theAlpha, DRAWFLAG_NORMAL);
+		drawstring_aspect_expanding(numpos, text, newSize, color, panel_fg_alpha * theAlpha, DRAWFLAG_NORMAL, fadelerp);
 		return;
 	}
 
