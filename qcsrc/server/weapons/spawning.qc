@@ -50,6 +50,7 @@ void weapon_defaultspawnfunc(entity this, Weapon wpn)
 		int t = tokenize_console(s);
 		if (t >= 2)
 		{
+			// create a team of weapon items from the set of names
 			this.team = --internalteam;
 			for (int i = 1; i < t; ++i)
 			{
@@ -60,7 +61,11 @@ void weapon_defaultspawnfunc(entity this, Weapon wpn)
 					entity replacement = spawn();
 					Item_CopyFields(this, replacement);
 					replacement.m_isreplaced = true;
-					weapon_defaultspawnfunc(replacement, wep);
+					replacement.itemdef = wep;
+					replacement.respawntime = this.respawntime;
+					replacement.respawntimejitter = this.respawntimejitter;
+					replacement.target = this.target;
+					StartItem(replacement);
 				}
 			}
 		}
