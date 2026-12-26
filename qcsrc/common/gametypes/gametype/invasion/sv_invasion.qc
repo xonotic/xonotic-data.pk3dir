@@ -89,7 +89,7 @@ Monster invasion_PickMonster(entity sp, string preferred_list, int supermonster_
 		if(preferred_list != "" && strstrofs(preferred_list, it.netname, 0) >= 0)
 			prio = 2;
 		float weight = 1;
-		if((it.spawnflags & MONSTER_TYPE_FLY) || (it.spawnflags & MONSTER_TYPE_SWIM))
+		if(it.spawnflags & (MONSTER_TYPE_FLY | MONSTER_TYPE_SWIM))
 			weight = 0.25; // even when allowed, low chance!
         RandomSelection_AddEnt(it, weight, prio);
 	});
@@ -106,7 +106,7 @@ entity invasion_PickSpawn()
 	// in zombies only mode, flying/swimming spawnpoints are excluded
 	IL_EACH(g_invasion_spawns, it.active == ACTIVE_ACTIVE,
 	{
-		if(autocvar_g_invasion_zombies_only && ((it.spawnflags & INV_SPAWNPOINT_FLYING) || (it.spawnflags & INV_SPAWNPOINT_SWIMMING)))
+		if(autocvar_g_invasion_zombies_only && (it.spawnflags & (INV_SPAWNPOINT_FLYING | INV_SPAWNPOINT_SWIMMING)))
 			continue;
 		RandomSelection_AddEnt(it, 1, (time > it.spawnshieldtime));
 	});
@@ -152,7 +152,7 @@ void invasion_SpawnMonster(int supermonster_count)
 		}
 		setsize(monster, mon.m_mins, mon.m_maxs);
 
-		float maxaboveground = ((mon.spawnflags & MONSTER_TYPE_FLY) || (mon.spawnflags & MONSTER_TYPE_SWIM)) ? 2048 : 10;
+		float maxaboveground = (mon.spawnflags & (MONSTER_TYPE_FLY | MONSTER_TYPE_SWIM)) ? 2048 : 10;
 		int badcontents = DPCONTENTS_SLIME | DPCONTENTS_LAVA | DPCONTENTS_SKY | DPCONTENTS_BODY | DPCONTENTS_DONOTENTER;
 
 		if(!(mon.spawnflags & MONSTER_TYPE_SWIM))
