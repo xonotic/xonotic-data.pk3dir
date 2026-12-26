@@ -1621,6 +1621,10 @@ msgid ""
 "captured if your own flag is also home in its base, so it's important to "
 "collect your flag after it's dropped."
 msgstr ""
+"%s on yleinen joukkuepohjainen pelimuoto, jossa tavoitteena on varastaa "
+"vihollisjoukkueen lippu ja tuoda se omalle vallattavaksi. Lippu vallataan "
+"vain, jos oma lippu on myös tukikohdassa, joten on tärkeää noutaa lippu "
+"heti, kun se on pudotettu."
 
 #: qcsrc/common/gametypes/gametype/ctf/ctf.qc:10
 msgid ""
@@ -1638,6 +1642,11 @@ msgid ""
 "\"stalemate\" will initiate and all flag carriers (\"fc\"s) will be exposed "
 "on the radar and with waypoints."
 msgstr ""
+"Jos lippu putoaa tyhjyyteen tai surmanloukkuun, se palautuu välittömästi "
+"tukikohtaansa tai pysyy muussa tapauksessa hetken paikallaan ennen kuin "
+"palaa automaattisesti takaisin. Jos kaikki liput ovat hallussa, jonkin ajan "
+"kuluttua syntyy ”pattitilanne”, jolloin kaikki lipunkantajat (”lk:t”) "
+"näkyvät tutkassa reittipisteineen."
 
 #: qcsrc/common/gametypes/gametype/ctf/ctf.qc:13
 #, c-format
