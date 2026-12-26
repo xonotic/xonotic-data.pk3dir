@@ -76,7 +76,9 @@ const int FL_WEAPON                       = BIT(13);
 const int FL_POWERUP                      = BIT(14);
 const int FL_PROJECTILE                   = BIT(15);
 const int FL_TOSSED                       = BIT(16);
-const int FL_SPAWNING                     = BIT(17);
+#ifdef SVQC
+const int FL_ATTACKRELEASED               = BIT(17); // currently used only by ObserverOrSpectatorThink
+#endif
 const int FL_PICKUPITEMS                  = BIT(18);
 const int FL_DUCKED                       = BIT(19);
 const int FL_ONSLICK                      = BIT(20);

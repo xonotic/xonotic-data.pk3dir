@@ -2609,7 +2609,15 @@ void Scoreboard_Draw(bool should_draw)
 			str = sprintf(_("^7Press ^3%s^7 to join the selected team"), translate_key("SPACE"));
 		else
 			str = sprintf(_("^7Press ^3%s^7 to auto-select a team and join"), translate_key("SPACE"));
-		drawcolorcodedstring(pos + '0.5 0 0' * (panel_size.x - stringwidth(str, true, sb_gameinfo_detail_fontsize)), str, sb_gameinfo_detail_fontsize, panel_fg_alpha, DRAWFLAG_NORMAL);
+		float text_width = stringwidth(str, true, sb_gameinfo_detail_fontsize);
+		vector ofs = '0.5 0 0' * (panel_size.x - text_width);
+		if (!scoreboard_selected_team)
+		{
+			float hl_alpha = 0.2 * panel_fg_alpha;
+			float hl_padding = 0.125 * sb_gameinfo_detail_fontsize.x;
+			drawfill(pos + ofs - vec2(hl_padding, 0), vec2(text_width + 2 * hl_padding, sb_gameinfo_detail_fontsize.y), '1 1 1', hl_alpha, DRAWFLAG_NORMAL);
+		}
+		drawcolorcodedstring(pos + ofs, str, sb_gameinfo_detail_fontsize, panel_fg_alpha, DRAWFLAG_NORMAL);
 
 		pos.y += sb_gameinfo_detail_fontsize.y + hud_fontsize.y * 0.3;
 		str = sprintf(_("^7Press ^3%s ^7to select a specific team"), translate_key("TAB"));

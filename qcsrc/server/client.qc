@@ -2063,7 +2063,7 @@ void ShowRespawnCountdown(entity this)
 
 bool ShowTeamSelection(entity this)
 {
-	if (!teamplay || autocvar_g_campaign || autocvar_g_balance_teams || this.team_selected || Player_HasRealForcedTeam(this))
+	if (!teamplay || autocvar_g_campaign || this.team_selected || Player_HasRealForcedTeam(this))
 		return false;
 	if (QueuedPlayersReady(this, true))
 		return false;
@@ -2542,17 +2542,12 @@ void ObserverOrSpectatorThink(entity this)
 		return;
 	}
 
-	if (this.flags & FL_JUMPRELEASED)
+	if (this.flags & FL_ATTACKRELEASED)
 	{
-		if (PHYS_INPUT_BUTTON_JUMP(this) && (joinAllowed(this, this.wants_join) || time < CS(this).jointime + MIN_SPEC_TIME))
-		{
-			this.flags &= ~FL_JUMPRELEASED;
-			this.flags |= FL_SPAWNING;
-		}
-		else if((is_spec && (PHYS_INPUT_BUTTON_ATCK(this) || CS(this).impulse == 10 || CS(this).impulse == 15 || CS(this).impulse == 18 || (CS(this).impulse >= 200 && CS(this).impulse <= 209)))
+		if((is_spec && (PHYS_INPUT_BUTTON_ATCK(this) || CS(this).impulse == 10 || CS(this).impulse == 15 || CS(this).impulse == 18 || (CS(this).impulse >= 200 && CS(this).impulse <= 209)))
 		|| (!is_spec && ((PHYS_INPUT_BUTTON_ATCK(this) && !CS(this).version_mismatch) || this.would_spectate)))
 		{
-			this.flags &= ~FL_JUMPRELEASED;
+			this.flags &= ~FL_ATTACKRELEASED;
 			if (autocvar_sv_spectate == 2 && !warmup_stage && !this.vote_master)
 				Send_Notification(NOTIF_ONE_ONLY, this, MSG_CENTER, CENTER_SPECTATE_SPEC_NOTALLOWED);
 			else if(SpectateNext(this))
@@ -2572,7 +2567,7 @@ void ObserverOrSpectatorThink(entity this)
 		{
 			if(CS(this).impulse == 12 || CS(this).impulse == 16  || CS(this).impulse == 19 || (CS(this).impulse >= 220 && CS(this).impulse <= 229))
 			{
-				this.flags &= ~FL_JUMPRELEASED;
+				this.flags &= ~FL_ATTACKRELEASED;
 				if (!SpectatePrev(this))
 				{
 					TRANSMUTE(Observer, this);
@@ -2585,7 +2580,7 @@ void ObserverOrSpectatorThink(entity this)
 				if(!observe_blocked_if_eliminated || !INGAME(this))
 				{
 					this.would_spectate = false;
-					this.flags &= ~FL_JUMPRELEASED;
+					this.flags &= ~FL_ATTACKRELEASED;
 					TRANSMUTE(Observer, this);
 					PutClientInServer(this);
 				}
@@ -2606,21 +2601,11 @@ void ObserverOrSpectatorThink(entity this)
 		}
 	}
 	else
-	{ // jump pressed
+	{ // attack button pressed
 		if ((is_spec && !(PHYS_INPUT_BUTTON_ATCK(this) || PHYS_INPUT_BUTTON_ATCK2(this)))
-		|| (!is_spec && !(PHYS_INPUT_BUTTON_ATCK(this) || PHYS_INPUT_BUTTON_JUMP(this))))
+		|| (!is_spec && !PHYS_INPUT_BUTTON_ATCK(this)))
 		{
-			this.flags |= FL_JUMPRELEASED;
-			// primary attack pressed
-			if(this.flags & FL_SPAWNING)
-			{
-				this.flags &= ~FL_SPAWNING;
-				if(joinAllowed(this, this.wants_join))
-					Join(this, teamplay);
-				else if(time < CS(this).jointime + MIN_SPEC_TIME)
-					CS(this).autojoin_checked = -1;
-				return;
-			}
+			this.flags |= FL_ATTACKRELEASED;
 		}
 		if(is_spec && !SpectateUpdate(this))
 			PutObserverInServer(this, false, true);
@@ -2724,7 +2709,7 @@ void PlayerPreThink (entity this)
 		// don't do this in ClientConnect
 		// many things can go wrong if a client is spawned as player on connection
 		if (early_join_requested || MUTATOR_CALLHOOK(AutoJoinOnConnection, this)
-		|| (!(autocvar_sv_spectate || autocvar_g_campaign) && (!teamplay || autocvar_g_balance_teams)))
+		|| !(autocvar_sv_spectate || autocvar_g_campaign || teamplay))
 		{
 			if(joinAllowed(this, this.wants_join))
 				Join(this, teamplay);
