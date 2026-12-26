@@ -1,4 +1,5 @@
 #include "sv_survival.qh"
+#include <common/mvdemo.qh>
 
 float autocvar_g_survival_hunter_count = 0.25;
 float autocvar_g_survival_round_timelimit = 120;
@@ -16,7 +17,8 @@ void SurvivalStatuses_Init();
 bool SurvivalStatuses_SendEntity(entity this, entity dest, float sendflags)
 {
 	// always send hunters their own status and their allies
-	if (dest.survival_status == SURV_STATUS_HUNTER)
+	// (and the multiview demo recorder: the playback client applies it only in hunter POVs)
+	if (IS_RECORDER(dest) || dest.survival_status == SURV_STATUS_HUNTER)
 		sendflags |= STATUS_SEND_HUNTERS;
 
 	WriteHeader(MSG_ENTITY, ENT_CLIENT_SURVIVALSTATUSES);

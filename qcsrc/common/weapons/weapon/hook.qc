@@ -277,10 +277,13 @@ void Draw_GrapplingHook(entity this)
 	int s = W_GunAlign(viewmodels[this.cnt], STAT(GUNALIGN)) - 1;
 	vector vs = hook_shotorigin[s];
 
-	if (this.owner.sv_entnum == player_localentnum - 1)
+	if (this.owner.sv_entnum == View_POVEntnum() - 1)
 	{
 		if (autocvar_chase_active)
-			a = csqcplayer.origin + csqcplayer.view_ofs;
+		{
+			entity pl = (mvd_active ? View_POVEntity() : csqcplayer);
+			a = pl.origin + pl.view_ofs;
+		}
 		else
 			a = view_origin + view_forward * vs.x + view_right * -vs.y + view_up * vs.z;
 		b = this.origin;
@@ -338,6 +341,12 @@ void Remove_GrapplingHook(entity this)
 		if (wep.hook == this)
 			wep.hook = NULL;
 	}
+	if (mvd_active && this.sv_entnum >= 1 && this.sv_entnum <= 255 && this.cnt >= 0 && this.cnt < MAX_WEAPONSLOTS)
+	{
+		int i = (this.sv_entnum - 1) * MAX_WEAPONSLOTS + this.cnt;
+		if (mvd_hook[i] == this)
+			mvd_hook[i] = NULL;
+	}
 }
 
 NET_HANDLE(ENT_CLIENT_HOOK, bool isNew)
@@ -354,8 +363,10 @@ NET_HANDLE(ENT_CLIENT_HOOK, bool isNew)
 		this.sv_entnum = ReadByte();
 		int slot = ReadByte();
 		this.owner = playerslots[this.sv_entnum - 1];
-		if (this.sv_entnum == player_localentnum)
+		if (this.sv_entnum == View_POVEntnum())
 			viewmodels[slot].hook = this;
+		if (mvd_active && this.sv_entnum >= 1 && this.sv_entnum <= 255 && slot >= 0 && slot < MAX_WEAPONSLOTS)
+			mvd_hook[(this.sv_entnum - 1) * MAX_WEAPONSLOTS + slot] = this; // re-pointed on multiview POV changes
 		this.cnt = slot;
 		this.HookRange = 0;
 	}

@@ -1630,6 +1630,56 @@ float MF_TRACER3 = 128; // purple trail
 //
 //note to engine coders: they are internally encoded in the protocol as extra EF_ flags (shift the values left 24 bits and send them in the protocol that way), so no protocol change was required (however 32bit effects is a protocol extension itself), within the engine they are referred to as EF_ for the 24bit shifted values.
 
+//DP_SV_MVDEMO
+//idea: multiview server demos (one omniscient recording per match)
+//darkplaces implementation: (see darkplaces doc/mvdemo/design.md)
+//globals (all optional; the engine looks them up by name and ignores them if absent):
+entity sv_mvdemo_recorder;
+// set by the engine. While a multiview demo is being recorded it is the recorder
+// pseudo-client edict R; otherwise world. QC must treat the global as read-only. QC must
+// never remove(), setmodel(), setSendEntity() or link R into the world. QC may write
+// plain fields on R: the STAT fields (GlobalStats_update), and origin/angles
+// by plain assignment for the freecam start position. R is not a client:
+// clienttype(R) == CLIENTTYPE_NOTACLIENT, IS_CLIENT(R) is false and R._cs/_ps are NULL.
+// SendEntity and customizeentityforclient run with other/to == R for every networked
+// entity. The engine does not apply PVS culling or trace culling for R, and, while the
+// effective omniscient mode is on (sv_mvdemo_omniscient 1, or -1 with this QC defining
+// MVDemo_RecorderJoin and this global), no drawonlytoclient, nodrawtoclient or
+// viewmodelforclient rejection either. It still calls
+// customizeentityforclient and honours a FALSE return.
+float sv_mvdemo_keyframe;
+// set by the engine. TRUE only while it builds a KEY (shadow keyframe) stream for R.
+// SendEntity and customize calls with to == R must then act as they would for a freshly
+// connected viewer: any per-viewer delta base counts as empty, and per-viewer server
+// state must not change.
+float sv_mvdemo_tee;
+// set by QC; the engine resets it to 0 at the start of every server frame. It controls
+// how MSG_ONE writes, sprint, centerprint, stuffcmd, svc_setview and svc_setangle
+// aimed at a client are copied into slot-tagged PRIV records:
+//   0 MVDEMO_TEE_DEFAULT  the live write happens; if the target is a real client, a PRIV
+//                         copy is recorded for its slot. If the target is a bot, the
+//                         sprint, centerprint or stuffcmd is recorded as PRIV only; bot
+//                         MSG_ONE keeps today's reliable_datagram fallback, which the
+//                         base stream already captures.
+//   1 MVDEMO_TEE_NONE     the live write happens; no PRIV copy (QC writes its own copy to R).
+//   2 MVDEMO_TEE_PRIVONLY nothing is sent live. The write goes only into a PRIV record for
+//                         the slot of msg_entity (MSG_ONE) or of the builtin's client
+//                         argument. Valid for bots and for real clients.
+// MSG_ONE with msg_entity == sv_mvdemo_recorder always goes to R's own stream: the base
+// stream, or the KEY stream while sv_mvdemo_keyframe is set. It is never PRIV, whatever
+// sv_mvdemo_tee says.
+//builtins:
+entity mvdemo_recorder() = #644;
+string mvdemo_command(string cmd, string arg) = #645;
+// cmds used by QC: "setmatchid", "stop" (deferred; returns the path being closed),
+// "status", "matchid" (of the recording, "" without one), "lastfile".
+//callback (optional QC function, looked up by name):
+//void MVDemo_RecorderJoin(entity recorder, float iskeyframe);
+// called with sv_mvdemo_recorder already set, at tick 0 before R's first entity frame
+// (iskeyframe = FALSE), and inside every KEY capture with sv_mvdemo_keyframe = TRUE and
+// iskeyframe = TRUE. MSG_ONE writes to R made during the call land in the base stream or
+// the KEY stream respectively.
+
 //DP_SV_NETADDRESS
 //idea: Dresk
 //darkplaces implementation: Dresk

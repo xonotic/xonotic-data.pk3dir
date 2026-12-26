@@ -1,4 +1,5 @@
 #include "sv_minigames.qh"
+#include <common/mvdemo.qh>
 
 #include <common/minigames/minigames.qh>
 #include <server/gamelog.qh>
@@ -67,6 +68,8 @@ void minigame_rmplayer(entity minigame_session, entity player)
 // only use on minigame entities or entities with a minigame owner
 bool minigame_SendEntity(entity this, entity to, int sf)
 {
+	if (IS_RECORDER(to))
+		return false; // private to the minigame's members, carries no owner
 	WriteHeader(MSG_ENTITY, ENT_CLIENT_MINIGAME);
 	WriteByte(MSG_ENTITY, sf);
 

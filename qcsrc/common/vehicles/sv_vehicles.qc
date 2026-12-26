@@ -1,4 +1,5 @@
 #include "sv_vehicles.qh"
+#include <common/mvdemo.qh>
 
 #include <common/items/_mod.qh>
 #include <common/mapobjects/defs.qh>
@@ -34,6 +35,8 @@ bool SendAuxiliaryXhair(entity this, entity to, int sf)
 
 bool AuxiliaryXhair_customize(entity this, entity client)
 {
+	if (IS_RECORDER(client))
+		return false; // the viewer's own vehicle crosshairs
 	entity e = WaypointSprite_getviewentity(client);
 	entity axh = e.(AuxiliaryXhair[this.cnt]);
 	return axh.owner == this.owner; // cheaply check if the client's axh owner is the same as our real owner
@@ -342,6 +345,7 @@ bool vehicle_addplayerslot(entity _owner, entity _slot,
 	_slot.vehicle_viewport  = new(vehicle_viewport);
 	_slot.vehicle_hudmodel  = new(vehicle_hudmodel);
 	_slot.vehicle_hudmodel.viewmodelforclient = _slot;
+	MVDEMO_HIDE_FROM_RECORDER(_slot.vehicle_hudmodel); // vehicle HUD model
 	_slot.vehicle_viewport.effects = (EF_ADDITIVE | EF_DOUBLESIDED | EF_FULLBRIGHT | EF_NODEPTHTEST | EF_NOGUNBOB | EF_NOSHADOW | EF_LOWPRECISION | EF_SELECTABLE | EF_TELEPORT_BIT);
 
 	setmodel(_slot.vehicle_hudmodel, _hud_model);
@@ -855,6 +859,7 @@ void vehicles_exit(entity vehic, bool eject)
 
 	sound(vehic, CH_TRIGGER_SINGLE, SND_Null, 1, ATTEN_NORM);
 	vehic.vehicle_hudmodel.viewmodelforclient = vehic;
+	MVDEMO_HIDE_FROM_RECORDER(vehic.vehicle_hudmodel); // vehicle HUD model
 	vehic.phase = time + 1;
 
 	vehic.vehicle_exit(vehic, eject);
@@ -993,6 +998,7 @@ void vehicles_enter(entity pl, entity veh)
 	//veh.vehicle_hudmodel.drawonlytoclient = veh.owner;
 
 	veh.vehicle_hudmodel.viewmodelforclient = pl;
+	MVDEMO_HIDE_FROM_RECORDER(veh.vehicle_hudmodel); // vehicle HUD model
 
 	UNSET_DUCKED(pl);
 	pl.view_ofs = STAT(PL_VIEW_OFS, pl);
@@ -1110,6 +1116,7 @@ void vehicles_spawn(entity this)
 
 	// disown & reset
 	this.vehicle_hudmodel.viewmodelforclient = this;
+	MVDEMO_HIDE_FROM_RECORDER(this.vehicle_hudmodel); // vehicle HUD model
 
 	this.owner              = NULL;
 	settouch(this, vehicles_touch);

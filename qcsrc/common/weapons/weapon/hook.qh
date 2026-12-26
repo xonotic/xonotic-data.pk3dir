@@ -90,3 +90,9 @@ STATIC_INIT(OFFHAND_HOOK)
 .float hook_time_hooked;
 .float hook_time_fueldecrease;
 #endif
+
+#ifdef CSQC
+// every grappling hook by owner entnum and weapon slot, so a multiview demo POV switch can re-point
+// viewmodels[slot].hook (client/mvdemo.qc); only filled while mvd_active
+entity mvd_hook[255 * MAX_WEAPONSLOTS];
+#endif

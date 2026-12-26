@@ -1177,7 +1177,7 @@ NET_HANDLE(ENT_CLIENT_ARC_BEAM, bool isNew)
 		else
 		{
 			// use player origin so that third person display still works
-			this.origin = entcs_receiver(player_localnum).origin + ('0 0 1' * STAT(VIEWHEIGHT));
+			this.origin = entcs_receiver(View_SelfSlot()).origin + ('0 0 1' * STAT(VIEWHEIGHT));
 		}
 	}
 

@@ -42,4 +42,11 @@ REGISTER_NET_TEMP(CLIENT_WEPENT)
 	// only for Porto
 	.bool angles_held_status;
 	.vector angles_held;
+
+	/** destination of the WEPENT_NETPROPS readers: viewmodels[slot], or a multiview demo store */
+	entity wepent_dest;
+	/** copy the fields the WEPENT_NETPROPS readers write (multiview demo stores, client/mvdemo_slots.qc) */
+	void MVD_WepCopy(entity dst, entity src);
+	/** reset those fields to their initial values */
+	void MVD_WepClear(entity dst);
 #endif

@@ -1,4 +1,5 @@
 #include "race.qh"
+#include <common/mvdemo.qh>
 
 #include <common/deathtypes/all.qh>
 #include <common/gametypes/_mod.qh>
@@ -229,7 +230,8 @@ void race_SendNextCheckpoint(entity e, float spec) // qualifying only
 			recordholder = "";
 	}
 
-	if(!IS_REAL_CLIENT(e))
+	// bots only for their own multiview demo slot, never for their spectators
+	if(spec ? !IS_REAL_CLIENT(e) : !MVDEMO_SPECTATABLE_TARGET(e))
 		return;
 
 	if(!spec)
@@ -353,7 +355,8 @@ void race_SendAll(entity player, bool only_rankings)
 
 void race_SendStatus(float id, entity e)
 {
-	if(!IS_REAL_CLIENT(e))
+	// bots only for their own multiview demo slot, and only the MSG_ONE variant
+	if(!(id == 0 ? MVDEMO_SPECTATABLE_TARGET(e) : IS_REAL_CLIENT(e)))
 		return;
 
 	float msg;
@@ -623,7 +626,7 @@ void race_SendTime(entity e, float cp, float t, float tvalid)
 		else
 			mylaps = lother = othtime = 0;
 
-		if(IS_REAL_CLIENT(e))
+		if(MVDEMO_SPECTATABLE_TARGET(e))
 		{
 			msg_entity = e;
 			WRITESPECTATABLE_MSG_ONE(msg_entity, {
@@ -649,7 +652,7 @@ void race_SendTime(entity e, float cp, float t, float tvalid)
 		race_checkpoint_lasttimes[cp] = time;
 		race_checkpoint_lastlaps[cp] = mylaps;
 
-		if(IS_REAL_CLIENT(oth))
+		if(MVDEMO_SPECTATABLE_TARGET(oth))
 		{
 			msg_entity = oth;
 			WRITESPECTATABLE_MSG_ONE(msg_entity, {
@@ -681,7 +684,7 @@ void race_ClearTime(entity e)
 	e.race_penalty_accumulator = 0;
 	e.race_lastpenalty = NULL;
 
-	if(!IS_REAL_CLIENT(e))
+	if(!MVDEMO_SPECTATABLE_TARGET(e))
 		return;
 
 	msg_entity = e;
@@ -1244,7 +1247,7 @@ void race_ImposePenaltyTime(entity pl, float penalty, string reason)
 	if(g_race_qualifying)
 	{
 		pl.race_penalty_accumulator += penalty;
-		if(IS_REAL_CLIENT(pl))
+		if(MVDEMO_SPECTATABLE_TARGET(pl))
 		{
 			msg_entity = pl;
 			WRITESPECTATABLE_MSG_ONE(msg_entity, {
@@ -1258,7 +1261,7 @@ void race_ImposePenaltyTime(entity pl, float penalty, string reason)
 	else
 	{
 		pl.race_penalty = time + penalty;
-		if(IS_REAL_CLIENT(pl))
+		if(MVDEMO_SPECTATABLE_TARGET(pl))
 		{
 			msg_entity = pl;
 			WRITESPECTATABLE_MSG_ONE(msg_entity, {

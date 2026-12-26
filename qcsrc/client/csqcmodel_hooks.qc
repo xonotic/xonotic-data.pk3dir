@@ -324,7 +324,7 @@ void CSQCPlayer_ModelAppearance_Apply(entity this, bool islocalplayer)
 			this.colormap = 1024 + (c1 << 4) + c2;
 		}
 		else if(forceplayercolors_enabled)
-			this.colormap = player_localnum + 1;
+			this.colormap = View_SelfSlot() + 1;
 	}
 
 	LABEL(skipforcecolors)

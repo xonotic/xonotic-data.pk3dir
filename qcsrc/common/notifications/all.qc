@@ -9,6 +9,7 @@
 	#include <server/command/getreplies.qh>
 	#include <server/mutators/_mod.qh>
 	#include <server/world.qh>
+	#include <common/mvdemo.qh>
 #endif
 
 // ================================================
@@ -1362,16 +1363,33 @@ void Local_Notification_Core(
 REGISTER_NET_LINKED(ENT_CLIENT_NOTIFICATION)
 
 #ifdef CSQC
-NET_HANDLE(ENT_CLIENT_NOTIFICATION, bool isNew)
+#include <client/mvdemo.qh>
+
+/** reads a notification message after its header (and MV block); mv_b < 0: no MV block,
+ * otherwise mv_b = ORDINAL(broadcast), mv_r = recipient entnum, mv_t = recipient's server team */
+bool Read_Notification_Body(bool isNew, int mv_b, int mv_r, int mv_t)
 {
-	make_pure(this);
 	MSG net_type = ENUMCAST(MSG, ReadByte());
 	int net_name = ReadShort();
 	return = true;
 
+	// multiview demo recorder copy: deliver only what the watched player (as their spectator) got
+	bool deliver = true;
+	if (mv_b >= 0)
+	{
+		deliver = (MVD_NotifVisible(mv_b, mv_r, mv_t) && !(MVD_NotifIsTransient(ORDINAL(net_type)) && MVD_SeekingNow()));
+		if (isNew)
+		{
+			if (deliver) ++mvd_notif_delivered;
+			else ++mvd_notif_dropped;
+			if (autocvar_cl_mvdemo_test >= 2)
+				MVD_TestEvent("notif", sprintf("%s b=%d r=%d t=%d type=%d name=%d", (deliver ? "deliver" : "drop"), mv_b, mv_r, mv_t, ORDINAL(net_type), net_name));
+		}
+	}
+
 	if (net_type == MSG_CENTER_KILL)
 	{
-		if (!isNew)
+		if (!isNew || !deliver)
 			return;
 		// killing
 	#ifdef NOTIFICATIONS_DEBUG
@@ -1420,12 +1438,26 @@ NET_HANDLE(ENT_CLIENT_NOTIFICATION, bool isNew)
 	float f3 = (notif.nent_floatcount > 2 ? ReadLong() : 0);
 	float f4 = (notif.nent_floatcount > 3 ? ReadLong() : 0);
 
-	if (!isNew)
+	if (!isNew || !deliver)
 		return;
 	Local_Notification_Core(
 		net_type, notif,
 		s1, s2, s3, s4,
 		f1, f2, f3, f4);
+}
+
+NET_HANDLE(ENT_CLIENT_NOTIFICATION, bool isNew)
+{
+	make_pure(this);
+	int b = -1, r = 0, t = 0;
+	if (net_mv)
+	{
+		// MV block: broadcast, recipient entnum, recipient team
+		b = ReadByte();
+		r = ReadByte();
+		t = ReadByte();
+	}
+	return Read_Notification_Body(isNew, b, r, t);
 }
 #endif // CSQC
 
@@ -1446,11 +1478,30 @@ void Net_Notification_Remove(entity this)
 	delete(this);
 }
 
+// multiview demo recorder copies
+.bool nent_mv_only;           // entity is sent to the recorder only (the MSG_CHOICE summary copy)
+.bool nent_mv_skip;           // entity is never sent to the recorder (per-recipient MSG_CHOICE expansions)
+bool notif_mv_creating;       // one-shot: the next Send_Notification creates the recorder-only summary copy
+bool notif_choice_expanding;  // one-shot: the next Send_Notification is a per-recipient CHOICE copy
+
 bool Net_Write_Notification(entity this, entity client, int sf)
 {
-	if (!Notification_ShouldSend(this.nent_broadcast, client, this.nent_client))
+	bool mv = IS_RECORDER(client);
+	// the recorder gets every notification; the playback client filters by POV using the MV block
+	if (mv ? this.nent_mv_skip
+	       : (this.nent_mv_only || !Notification_ShouldSend(this.nent_broadcast, client, this.nent_client)))
 		return false;
+	if (mv)
+		WriteMVPrefix(MSG_ENTITY);
 	WriteHeader(MSG_ENTITY, ENT_CLIENT_NOTIFICATION);
+	if (mv)
+	{
+		// MV block: broadcast type, recipient entnum (0 = none or not a client), recipient team
+		entity c = this.nent_client;
+		WriteByte(MSG_ENTITY, ORDINAL(this.nent_broadcast));
+		WriteByte(MSG_ENTITY, (c && IS_CLIENT(c)) ? etof(c) : 0);
+		WriteByte(MSG_ENTITY, c ? c.team : 0);
+	}
 	WriteByte(MSG_ENTITY, ORDINAL(this.nent_net_type));
 	WriteShort(MSG_ENTITY, this.nent_net_name);
 	int i;
@@ -1502,7 +1553,12 @@ void Send_Notification(
 	MSG net_type, Notification net_name,
 	...count)
 {
-	if (broadcast == NOTIF_ONE_ONLY && !IS_REAL_CLIENT(client))
+	// one-shot flags, consumed before any early return so they never leak into later notifications
+	bool mv_only = notif_mv_creating, mv_skip = notif_choice_expanding;
+	notif_mv_creating = notif_choice_expanding = false;
+
+	// while recording a multiview demo, bots get their private notifications too (only the recorder sees them)
+	if (broadcast == NOTIF_ONE_ONLY && !IS_REAL_CLIENT(client) && !(MVDEMO_RECORDING && IS_BOT_CLIENT(client)))
 		return;
 	entity notif = net_name;
 
@@ -1568,7 +1624,8 @@ void Send_Notification(
 
 	if (autocvar_sv_dedicated
 	&& (broadcast == NOTIF_ALL || broadcast == NOTIF_ALL_EXCEPT)
-	&& !(net_type == MSG_ANNCE || net_type == MSG_CENTER))
+	&& !(net_type == MSG_ANNCE || net_type == MSG_CENTER)
+	&& !mv_only) // the recorder's CHOICE summary copy was already printed as the CHOICE
 		Local_Notification_Core(
 			net_type, net_name,
 			s1, s2, s3, s4,
@@ -1593,6 +1650,7 @@ void Send_Notification(
 				} \
 			else \
 				found_choice = notif.nent_optiona; \
+			notif_choice_expanding = MVDEMO_RECORDING; \
 			Send_Notification_Core( \
 				NOTIF_ONE_ONLY, \
 				ent, \
@@ -1601,6 +1659,15 @@ void Send_Notification(
 				s1, s2, s3, s4, \
 				f1, f2, f3, f4); \
 		MACRO_END
+
+		if (MVDEMO_RECORDING && notif.nent_optiona)
+		{
+			// one summary copy for the multiview demo recorder, with the original broadcast and client
+			// (the per-recipient copies below are not recorded)
+			notif_mv_creating = true;
+			Send_Notification_Core(broadcast, client, notif.nent_optiona.nent_type, notif.nent_optiona,
+				s1, s2, s3, s4, f1, f2, f3, f4);
+		}
 
 		switch (broadcast)
 		{
@@ -1625,6 +1692,8 @@ void Send_Notification(
 		net_notif.nent_client = client;
 		net_notif.nent_net_type = net_type;
 		net_notif.nent_net_name = notif.m_id;
+		net_notif.nent_mv_only = mv_only;
+		net_notif.nent_mv_skip = mv_skip;
 		net_notif.nent_stringcount = notif.nent_stringcount;
 		net_notif.nent_floatcount = notif.nent_floatcount;
 
