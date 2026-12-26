@@ -5,6 +5,7 @@
 #include "textlabel.qh"
 #include <common/mapinfo.qh>
 #include <common/gametypes/gametype/clanarena/clanarena.qh>
+#include <common/gametypes/gametype/deathmatch/deathmatch.qh>
 #include <common/gametypes/gametype/domination/domination.qh>
 #include <common/gametypes/gametype/freezetag/freezetag.qh>
 #include <common/gametypes/gametype/tdm/tdm.qh>
@@ -23,6 +24,9 @@ void XonoticHUDModIconsDialog_fill(entity me)
 	string gt_str = CTX(_("GAMETYPE^%s:"));
 	string text_enable = _("Enable panel");
 	string text_show = _("Show icons");
+	me.TR(me);
+		me.TD(me, 1, 1.6, e = makeXonoticTextLabel(0, strzone(sprintf(gt_str, MapInfo_Type_ToText(MAPINFO_TYPE_DEATHMATCH)))));
+		me.TD(me, 1, 2.4, e = makeXonoticCheckBox(0, "hud_panel_modicons_dm", text_enable));
 	me.TR(me);
 		me.TD(me, 1, 1.6, e = makeXonoticTextLabel(0, strzone(sprintf(gt_str, MapInfo_Type_ToText(MAPINFO_TYPE_TEAM_DEATHMATCH)))));
 		me.TD(me, 1, 2.4, e = makeXonoticCheckBox(0, "hud_panel_modicons_tdm", text_enable));

@@ -1,6 +1,9 @@
 #pragma once
 
 #include <common/mapinfo.qh>
+#ifdef CSQC
+	#include "cl_deathmatch.qh"
+#endif
 
 CLASS(Deathmatch, Gametype)
 	INIT(Deathmatch)
@@ -11,6 +14,9 @@ CLASS(Deathmatch, Gametype)
 	{
 		return true;
 	}
+#ifdef CSQC
+	ATTRIB(Deathmatch, m_modicons, void(vector myPos, vector mySize, bool should_draw), HUD_Mod_DM);
+#endif
 	ATTRIB(Deathmatch, m_legacydefaults, string, "30 20 0");
 ENDCLASS(Deathmatch)
 REGISTER_GAMETYPE(DEATHMATCH, NEW(Deathmatch));
