@@ -20,6 +20,7 @@
  * IN THE SOFTWARE.
  */
 #include "sv_model.qh"
+#include <common/mvdemo.qh>
 
 #include "common.qh"
 
@@ -63,7 +64,8 @@ bool CSQCModel_Send(entity this, entity to, int sf)
 #undef CSQCMODEL_IF
 
 #if CSQCPLAYER_FORCE_UPDATES
-	if (isplayer && (sf & CSQCMODEL_PROPERTY_ORIGIN))
+	// the stamp drives the forced origin resend for the player's own client: not for the recorder
+	if (isplayer && (sf & CSQCMODEL_PROPERTY_ORIGIN) && !IS_RECORDER(to))
 		this.csqcmodel_originupdatetime = time;
 #endif
 

@@ -43,6 +43,7 @@
 #include <server/items/items.qh>
 #include <server/main.qh>
 #include <server/mutators/_mod.qh>
+#include <server/mvdemo.qh>
 #include <server/race.qh>
 #include <server/scores.qh>
 #include <server/scores_rules.qh>
@@ -956,6 +957,7 @@ spawnfunc(worldspawn)
 	// character set: ASCII 33-126 without the following characters: : ; ' " \ $
 	// strftime(false, "%s") isn't reliable, see strftime_s description
 	matchid = strzone(sprintf("%d.%s.%06d", autocvar_sv_eventlog_files_counter, strftime_s(), random() * 1000000));
+	MVDemo_WorldInit(); // requires matchid to be set
 
 	if(autocvar_sv_eventlog)
 		GameLogInit(); // requires matchid to be set
@@ -1468,6 +1470,7 @@ void NextLevel()
 		CampaignPreIntermission();
 
 	MUTATOR_CALLHOOK(MatchEnd);
+	MVDemo_MatchEnd(); // the multiview demo keeps recording for sv_mvdemo_tail seconds
 
 	localcmd("\nsv_hook_gameend\n");
 }
@@ -2505,6 +2508,7 @@ void EndFrame()
 		antilag_record(it, it, altime);
 	});
 	systems_update();
+	MVDemo_EndFrame();
 	IL_ENDFRAME();
 }
 

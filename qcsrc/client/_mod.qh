@@ -2,8 +2,13 @@
 #include <client/announcer.qh>
 #include <client/bgmscript.qh>
 #include <client/csqcmodel_hooks.qh>
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
 #include <client/main.qh>
+#include <client/mvdemo.qh>
+#include <client/mvdemo_events.qh>
+#include <client/mvdemo_hud.qh>
+#include <client/mvdemo_slots.qh>
 #include <client/player_skeleton.qh>
 #include <client/shownames.qh>
 #include <client/spawnpoints.qh>

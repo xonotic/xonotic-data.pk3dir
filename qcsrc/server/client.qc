@@ -1,4 +1,6 @@
 #include "client.qh"
+#include <common/mvdemo.qh>
+#include <server/mvdemo.qh>
 
 #include <common/csqcmodel_settings.qh>
 #include <common/deathtypes/all.qh>
@@ -127,7 +129,16 @@ void WriteSpectators(entity player, entity to)
 
 bool ClientData_Send(entity this, entity to, int sf)
 {
-	assert(to == this.owner, return false);
+	// the multiview demo recorder gets every player's data, computed as the owner sees it
+	bool mv = IS_RECORDER(to);
+	if (mv)
+	{
+		if (!this.owner || !IS_CLIENT(this.owner))
+			return false;
+		to = this.owner;
+	}
+	else
+		assert(to == this.owner, return false);
 
 	entity e = to;
 	if (IS_SPEC(e)) e = e.enemy;
@@ -142,10 +153,14 @@ bool ClientData_Send(entity this, entity to, int sf)
 	                                sf |= BIT(4); // show spectators
 	if (autocvar_g_balance_teams_maxdifference >= 0 && teamplay && !(autocvar_bot_vs_human && AVAILABLE_TEAMS == 2))
 	                                sf |= (autocvar_g_balance_teams_maxdifference+1 & 0x03) << 5; // BIT(5) | BIT(6)
-	if (to.ignore_list && to.ignore_list_send_time == IGNORE_LIST_SEND_NOW && !IS_SPEC(to))
-	                                sf |= BIT(7); // ignore list (private, won't be sent to spectators)
+	if (!mv && to.ignore_list && to.ignore_list_send_time == IGNORE_LIST_SEND_NOW && !IS_SPEC(to))
+	                                sf |= BIT(7); // ignore list (private, won't be sent to spectators or recorded)
 
+	if (mv)
+		WriteMVPrefix(MSG_ENTITY);
 	WriteHeader(MSG_ENTITY, ENT_CLIENT_CLIENTDATA);
+	if (mv)
+		WriteByte(MSG_ENTITY, etof(this.owner)); // MV block: owner entnum
 	WriteByte(MSG_ENTITY, sf);
 
 	if (sf & BIT(1))
@@ -896,13 +911,34 @@ void PutClientInServer(entity this)
 // changes and just have a console command to update this?
 bool ClientInit_SendEntity(entity this, entity to, int sf)
 {
-	WriteHeader(MSG_ENTITY, _ENT_CLIENT_INIT);
+	bool mv = IS_RECORDER(to);
+	WriteHeader_MV(to, _ENT_CLIENT_INIT);
+	if (mv)
+	{
+		// MV block: marks the stream as a multiview demo for the playback client
+		WriteByte(MSG_ENTITY, MVDEMO_QC_VERSION);
+		WriteByte(MSG_ENTITY, maxclients);
+	}
 	return = true;
+	// for the recorder these MSG_ONE writes go to its own stream (or to the keyframe being built)
 	msg_entity = to;
 	// MSG_INIT replacement
 	// TODO: make easier to use
 	Registry_send_all();
-	W_PROP_reload(MSG_ONE, to);
+	if (mv)
+	{
+		// current values only: W_PROP_reload would call wr_update, which moves the change baselines
+		// forward (a cvar change made since the last periodic think would never reach live clients)
+		// and postpones the periodic MSG_ALL reload; the recorder gets that broadcast like everyone
+		FOREACH(Weapons, true,
+		{
+			void(Weapon, int) f = it.wr_net;
+			if (f)
+				f(it, MSG_ONE);
+		});
+	}
+	else
+		W_PROP_reload(MSG_ONE, to);
 	ClientInit_misc(this);
 	MUTATOR_CALLHOOK(Ent_Init);
 }
@@ -1261,6 +1297,8 @@ void ClientConnect(entity this)
 	if (autocvar_sv_vote_master_ids != "" && this.crypto_idfp_signed)
 		if (strstrofs(autocvar_sv_vote_master_ids, this.crypto_idfp, 0) >= 0)
 			this.vote_master = true;
+
+	MVDemo_ClientConnect(this);
 }
 
 .string shootfromfixedorigin;

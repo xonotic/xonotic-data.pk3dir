@@ -1,6 +1,8 @@
 #include "infomessages.qh"
 
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
+#include <client/mvdemo.qh>
 #include <common/ent_cs.qh>
 
 // Info messages (#14)
@@ -96,9 +98,16 @@ void HUD_InfoMessages(bool should_draw)
 	if (!autocvar__hud_configure)
 	{
 		string s;
-		int wants_join = teamplay ? entcs_GetWantsJoin(current_player) : 0;
+		int wants_join = (teamplay && !mvd_active) ? entcs_GetWantsJoin(current_player) : 0;
 
-		if (spectatee_status)
+		if (mvd_active)
+		{
+			// multiview demo: the spectator hints name weapnext/+fire2, which do not apply here
+			InfoMessage((mvd_freecam ? _("^1Multiview: free camera") : sprintf(_("^1Multiview: ^7%s"), entcs_GetName(current_player))));
+			if (autocvar_cl_demo_timeline) // H: hidden for undisturbed watching
+				InfoMessage(_("^1LMB/RMB or Up/Down next/prev player, TAB click a player, F free camera, Space pause, H hide timeline, L legend"));
+		}
+		else if (spectatee_status)
 		{
 			if (spectatee_status == -1)
 				s = _("^1Observing");

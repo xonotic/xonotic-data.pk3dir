@@ -1,5 +1,6 @@
 #include "hud.qh"
 
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
 #include <client/hud/hud_config.qh>
 #include <client/hud/panel/chat.qh>
@@ -594,8 +595,9 @@ void Hud_Dynamic_Frame()
 
 	if (autocvar_hud_dynamic_follow)
 	{
-		entity view = CSQCModel_server2csqc(player_localentnum - 1);
-		calc_followmodel_ofs(view);
+		entity view = View_POVEntity();
+		if (view || !mvd_active) // no POV player in multiview free camera
+			calc_followmodel_ofs(view);
 		ofs = -cl_followmodel_ofs * autocvar_hud_dynamic_follow_scale;
 		ofs.x *= autocvar_hud_dynamic_follow_scale_xyz.z;
 		ofs.y *= autocvar_hud_dynamic_follow_scale_xyz.x;
@@ -665,6 +667,8 @@ bool HUD_WouldShowCursor()
 	if (autocvar__hud_configure)
 		return true;
 	if (mv_active && !isdemo())
+		return true;
+	if (DemoTimeline_WantsCursor())
 		return true;
 	//entity local_player = (csqcplayer ? csqcplayer : CSQCModel_server2csqc(player_localentnum - 1)); // TODO: doesn't use regular cursor handling
 	//if (local_player.viewloc && (local_player.viewloc.spawnflags & VIEWLOC_FREEAIM))

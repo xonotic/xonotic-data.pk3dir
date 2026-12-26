@@ -814,7 +814,7 @@ void HUD_Quickmenu_PlayerListEntries(string cmd, int teamplayers, bool without_m
 			continue;
 		if (teamplayers == 2 && (pl.team == myteam || pl.team == NUM_SPECTATOR)) // only enemy team players
 			continue;
-		if (without_me && pl.sv_entnum == player_localnum)
+		if (without_me && pl.sv_entnum == View_SelfSlot())
 			continue;
 		QUICKMENU_ENTRY(strcat("^7", entcs_GetName(pl.sv_entnum)), sprintf(cmd, entcs_GetName(pl.sv_entnum)))
 	}

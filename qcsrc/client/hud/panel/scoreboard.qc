@@ -7,6 +7,7 @@
 #include <client/hud/panel/quickmenu.qh>
 #include <client/hud/panel/racetimer.qh>
 #include <client/hud/panel/weapons.qh>
+#include <client/mvdemo.qh>
 #include <common/constants.qh>
 #include <common/ent_cs.qh>
 #include <common/gametypes/gametype/duel/duel.qh>
@@ -445,7 +446,12 @@ float HUD_Scoreboard_InputEvent(float bInputType, float nPrimary, float nSeconda
 				HUD_Scoreboard_UI_Disable();
 			}
 			else if (scoreboard_selected_player)
-				localcmd(sprintf("spectate %d\n", scoreboard_selected_player.sv_entnum + 1));
+			{
+				if (mvd_active) // multiview demo: watch that player
+					MVD_SetPOV(scoreboard_selected_player.sv_entnum + 1, "scoreboard");
+				else
+					localcmd(sprintf("spectate %d\n", scoreboard_selected_player.sv_entnum + 1));
+			}
 		}
 	}
 	else if (nPrimary == 'c' && (hudShiftState & S_CTRL))
@@ -553,7 +559,8 @@ void Scoreboard_InitScores()
 void Scoreboard_UpdatePlayerTeams()
 {
 	static float update_time;
-	if (time <= update_time)
+	// time stands still in a paused multiview demo, but after a seek the teams can arrive a few frames late
+	if (time <= update_time && !(mvd_active && mvd_paused))
 		return;
 	update_time = time;
 
@@ -1419,6 +1426,9 @@ void Scoreboard_DrawItem(vector item_pos, vector rgb, entity pl, bool is_self, i
 		drawfill(h_pos, h_size, rgb, sbt_highlight_alpha_self, DRAWFLAG_NORMAL);
 	else if (sbt_highlight && !(pl_number % 2))
 		drawfill(h_pos, h_size, rgb, sbt_highlight_alpha, DRAWFLAG_NORMAL);
+	// multiview demo: the row is clickable (watch that player)
+	if (Multiview_ScoreboardRow(h_pos, h_size, pl.sv_entnum + 1))
+		drawfill(h_pos, h_size, '1 1 1', 0.25 * panel_fg_alpha, DRAWFLAG_NORMAL);
 
 	float fg_alpha = (is_self ? sbt_fg_alpha_self : sbt_fg_alpha);
 
@@ -1901,8 +1911,8 @@ bool Scoreboard_WouldDraw()
 		return true;
 	else if (intermission == 2)
 		return false;
-	else if (spectatee_status != -1 && STAT(HEALTH) <= 0 && autocvar_cl_deathscoreboard && !MUTATOR_CALLHOOK(DrawDeathScoreboard)
-	&& time - CSQCModel_server2csqc(player_localentnum - 1).death_time >= autocvar_cl_deathscoreboard_delay
+	else if (!mvd_active && spectatee_status != -1 && STAT(HEALTH) <= 0 && autocvar_cl_deathscoreboard && !MUTATOR_CALLHOOK(DrawDeathScoreboard)
+	&& time - View_POVEntity().death_time >= autocvar_cl_deathscoreboard_delay
 	&& (!HUD_MinigameMenu_IsOpened() || !active_minigame))
 	{
 		if (GAMETYPE_FLAG(gametype, 1V1)) // display all info if 1v1 even if dead - only 2 players, lots of room
@@ -2383,7 +2393,7 @@ vector Scoreboard_Rankings_Draw(vector pos, string ranktitle, entity pl, vector 
 	vector text_ofs = vec2(0.5 * hud_fontsize.x, (1.25 - 1) * 0.5 * hud_fontsize.y); // center text vertically
 	string str = "";
 	int column = 0, j = 0;
-	string zoned_name_self = strzone(strdecolorize(entcs_GetName(player_localnum)));
+	string zoned_name_self = strzone(strdecolorize(entcs_GetName(View_SelfSlot())));
 	int start_item = rankings_start_column * rankings_rows;
 	for (i = start_item; i < start_item + rankings_cnt; ++i)
 	{
@@ -2829,7 +2839,7 @@ void Scoreboard_Draw(bool should_draw)
 			drawcolorcodedstring(pos, str, hud_fontsize, panel_fg_alpha, DRAWFLAG_NORMAL);
 			pos.y += 1.25 * hud_fontsize.y; // line height + line spacing
 		}
-		pos = Scoreboard_Rankings_Draw(pos, ranktitle, playerslots[player_localnum], panel_bg_color, bg_size);
+		pos = Scoreboard_Rankings_Draw(pos, ranktitle, playerslots[View_SelfSlot()], panel_bg_color, bg_size);
 	}
 	else
 		rankings_cnt = 0;

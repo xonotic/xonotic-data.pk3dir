@@ -1,0 +1,13 @@
+#pragma once
+
+#include "rootdialog.qh"
+CLASS(XonoticHUDDemoTimelineDialog, XonoticRootDialog)
+	METHOD(XonoticHUDDemoTimelineDialog, fill, void(entity));
+	ATTRIB(XonoticHUDDemoTimelineDialog, title, string, _("Demo Timeline Panel"));
+	ATTRIB(XonoticHUDDemoTimelineDialog, color, vector, SKINCOLOR_DIALOG_TEAMSELECT);
+	ATTRIB(XonoticHUDDemoTimelineDialog, intendedWidth, float, 0.4);
+	ATTRIB(XonoticHUDDemoTimelineDialog, rows, float, 15.5);
+	ATTRIB(XonoticHUDDemoTimelineDialog, columns, float, 4);
+	ATTRIB(XonoticHUDDemoTimelineDialog, name, string, "HUDdemotimeline");
+	ATTRIB(XonoticHUDDemoTimelineDialog, requiresConnection, bool, true);
+ENDCLASS(XonoticHUDDemoTimelineDialog)

@@ -1,0 +1,38 @@
+#pragma once
+
+// Timeline events a multiview demo carries (written by the server as they happen, see server/mvdemo.qc
+// MVDemo_EventsFlush): kills/deaths, joins, the match start and events the server defined, in server time.
+// Read back from the demo file itself (cl_demo_mvfile) a few thousand lines per frame, then cached
+// locally (data/mvdemo_cache/<matchid>.txt) so the seek restarts of the client VM do not rescan.
+int   mvd_ev_kbuf = -1; // kills: "<t> <attacker> <victim>" per line
+int   mvd_ev_jbuf = -1; // joins: "<t> <entnum>"
+int   mvd_ev_sbuf = -1; // match start times: "<when set> <start time>"
+int   mvd_ev_ebuf = -1; // server-defined events: "<t> <definition index> <entnum, 0 = nobody>"
+// definitions the demo carries (sv_mvdemo_event_<name> of the server)
+const int MVD_EVDEF_MAX = 64;
+string mvd_evd_name[MVD_EVDEF_MAX];
+string mvd_evd_label[MVD_EVDEF_MAX];
+vector mvd_evd_color[MVD_EVDEF_MAX];
+string mvd_evd_icon[MVD_EVDEF_MAX];    // HUD skin picture drawn instead of a colored line, "" = none
+bool   mvd_evd_has_icon[MVD_EVDEF_MAX]; // the picture exists here, see MVD_LegendUpdate
+bool   mvd_evd_all[MVD_EVDEF_MAX]; // shown whoever is watched, otherwise only for the player who did it
+int    mvd_evd_n;
+bool   mvd_evd_hidden[MVD_EVDEF_MAX]; // switched off in the legend, see MVD_LegendUpdate
+// marks to draw (rebuilt when the watched player or their occupancy of the slot changes): those of the
+// watched player and the server-defined ones for all
+const int MVD_MK_DEATH = -1;
+const int MVD_MK_KILL = -2;
+const int MVD_MK_START = -3; // only in the legend
+const int MVD_MK_MAX = 512;
+float mvd_mk_t[MVD_MK_MAX];
+int   mvd_mk_type[MVD_MK_MAX]; // MVD_MK_* or a definition index
+int   mvd_mk_ent[MVD_MK_MAX];  // who did a server-defined event, 0 = nobody
+int   mvd_mk_n;
+void  MVD_EventsMarks(int pov, float now); // fills mvd_mk_*
+/** start (x) and end (y) of the time the player now in slot entnum e is in it */
+vector MVD_EventsOccupancy(int e, float now);
+int   mvd_ev_state; // 0 none, 1 scanning the demo, 2 loaded
+
+void MVD_EventsStart(); // MVD_Activate
+void MVD_EventsStep();  // Multiview_Frame
+void MVD_EventsReset(); // MVD_Leave
