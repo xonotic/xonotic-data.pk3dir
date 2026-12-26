@@ -2,6 +2,7 @@
 
 #include <client/announcer.qh>
 #include <client/csqcmodel_hooks.qh>
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
 #include <client/hud/_mod.qh>
 #include <client/hud/panel/quickmenu.qh>
@@ -1103,6 +1104,8 @@ void HUD_Mouse(entity player)
 			QuickMenu_Mouse();
 		if (HUD_Radar_Clickable())
 			HUD_Radar_Mouse();
+		if (DemoTimeline_WantsCursor())
+			DemoTimeline_Mouse();
 	}
 
 	prevMouseClicked = mouseClicked;
@@ -1663,6 +1666,8 @@ void View_UpdateFov()
 void CSQC_UpdateView(entity this, float w, float h, bool notmenu)
 {
 	TC(int, w); TC(int, h);
+
+	DemoTimeline_Frame();
 
 	execute_next_frame();
 

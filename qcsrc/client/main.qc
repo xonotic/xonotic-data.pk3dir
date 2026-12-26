@@ -1,6 +1,7 @@
 #include "main.qh"
 
 #include <client/command/cl_cmd.qh>
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
 #include <client/hud/_mod.qh>
 #include <client/hud/panel/centerprint.qh>
@@ -113,6 +114,8 @@ void CSQC_Init(float apilevel, string enginename, float engineversion)
 	// XONRELEASE: default values for <= 0.8.6 can be removed after next release
 	registercvar("hud_panel_checkpoints_pos", "0.700000 0.190000");
 	registercvar("hud_panel_checkpoints_size", "0.250000 0.170000");
+	registercvar("hud_panel_demotimeline_pos", "0.220000 0.120000");
+	registercvar("hud_panel_demotimeline_size", "0.440000 0.095000");
 
 	gametype = NULL;
 
@@ -162,6 +165,8 @@ void CSQC_Init(float apilevel, string enginename, float engineversion)
 // CSQC_Shutdown : Called every time the CSQC code is shutdown (changing maps, quitting, etc)
 void Shutdown()
 {
+	DemoTimeline_Shutdown();
+
 	WarpZone_Shutdown();
 
 	delete(teams);
@@ -496,6 +501,9 @@ void Release_Common_Keys()
 float CSQC_InputEvent(int bInputType, float nPrimary, float nSecondary)
 {
 	TC(int, bInputType);
+	if (DemoTimeline_InputEvent(bInputType, nPrimary, nSecondary))
+		return true;
+
 	bool override = false;
 
 	override |= HUD_Scoreboard_InputEvent(bInputType, nPrimary, nSecondary);
