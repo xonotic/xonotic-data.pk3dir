@@ -3,13 +3,13 @@ id_ID "Indonesian" "Bahasa Indonesia" 30%
 de    "German" "Deutsch" 77%
 de_CH "German (Switzerland)" "Deutsch (Schweiz)" 77%
 en    "English" "English" 100%
-en_AU "English (Australia)" "English (Australia)" 99%
-en_GB "English (United Kingdom)" "English (United Kingdom)" 99%
+en_AU "English (Australia)" "English (Australia)" 100%
+en_GB "English (United Kingdom)" "English (United Kingdom)" 100%
 es    "Spanish" "Español" 72%
 fr    "French" "Français" 100%
-gl    "Galician" "Galego" 99%
+ga    "Irish" "Gaeilge" 23%
+gl    "Galician" "Galego" 100%
 hr    "Croatian" "Hrvatski" 99%
-ga    "Irish" "Irish" 23%
 it    "Italian" "Italiano" 99%
 la    "Latin" "Lingua Latina" 90%
 hu    "Hungarian" "Magyar" 34%
@@ -18,7 +18,7 @@ pl    "Polish" "Polski" 93%
 pt    "Portuguese" "Português" 75%
 pt_BR "Portuguese (Brazil)" "Português (Brasil)" 100%
 ro    "Romanian" "Romana" 53%
-fi    "Finnish" "Suomi" 94%
+fi    "Finnish" "Suomi" 95%
 sv    "Swedish" "Svenska" 96%
 tr    "Turkish" "Türkçe" 41%
 cs    "Czech" "Čeština" 23%

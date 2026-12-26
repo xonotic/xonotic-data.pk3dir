@@ -1510,6 +1510,13 @@ msgid ""
 "teams switch roles and the new attacking team wins only if they destroy the "
 "main object within the time the other team took to do it."
 msgstr ""
+"Hyökkäävän joukkueen on tuhottava kartalle sijoitetut kohteet, mikä avaa "
+"uusia ovia tai reittejä kohti uusia kohteita, kunnes pääkohde saavutetaan ja "
+"tuhotaan. Puolustavan joukkueen on puolustettava kohteita, ja se voittaa "
+"pelin, jos se onnistuu estämään hyökkäävää joukkuetta tuhoamasta pääkohdetta "
+"annetussa aikarajassa. Jos se epäonnistuu, pelataan toinen erä, jossa "
+"joukkueet vaihtavat rooleja, ja uusi hyökkäävä joukkue voittaa vain, jos se "
+"tuhoaa pääkohteen samassa ajassa kuin vastapuoli siihen käytti."
 
 #: qcsrc/common/gametypes/gametype/assault/assault.qc:12
 msgid ""
@@ -1552,6 +1559,11 @@ msgid ""
 "life per round. There are no pickups available on the map in %s, making the "
 "gameplay fast-paced and focused on combat."
 msgstr ""
+"%s on yleinen joukkuepohjainen kierrospohjainen pelimuoto, jossa pelaajat "
+"syntyvät peliin kaikki aseet saatavilla, täydellä terveydellä ja "
+"panssarilla, mutta heillä on vain yksi elämä kierrosta kohden. %s-kartalla "
+"ei ole saatavilla poimittavia esineitä, mikä tekee pelistä vauhdikkaan ja "
+"taisteluun keskittyvän."
 
 #: qcsrc/common/gametypes/gametype/clanarena/clanarena.qc:10
 msgid ""
@@ -1609,6 +1621,10 @@ msgid ""
 "captured if your own flag is also home in its base, so it's important to "
 "collect your flag after it's dropped."
 msgstr ""
+"%s on yleinen joukkuepohjainen pelimuoto, jossa tavoitteena on varastaa "
+"vihollisjoukkueen lippu ja tuoda se omalle vallattavaksi. Lippu vallataan "
+"vain, jos oma lippu on myös tukikohdassa, joten on tärkeää noutaa lippu "
+"heti, kun se on pudotettu."
 
 #: qcsrc/common/gametypes/gametype/ctf/ctf.qc:10
 msgid ""
@@ -1626,6 +1642,11 @@ msgid ""
 "\"stalemate\" will initiate and all flag carriers (\"fc\"s) will be exposed "
 "on the radar and with waypoints."
 msgstr ""
+"Jos lippu putoaa tyhjyyteen tai surmanloukkuun, se palautuu välittömästi "
+"tukikohtaansa tai pysyy muussa tapauksessa hetken paikallaan ennen kuin "
+"palaa automaattisesti takaisin. Jos kaikki liput ovat hallussa, jonkin ajan "
+"kuluttua syntyy ”pattitilanne”, jolloin kaikki lipunkantajat (”lk:t”) "
+"näkyvät tutkassa reittipisteineen."
 
 #: qcsrc/common/gametypes/gametype/ctf/ctf.qc:13
 #, c-format
@@ -1678,6 +1699,8 @@ msgid ""
 "%s is similar to %s, except you don't run in laps, and instead run from the "
 "start line to the finish line then start over again."
 msgstr ""
+"%s on samanlainen kuin %s, paitsi että siinä ei juosta kierroksia, vaan "
+"lähtöviivalta maaliin ja aloitetaan sitten alusta."
 
 #: qcsrc/common/gametypes/gametype/cts/cts.qc:13
 msgid ""
@@ -1686,6 +1709,9 @@ msgid ""
 "heaps of community-made maps available. Also, it only requires one player to "
 "play."
 msgstr ""
+"Vaikka tämä pelimuoto eroaa melko paljon muista, sitä pelataan varsin usein, "
+"sillä se on loistava tapa hioa liikkumistaitoja ja tarjolla on valtavasti "
+"yhteisön luomia karttoja. Lisäksi peliin tarvitaan vain yksi pelaaja."
 
 #: qcsrc/common/gametypes/gametype/cts/cts.qh:11
 msgid "Complete the Stage"
@@ -1919,6 +1945,9 @@ msgid ""
 "anyone is able to pick it up. If nobody picks it up after some time it will "
 "get bored and teleport itself elsewhere."
 msgstr ""
+"Kun pallonkantaja lahdataan, pallo putoaa maahan ja kuka tahansa voi poimia "
+"sen. Jos kukaan ei poimi sitä jonkin ajan kuluttua, se kyllästyy ja "
+"kaukosiirtyy muualle."
 
 #: qcsrc/common/gametypes/gametype/keepaway/keepaway.qc:15
 #, c-format
@@ -1926,6 +1955,8 @@ msgid ""
 "%s rewards good fragging but also good movement, since the better you can "
 "evade attacks, the longer you can keep the ball."
 msgstr ""
+"%s palkitsee hyvistä lahtaamisista, mutta myös liikkumisesta, koska mitä "
+"paremmin vältät hyökkäyksiä, sitä pitempään saat pidettyä palloa."
 
 #: qcsrc/common/gametypes/gametype/keepaway/keepaway.qh:11
 msgid "Hold the ball to get points for kills"
@@ -2223,6 +2254,9 @@ msgid ""
 "opposite team, it can be tricky for survivors to figure out their fellow "
 "teammates."
 msgstr ""
+"Koska molempien joukkueiden tavoitteena on pohjimmiltaan eliminoida kaikki "
+"vastapuolen jäsenet, selviytyjien voi olla vaikea tunnistaa omia "
+"joukkuetovereitaan."
 
 #: qcsrc/common/gametypes/gametype/survival/survival.qc:14
 msgid ""
@@ -3792,6 +3826,9 @@ msgid ""
 "players. If other nade types are destroyed before they detonate, they "
 "instead explode similarly to this, without doing their special effects."
 msgstr ""
+"(normaali) %s räjähtää lyhyen viiveen jälkeen vahingoittaen läheisiä "
+"pelaajia. Jos muut naattityypit tuhotaan ennen niiden räjähtämistään, ne "
+"räjähtävät samalla tavalla kuin tämä tekemättä erikoisvaikutuksiaan."
 
 #: qcsrc/common/mutators/mutator/nades/nade/normal.qc:28
 #, c-format
@@ -3959,6 +3996,8 @@ msgid ""
 "Since these weapons can't spawn in %s and %s, the %s mutator can't be "
 "enabled concurrently."
 msgstr ""
+"Koska %s ja %s eivät saa näitä aseita, muovaaja %s ei ole otettavissa "
+"käyttöön samaan aikaan."
 
 #: qcsrc/common/mutators/mutator/new_toys/new_toys.qc:31
 #, c-format
@@ -4111,6 +4150,9 @@ msgid ""
 "amount of it in %s. It has a limited magazine size, so needs reloading after "
 "several shots."
 msgstr ""
+"Ensisijainen tulitus kuluttaa %s ammusta, vaikka synnyt loputtomalla "
+"määrällä pelissä %s. Sillä on rajallinen lipaskoko, joten sitä pitää ladata "
+"muutaman laukauksen jälkeen."
 
 #: qcsrc/common/mutators/mutator/overkill/okhmg.qc:178
 #: qcsrc/common/mutators/mutator/overkill/okmachinegun.qc:172
@@ -4184,6 +4226,8 @@ msgid ""
 "The primary fire consumes %s ammo, although you spawn with an infinite "
 "amount of it in %s."
 msgstr ""
+"Ensisijainen tulitus kuluttaa %s ammusta, vaikka synnyt loputtomalla "
+"määrällä pelissä %s."
 
 #: qcsrc/common/mutators/mutator/overkill/okrpc.qc:259
 #, c-format
@@ -4380,6 +4424,8 @@ msgid ""
 "allow you to easily dominate a map, so it's often highly contested when it "
 "spawns in."
 msgstr ""
+"%s on yksi etsityimmistä esineistä kartalla, koska sen kyvyllä voi helposti "
+"hallita karttaa, joten siitä yleensä kilpaillaan kovasti, kun se luodaan."
 
 #: qcsrc/common/mutators/mutator/powerups/powerup/strength.qh:47
 #: qcsrc/common/mutators/mutator/powerups/powerup/strength.qh:50
@@ -8562,6 +8608,10 @@ msgid ""
 "it explodes on impact. If the primary fire is held, the rocket can be guided "
 "by the user's aim, allowing steering it towards enemies."
 msgstr ""
+"%s laukoo kauko-ohjattavan raketin, joka tekee huomattavaa vahinkoa "
+"räjähtäessään osumasta. Jos ensisijaista tulitusta pitää pohjassa, rakettia "
+"voi ohjata käyttäjän tähtäyksellä, mikä mahdollistaa ohjaamisen vihollista "
+"kohti."
 
 #: qcsrc/common/weapons/weapon/devastator.qc:534
 msgid ""
@@ -8710,6 +8760,9 @@ msgid ""
 "before turning a corner, so you can surprise any enemies around the corner "
 "with a bunch of rockets to the face."
 msgstr ""
+"%s toimii parhaiten lähi- tai keskietäisyydeltä, koska sillä on vaikea osua "
+"kaukaa. Yleinen käyttötapa on ladata toissijainen tulitus täyteen ennen kuin "
+"yllättää kulman takana olevia vihollisia joukolla raketteja päin naamaa."
 
 #: qcsrc/common/weapons/weapon/hagar.qh:41
 msgid "Hagar"
@@ -8721,6 +8774,8 @@ msgid ""
 "The %s (or HLAC for short) fires lasers in quick succession. The projectiles "
 "it fires are similar to those of the %s."
 msgstr ""
+"%s (tai lyhyesti HLAC) ampuu lasereita nopeasti peräkkäin. Se ampuu ammuksia "
+"samaan tapaan kuin %s."
 
 #: qcsrc/common/weapons/weapon/hlac.qc:250
 msgid ""
@@ -8756,6 +8811,10 @@ msgid ""
 "fire every now and then is important to restore accuracy. Also, the %s has "
 "less spread when used while crouching."
 msgstr ""
+"%s on siitä omalaatuinen, että mitä pitempään ensisijaista tulitusta pitää "
+"pohjassa, sitä enemmän laserit alkavat hajaantua. Eli on tärkeää päästää "
+"ensisijaisesta tulituksesta irti silloin tällöin, jotta tarkkuus palautuu. "
+"Lisäksi hajonta on pienempi, kun %s on käytössä kyyristyessä."
 
 #: qcsrc/common/weapons/weapon/hlac.qh:35
 msgid "Heavy Laser Assault Cannon"
@@ -8802,6 +8861,8 @@ msgid ""
 "It isn't available very often on maps, unless the %s mutator is active, in "
 "which all players have it on their offhand, used with %s."
 msgstr ""
+"Ei ole kovin usein saatavilla kartoilla, paitsi jos %s-muovaaja on "
+"aktiivinen, jolloin kaikki pelaajat saavat sen toiseen käteensä, %s mukana."
 
 #: qcsrc/common/weapons/weapon/hook.qh:36
 msgid "Grappling Hook"
@@ -8985,6 +9046,8 @@ msgid ""
 "manually with the %s. Also, it needs to be reloaded after its magazine is "
 "emptied."
 msgstr ""
+"Toisin kuin %s, toissijainen tulitus ei zoomaa, joten %s on käytettävissä "
+"manuaalisesti, %s mukana. Se myös pitää ladata, kun lipas on tyhjä."
 
 #: qcsrc/common/weapons/weapon/rifle.qc:253
 msgid "zoom"
@@ -10630,7 +10693,7 @@ msgstr "Näytä vain omistuksessa olevat aseet"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:59
 msgid "Show label:"
-msgstr ""
+msgstr "Näytä merkki:"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_weapons.qc:60
 msgid "Number"
@@ -11431,7 +11494,7 @@ msgstr "Tilastot:"
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_termsofservice.qc:36
 #: qcsrc/menu/xonotic/dialog_termsofservice.qc:40
 msgid "Error reading terms of service"
-msgstr ""
+msgstr "Virhe luettaessa käyttöehtoja"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:21
@@ -13483,6 +13546,8 @@ msgid ""
 "While connected language changes will be applied only to the menu, full "
 "language changes will take effect starting from the next game"
 msgstr ""
+"Osittaiset kielimuutokset otetaan käyttöön vain valikossa, mutta täydelliset "
+"kielimuutokset astuvat voimaan seuraavasta pelistä lähtien"
 
 #: qcsrc/menu/xonotic/dialog_settings_user_languagewarning.qc:18
 msgid "Disconnect now"
@@ -13737,7 +13802,7 @@ msgstr ""
 
 #: qcsrc/menu/xonotic/guide/pages.qc:57
 msgid "Tracking is completely opt-in, and no login is required."
-msgstr ""
+msgstr "Seuranta on täysin vapaaehtoista, eikä siihen vaadita kirjautumista."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:58
 #, c-format
@@ -13807,6 +13872,8 @@ msgid ""
 "Therefore, keeping %s held while moving quickly is one of the most essential "
 "movement strategies, used by all experienced players."
 msgstr ""
+"Siten pitämällä %s pohjassa nopeasti liikkuessa on yksi tärkeimmistä "
+"liikkumisstrategioista, jota käyttävät kaikki kokeneet pelaajat."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:85
 msgid ""
@@ -13998,6 +14065,9 @@ msgid ""
 "just before the ramp and keep %s pressed so you jump again once you hit the "
 "ramp."
 msgstr ""
+"Tehdäksesi ramppihypyn lähesty kaltevaa pintaa (\"ramppia\"), hyppää juuri "
+"ennen ramppia ja pidä %s painettuna, jotta hyppäät uudestaan osuttuasi "
+"ramppiin."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:156
 msgid ""
@@ -14005,6 +14075,9 @@ msgid ""
 "the stronger the upwards boost. As always, you can gain speed before the "
 "ramp by bunny hopping."
 msgstr ""
+"Mitä suurempi vauhti osuessa ramppiin (oikeassa kulmassa), sitä voimakkaampi "
+"ponnahdus ylöspäin. Kuten aina, pupuhyppelyllä voi kerätä lisää vauhtia "
+"ennen ramppia."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:158
 msgid ""
@@ -14076,6 +14149,8 @@ msgid ""
 "%s (\"Xonotic Pro-Mode\") is a set of gameplay settings often used for "
 "competitive play, particularly in %s."
 msgstr ""
+"%s (\"Xonotic Pro-Mode\") on joukko peliasetuksia, joita usein käytetään "
+"kilpapelaamisessa, erityisesti %s."
 
 #: qcsrc/menu/xonotic/guide/pages.qc:187
 #, c-format

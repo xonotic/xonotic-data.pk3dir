@@ -673,7 +673,7 @@ msgstr "temps balle"
 
 #: qcsrc/client/hud/panel/scoreboard.qc:138
 msgid "Total amount of time holding the ball in Keepaway"
-msgstr "Temps total de possession de balle en mode Gardez-la-Balle"
+msgstr "Temps total de possession de balle en Gardez-la-Balle"
 
 #: qcsrc/client/hud/panel/scoreboard.qc:139
 msgid "How often a flag (CTF) or a key (Key Hunt) was captured"
@@ -10730,7 +10730,7 @@ msgstr "Activer même en caméra libre"
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:20
 #: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:38
 msgid "Enable only in Race/CTS"
-msgstr "Activer en mode Course/CTS seulement"
+msgstr "Activer en Course/CTS uniquement"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_physics.qc:26
 msgid "Flip speed/acceleration positions"
@@ -15151,7 +15151,7 @@ msgstr "Carte"
 
 #: qcsrc/menu/xonotic/serverlist.qc:756
 msgid "Type"
-msgstr "Mode"
+msgstr "Type"
 
 #: qcsrc/menu/xonotic/serverlist.qc:1068
 #, c-format

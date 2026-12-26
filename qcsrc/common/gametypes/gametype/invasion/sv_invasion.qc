@@ -31,7 +31,8 @@ const int INV_SPAWNPOINT_SWIMMING = BIT(1); // spawn point will only ever allow 
 void Invasion_count_alive_players()
 {
 	total_players = 0;
-	Team_SetNumberOfAlivePlayers(Team_GetTeamFromIndex(1), 0);
+	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
+		Team_GetTeamFromIndex(i).m_num_players_alive = 0;
 	FOREACH_CLIENT(IS_PLAYER(it) && Entity_HasValidTeam(it),
 	{
 		++total_players;
@@ -39,14 +40,11 @@ void Invasion_count_alive_players()
 		{
 			continue;
 		}
-		entity team_ = Entity_GetTeam(it);
-		int num_alive = Team_GetNumberOfAlivePlayers(team_);
-		++num_alive;
-		Team_SetNumberOfAlivePlayers(team_, num_alive);
+		++Entity_GetTeam(it).m_num_players_alive;
 	});
 	FOREACH_CLIENT(IS_REAL_CLIENT(it),
 	{
-		STAT(REDALIVE, it) = Team_GetNumberOfAlivePlayers(Team_GetTeamFromIndex(1));
+		STAT(REDALIVE, it) = Team_GetTeamFromIndex(1).m_num_players_alive;
 	});
 }
 
@@ -215,7 +213,9 @@ bool Invasion_CheckWinner()
 		return 1;
 	}
 
-	if(Team_GetNumberOfAlivePlayers(Team_GetTeamFromIndex(1)) == 0)
+	int winner_team = NUM_TEAM_1; // only one team in Invasion
+
+	if(Team_GetTeam(winner_team).m_num_players_alive == 0)
 	{
 		Send_Notification(NOTIF_ALL, NULL, MSG_INFO, INFO_ROUND_OVER);
 
@@ -251,8 +251,6 @@ bool Invasion_CheckWinner()
 	if(inv_numkilled < inv_maxspawned)
 		return 0;
 
-	int winner_team = NUM_TEAM_1;
-
 	Send_Notification(NOTIF_ALL, NULL, MSG_CENTER, CENTER_SURVIVAL_SURVIVOR_WIN);
 	Send_Notification(NOTIF_ALL, NULL, MSG_INFO, INFO_SURVIVAL_SURVIVOR_WIN);
 	TeamScore_AddToTeam(winner_team, ST_INV_ROUNDS, +1);
@@ -286,8 +284,7 @@ bool Invasion_CheckPlayers()
 		return false;
 	for (int i = 1; i <= AVAILABLE_TEAMS; ++i)
 	{
-		if ((teamplay_bitmask & Team_IndexToBit(i)) &&
-			(Team_GetNumberOfAlivePlayers(Team_GetTeamFromIndex(i)) == 0))
+		if ((teamplay_bitmask & Team_IndexToBit(i)) && Team_GetTeamFromIndex(i).m_num_players_alive == 0)
 		{
 			missing_teams_mask |= Team_IndexToBit(i);
 		}
