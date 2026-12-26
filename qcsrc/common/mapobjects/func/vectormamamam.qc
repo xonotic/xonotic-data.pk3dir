@@ -1,4 +1,5 @@
 #include "vectormamamam.qh"
+#include <common/mvdemo.qh>
 #ifdef SVQC
 // reusing some fields havocbots declared
 .entity wp00, wp01, wp02, wp03;
@@ -122,7 +123,7 @@ void func_vectormamamam_setactive(entity this, int astate)
 
 void func_vectormamamam_init_for_player(entity this, entity player)
 {
-	if (this.noise && this.noise != "" && this.active == ACTIVE_ACTIVE && IS_REAL_CLIENT(player))
+	if (this.noise && this.noise != "" && this.active == ACTIVE_ACTIVE && (IS_REAL_CLIENT(player) || IS_RECORDER(player)))
 	{
 		msg_entity = player;
 		soundto(MSG_ONE, this, CH_TRIGGER_SINGLE, this.noise, VOL_BASE, ATTEN_IDLE, 0);

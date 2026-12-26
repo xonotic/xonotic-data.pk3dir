@@ -16,6 +16,7 @@
 #include <server/ipban.qc>
 #include <server/main.qc>
 #include <server/matrix.qc>
+#include <server/mvdemo.qc>
 #include <server/player.qc>
 #include <server/portals.qc>
 #include <server/race.qc>

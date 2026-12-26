@@ -1,4 +1,5 @@
 #include "items.qh"
+#include <common/mvdemo.qh>
 
 #include <common/checkextension.qh>
 #include <common/constants.qh>
@@ -22,6 +23,7 @@
 #include <server/command/vote.qh>
 #include <server/damage.qh>
 #include <server/mutators/_mod.qh>
+#include <server/mvdemo.qh>
 #include <server/teamplay.qh>
 #include <server/weapons/common.qh>
 #include <server/weapons/selection.qh>
@@ -517,6 +519,12 @@ void Item_NotifyWeapon(entity player, entity wep)
 		WriteHeader(MSG_ONE, TE_CSQC_WEAPONPICKUP);
 		WriteRegistered(Weapons, MSG_ONE, wep);
 	});
+	// bots: only into the bot's slot of a multiview demo (weapon pickup HUD)
+	if (IS_BOT_CLIENT(player))
+		MVDEMO_PRIVONLY(player, {
+			WriteHeader(MSG_ONE, TE_CSQC_WEAPONPICKUP);
+			WriteRegistered(Weapons, MSG_ONE, wep);
+		});
 }
 
 bool Item_GiveTo(entity item, entity player)

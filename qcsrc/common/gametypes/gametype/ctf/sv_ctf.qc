@@ -1,4 +1,5 @@
 #include "sv_ctf.qh"
+#include <common/mvdemo.qh>
 
 #include <common/checkextension.qh>
 #include <common/effects/all.qh>
@@ -153,6 +154,7 @@ bool ctf_Immediate_Return_Allowed(entity flag, entity toucher)
 
 bool ctf_Return_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client)) { return WaypointSprite_RecorderCustomize(this); } // per-player visibility masks
 	// only to the carrier
 	return boolean(client == this.owner);
 }
@@ -320,6 +322,7 @@ void ctf_CaptureShield_Update(entity player, bool wanted_status)
 
 bool ctf_CaptureShield_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client)) { return false; } // per player, cannot carry its viewer
 	if(!client.ctf_captureshielded) { return false; }
 	if(CTF_SAMETEAM(this, client)) { return false; }
 
@@ -886,6 +889,7 @@ void ctf_CheckFlagReturn(entity flag, int returntype)
 
 bool ctf_Stalemate_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client)) { return WaypointSprite_RecorderCustomize(this); } // per-player visibility masks
 	// make spectators see what the player would see
 	entity e = WaypointSprite_getviewentity(client);
 	entity wp_owner = this.owner;
@@ -1306,6 +1310,7 @@ void ctf_Reset(entity this)
 
 bool ctf_FlagBase_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client)) { return WaypointSprite_RecorderCustomize(this); } // per-player visibility masks
 	entity e = WaypointSprite_getviewentity(client);
 	entity wp_owner = this.owner;
 	entity flag = e.flagcarried;

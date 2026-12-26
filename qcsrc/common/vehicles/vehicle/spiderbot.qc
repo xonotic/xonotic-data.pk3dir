@@ -1,4 +1,5 @@
 #include "spiderbot.qh"
+#include <common/mvdemo.qh>
 
 #ifdef SVQC
 	#include <common/gametypes/gametype/ctf/sv_ctf.qh>
@@ -475,6 +476,7 @@ void spiderbot_blowup(entity this)
 	this.solid = SOLID_NOT;
 	this.tur_head.effects &= ~EF_FLAME;
 	this.vehicle_hudmodel.viewmodelforclient = this;
+	MVDEMO_HIDE_FROM_RECORDER(this.vehicle_hudmodel); // vehicle HUD model
 }
 
 bool spiderbot_impulse(entity this, int _imp)
