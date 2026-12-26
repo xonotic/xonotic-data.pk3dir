@@ -2,6 +2,9 @@
 
 #include <common/gametypes/gametype/deathmatch/deathmatch.qh>
 #include <common/mapinfo.qh>
+#ifdef CSQC
+	#include "cl_tdm.qh"
+#endif
 
 CLASS(TeamDeathmatch, Gametype)
 	INIT(TeamDeathmatch)
@@ -48,6 +51,9 @@ CLASS(TeamDeathmatch, Gametype)
 		TC(Gametype, this);
 		returns(menu, _("Point limit:"),     5,  100,  5, "g_tdm_point_limit",         "g_tdm_teams_override",         _("The number of points required to conclude the match"));
 	}
+#ifdef CSQC
+	ATTRIB(TeamDeathmatch, m_modicons, void(vector myPos, vector mySize, bool should_draw), HUD_Mod_TDM);
+#endif
 	ATTRIB(TeamDeathmatch, m_legacydefaults, string, "50 20 2 0");
 ENDCLASS(TeamDeathmatch)
 REGISTER_GAMETYPE(TEAM_DEATHMATCH, NEW(TeamDeathmatch));

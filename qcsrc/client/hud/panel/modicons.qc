@@ -52,6 +52,44 @@ void HUD_Mod_TableWithAR_Draw(vector myPos, vector mySize, int items, float aspe
 	}
 }
 
+float teamscores_primary_cache[NUM_TEAMS]; ///< Cache of tm.(teamscores(tm_primary)) for each team
+float teamscores_primary_change_time[NUM_TEAMS]; ///< Time when teamscores_primary_cache[...] last changed
+void HUD_Mod_TeamScores_UpdateCache()
+{
+	entity tm;
+	float new_score;
+	for (int i = 0; i < NUM_TEAMS; ++i)
+	{
+		tm = GetTeam(Team_IndexToTeam(i + 1), false);
+		new_score = tm.(teamscores(ts_primary));
+		if (teamscores_primary_cache[i] != new_score)
+		{
+			teamscores_primary_cache[i] = new_score;
+			teamscores_primary_change_time[i] = time;
+		}
+	}
+}
+
+/// General team scores draw func. Used by TDM & TMayhem modicons HUD
+void HUD_Mod_TeamScores_DrawItem(vector itemPos, vector itemSize, float aspect_ratio, int i)
+{
+	entity tm = GetTeam(Team_IndexToTeam(i + 1), false);
+	string stat = mod_placeholder ? itos((13 * (i + 1)) % 16) : ftos(tm.(teamscores(ts_primary)));
+	vector color = Team_ColorRGB(tm.team);
+
+	// draw text
+	float f;
+	if (autocvar_hud_panel_modicons_animations)
+	{
+		f = bound(0, (time - teamscores_primary_change_time[i]) * 2, 1);
+		if (f < 1)
+			drawstring_aspect_expanding(itemPos, stat, itemSize, color, panel_fg_alpha, DRAWFLAG_NORMAL, f);
+	}
+	else
+		f = 1;
+	drawstring_aspect(itemPos, stat, itemSize, color, panel_fg_alpha * f, DRAWFLAG_NORMAL);
+}
+
 /// General eliminated player draw func. Used by CA & FT modicons HUD
 void HUD_Mod_EliminatedPlayers_DrawItem(vector itemPos, vector itemSize, float aspect_ratio, int i)
 {

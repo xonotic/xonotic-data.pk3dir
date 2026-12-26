@@ -11,6 +11,8 @@ bool mod_placeholder; ///< create a placeholder for modicons while configuring H
 
 void HUD_Mod_TableWithAR_Draw(vector myPos, vector mySize, int items, float aspect_ratio, void(vector, vector, float, int) drawFunc);
 
+void HUD_Mod_TeamScores_DrawItem(vector itemPos, vector itemSize, float aspect_ratio, int i);
 void HUD_Mod_EliminatedPlayers_DrawItem(vector itemPos, vector itemSize, float aspect_ratio, int i);
 
+void HUD_Mod_TeamScores_UpdateCache();
 float HUD_Mod_SmoothlyUpdateCachedValue(float cache_value, float real_value, float epsilon);
