@@ -144,7 +144,6 @@ void HUD_Weapons(bool should_draw)
 	// declarations
 	WepSet weapons_stat = WepSet_GetFromStat();
 	entity panel_switchweapon = NULL;
-	vector center = '0 0 0';
 
 	float when     = max(1, autocvar_hud_panel_weapons_complainbubble_time);
 	float fadetime = max(0, autocvar_hud_panel_weapons_complainbubble_fadetime);
@@ -306,21 +305,21 @@ void HUD_Weapons(bool should_draw)
 	else
 		weapon_count = REGISTRY_COUNT(Weapons) - 1; // unused value
 
-
-	Weapons_Fade(center);
-	Weapons_Draw(panel_switchweapon, weapons_stat, center, weapon_size, aspect, when, fadetime, rows, columns, vertical_order);
+	Weapons_Draw(panel_switchweapon, weapons_stat, weapon_size, aspect, when, fadetime, rows, columns, vertical_order);
 }
 
 
-// animation for fading in/out the panel respectively when not in use
-void Weapons_Fade(vector center)
+/// \brief Fades the panel in/out (alpha and/or position)
+/// \return true if the panel has gone offscreen, false otherwise
+bool Weapons_Fade()
 {
+	bool offscreen = false;
 	if (autocvar__hud_configure)
-		return;
+		return offscreen;
 
 	float timeout = autocvar_hud_panel_weapons_timeout;
-	float timein_effect_length  = autocvar_hud_panel_weapons_timeout_speed_in; //? 0.375 : 0);
-	float timeout_effect_length = autocvar_hud_panel_weapons_timeout_speed_out; //? 0.75 : 0);
+	float timein_effect_length  = autocvar_hud_panel_weapons_timeout_speed_in;
+	float timeout_effect_length = autocvar_hud_panel_weapons_timeout_speed_out;
 
 	if (timeout && time >= weapontime + timeout) // apply timeout effect if needed
 	{
@@ -343,8 +342,7 @@ void Weapons_Fade(vector center)
 		||  autocvar_hud_panel_weapons_timeout_effect == 3)
 		{
 			f *= f; // for a cooler movement
-			center.x = panel_pos.x + panel_size.x / 2;
-			center.y = panel_pos.y + panel_size.y / 2;
+			vector center = panel_pos + panel_size * 0.5;
 			float screen_ar = vid_conwidth / vid_conheight;
 			if (center.x / center.y < screen_ar) // bottom left
 			{
@@ -361,7 +359,7 @@ void Weapons_Fade(vector center)
 					panel_pos.y -= f * (panel_pos.y + panel_size.y);
 			}
 			if (f == 1)
-				center.x = -1; // mark the panel as off screen
+				offscreen = true;
 		}
 		weaponprevtime = time - (1 - f) * timein_effect_length;
 	}
@@ -387,8 +385,7 @@ void Weapons_Fade(vector center)
 		{
 			f *= f; // for a cooler movement
 			f = 1 - f;
-			center.x = panel_pos.x + panel_size.x / 2;
-			center.y = panel_pos.y + panel_size.y / 2;
+			vector center = panel_pos + panel_size * 0.5;
 			float screen_ar = vid_conwidth / vid_conheight;
 			if (center.x / center.y < screen_ar) // bottom left
 			{
@@ -406,14 +403,21 @@ void Weapons_Fade(vector center)
 			}
 		}
 	}
+	return offscreen;
 }
 
 void Weapons_Draw(
 	entity panel_switchweapon, WepSet weapons_stat,
-	vector center, vector weapon_size, float aspect,
-	float when, float fadetime,
+	vector weapon_size, float aspect, float when, float fadetime,
 	int rows, int columns, bool vertical_order)
 {
+	bool offscreen = Weapons_Fade();
+
+	static vector weapon_ofs_current = '0 0 0';
+	static vector weapon_pos_current = '-1 0 0';
+	if (weapon_pos_current.x == -1)
+		weapon_pos_current = panel_pos;
+
 	// draw the background, then change the virtual size of it to better fit other items inside
 	if (autocvar_hud_panel_weapons_dynamichud)
 		HUD_Scale_Enable();
@@ -421,8 +425,9 @@ void Weapons_Draw(
 		HUD_Scale_Disable();
 	HUD_Panel_DrawBg();
 
-	if (center.x == -1)
-		return; // panel has gone off screen
+	// after bg because the border may remain visible
+	if (offscreen)
+		return;
 
 	vector color;
 	vector barsize = '0 0 0', baroffset = '0 0 0';
@@ -473,17 +478,16 @@ void Weapons_Draw(
 	vector label_size = '1 1 0' * min(weapon_size.x, weapon_size.y) * bound(0, autocvar_hud_panel_weapons_label_scale, 1);
 	vector noncurrent_size = weapon_size * bound(0.01, autocvar_hud_panel_weapons_noncurrent_scale, 1);
 	float noncurrent_alpha = panel_fg_alpha * bound(0, autocvar_hud_panel_weapons_noncurrent_alpha, 1);
-	static vector weapon_pos_current = '-1 0 0';
-	if (weapon_pos_current.x == -1)
-		weapon_pos_current = panel_pos;
 
 	float switch_speed = (autocvar_hud_panel_weapons_selection_speed <= 0 || autocvar__hud_configure)
 		? 999
 		: frametime * autocvar_hud_panel_weapons_selection_speed;
 	vector radius_size = weapon_size * (autocvar_hud_panel_weapons_selection_radius + 1);
 
-	// draw background behind currently selected weapon
-	// do it earlier to make sure bg is drawn behind every weapon icons while it's moving
+	// draw bg of the current weapon before any weapon icon to make sure it's always behind while switching weapon
+	// NOTE: it lags 1 frame behind because it gets drawn in the position calculated in the previous frame
+	// but it's unnoticeable with fps >= 60. Fixing it would require duplicating the main for loop just to calculate
+	// weapon_pos_current so I didn't (terencehill)
 	if (panel_switchweapon)
 		drawpic_aspect_skin(weapon_pos_current, "weapon_current_bg", weapon_size, '1 1 1', panel_fg_alpha, DRAWFLAG_NORMAL);
 
@@ -521,20 +525,20 @@ void Weapons_Draw(
 		}
 
 		// figure out the drawing position of weapon
-		vector weapon_pos = panel_pos + vec2(column * weapon_size.x, row * weapon_size.y);
-
-		// update position of the currently selected weapon
+		vector weapon_ofs = vec2(column * weapon_size.x, row * weapon_size.y);
 		if (it == panel_switchweapon)
 		{
-			if (weapon_pos_current.y > weapon_pos.y)
-				weapon_pos_current.y = max(weapon_pos.y, weapon_pos_current.y - switch_speed * (weapon_pos_current.y - weapon_pos.y));
-			else if (weapon_pos_current.y < weapon_pos.y)
-				weapon_pos_current.y = min(weapon_pos.y, weapon_pos_current.y + switch_speed * (weapon_pos.y - weapon_pos_current.y));
-			if (weapon_pos_current.x > weapon_pos.x)
-				weapon_pos_current.x = max(weapon_pos.x, weapon_pos_current.x - switch_speed * (weapon_pos_current.x - weapon_pos.x));
-			else if (weapon_pos_current.x < weapon_pos.x)
-				weapon_pos_current.x = min(weapon_pos.x, weapon_pos_current.x + switch_speed * (weapon_pos.x - weapon_pos_current.x));
+			if (weapon_ofs_current.y > weapon_ofs.y)
+				weapon_ofs_current.y = max(weapon_ofs.y, weapon_ofs_current.y - switch_speed * (weapon_ofs_current.y - weapon_ofs.y));
+			else if (weapon_ofs_current.y < weapon_ofs.y)
+				weapon_ofs_current.y = min(weapon_ofs.y, weapon_ofs_current.y + switch_speed * (weapon_ofs.y - weapon_ofs_current.y));
+			if (weapon_ofs_current.x > weapon_ofs.x)
+				weapon_ofs_current.x = max(weapon_ofs.x, weapon_ofs_current.x - switch_speed * (weapon_ofs_current.x - weapon_ofs.x));
+			else if (weapon_ofs_current.x < weapon_ofs.x)
+				weapon_ofs_current.x = min(weapon_ofs.x, weapon_ofs_current.x + switch_speed * (weapon_ofs.x - weapon_ofs_current.x));
+			weapon_pos_current = panel_pos + weapon_ofs_current;
 		}
+		vector weapon_pos = panel_pos + weapon_ofs;
 
 		// draw the weapon accuracy
 		if (autocvar_hud_panel_weapons_accuracy)
