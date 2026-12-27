@@ -25,9 +25,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 07:22+0100\n"
+"POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: Jaakko Muilu, 2025-2026\n"
+"Last-Translator: Oftox, 2023\n"
 "Language-Team: Finnish (http://app.transifex.com/team-xonotic/xonotic/"
 "language/fi/)\n"
 "Language: fi\n"
@@ -182,15 +182,13 @@ msgid "^1Press ^3%s^1 to join"
 msgstr "^1Liity painamalla ^3%s^1"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
-#: qcsrc/client/hud/panel/scoreboard.qc:2869 qcsrc/client/main.qc:1391
-#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
-#: qcsrc/common/notifications/all.qh:453
-#: qcsrc/common/vehicles/vehicle/racer.qc:649
-#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
-#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
-#: qcsrc/menu/xonotic/mutatortab.qc:374
-msgid "jump"
-msgstr "hyppää"
+msgid "join"
+msgstr ""
+
+#: qcsrc/client/hud/panel/infomessages.qc:141
+#: qcsrc/client/hud/panel/infomessages.qc:226
+msgid "team selection"
+msgstr "joukkuevalinta"
 
 #: qcsrc/client/hud/panel/infomessages.qc:147
 #, c-format
@@ -261,11 +259,6 @@ msgstr "Joukkueet ovat epätasaiset!"
 #, c-format
 msgid "UNBALTEAMS^%s Press ^3%s%s to adjust"
 msgstr "UNBALTEAMS^%s Paina ^3%s%s säätääksesi"
-
-#: qcsrc/client/hud/panel/infomessages.qc:226
-#: qcsrc/menu/xonotic/keybinder.qc:160
-msgid "team selection"
-msgstr "joukkuevalinta"
 
 #: qcsrc/client/hud/panel/infomessages.qc:239
 msgid "^1Spectating this player:"
@@ -1183,45 +1176,55 @@ msgstr "^7Liity valittuun joukkueeseen painamalla ^3%s^7"
 msgid "^7Press ^3%s^7 to auto-select a team and join"
 msgstr "^7Valitse joukkue automaattisesti ja liity painamalla ^3%s^7"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2615
+#: qcsrc/client/hud/panel/scoreboard.qc:2623
 #, c-format
 msgid "^7Press ^3%s ^7to select a specific team"
 msgstr "^7Valitse määrätty joukkue painamalla ^3%s ^7"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2653
+#: qcsrc/client/hud/panel/scoreboard.qc:2661
 #, c-format
 msgid "^5%d^7/^5%d ^7players"
 msgstr "^5%d^7/^5%d ^7pelaajaa"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2657 qcsrc/client/main.qc:1421
+#: qcsrc/client/hud/panel/scoreboard.qc:2665 qcsrc/client/main.qc:1421
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfotab.qc:42
 msgid "Map:"
 msgstr "Kartta:"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2824
+#: qcsrc/client/hud/panel/scoreboard.qc:2832
 #, c-format
 msgid "Speed award: %d%s ^7(%s^7)"
 msgstr "Nopeuspalkinto: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2828
+#: qcsrc/client/hud/panel/scoreboard.qc:2836
 #, c-format
 msgid "All-time fastest: %d%s ^7(%s^7)"
 msgstr "Kaikkien aikojen nopein: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2860
+#: qcsrc/client/hud/panel/scoreboard.qc:2868
 #, c-format
 msgid "^1Respawning in ^3%s^1..."
 msgstr "^1Virkoaminen tapahtuu ^3%s^1..."
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2865
+#: qcsrc/client/hud/panel/scoreboard.qc:2873
 #, c-format
 msgid "You are dead, wait ^3%s^7 before respawning"
 msgstr "Kuolit, odota ^3%s^7 ennen uudelleenvirkoamista"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2869
+#: qcsrc/client/hud/panel/scoreboard.qc:2877
 #, c-format
 msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "Kuolit, virkoa uudelleen painamalla ^2%s^7"
+
+#: qcsrc/client/hud/panel/scoreboard.qc:2877 qcsrc/client/main.qc:1391
+#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
+#: qcsrc/common/notifications/all.qh:453
+#: qcsrc/common/vehicles/vehicle/racer.qc:649
+#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
+#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
+#: qcsrc/menu/xonotic/mutatortab.qc:374
+msgid "jump"
+msgstr "hyppää"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
 #: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
@@ -7543,7 +7546,7 @@ msgstr "GENERAATTORI^Keltainen"
 msgid "GENERATOR^Pink"
 msgstr "GENERAATTORI^Vaaleanpunainen"
 
-#: qcsrc/common/teams.qh:229 qcsrc/common/teams.qh:231
+#: qcsrc/common/teams.qh:220 qcsrc/common/teams.qh:222
 #, c-format
 msgid "%s team"
 msgstr "%s joukkue"
@@ -11690,7 +11693,7 @@ msgstr "Ääni"
 msgid "User"
 msgstr "Käyttäjä"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:164
+#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:161
 msgid "Misc"
 msgstr "Sekalainen"
 
@@ -12342,7 +12345,6 @@ msgid "Decolorize:"
 msgstr "Väripoisto:"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:102
-#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "Teamplay"
 msgstr "Joukkuepeli"
 
@@ -13624,7 +13626,7 @@ msgid "pink"
 msgstr "pinkki"
 
 #: qcsrc/menu/xonotic/dialog_teamselect.qc:44
-#: qcsrc/menu/xonotic/keybinder.qc:161
+#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "spectate"
 msgstr "seuraa sivusta"
 
@@ -14282,43 +14284,47 @@ msgstr "käynnistä pääte"
 msgid "quit"
 msgstr "lopeta"
 
-#: qcsrc/menu/xonotic/keybinder.qc:159
+#: qcsrc/menu/xonotic/keybinder.qc:156
 msgid "auto-join team"
 msgstr "liity joukkueeseen automaattisesti"
 
-#: qcsrc/menu/xonotic/keybinder.qc:165
+#: qcsrc/menu/xonotic/keybinder.qc:157
+msgid "join / team selection"
+msgstr ""
+
+#: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
 msgstr "pudota avain/lippu, poistu ajoneuvosta"
 
-#: qcsrc/menu/xonotic/keybinder.qc:166
+#: qcsrc/menu/xonotic/keybinder.qc:163
 msgid "suicide / respawn"
 msgstr "itsemurha / uudelleensynty"
 
-#: qcsrc/menu/xonotic/keybinder.qc:167
+#: qcsrc/menu/xonotic/keybinder.qc:164
 msgid "quick menu"
 msgstr "pikavalikko"
 
-#: qcsrc/menu/xonotic/keybinder.qc:169
+#: qcsrc/menu/xonotic/keybinder.qc:166
 msgid "scoreboard user interface"
 msgstr "tulostaulukon käyttöliittymä"
 
-#: qcsrc/menu/xonotic/keybinder.qc:172
+#: qcsrc/menu/xonotic/keybinder.qc:169
 msgid "User defined"
 msgstr "Käyttäjän määrittämä"
 
-#: qcsrc/menu/xonotic/keybinder.qc:179
+#: qcsrc/menu/xonotic/keybinder.qc:176
 msgid "Development"
 msgstr "Kehitys"
 
-#: qcsrc/menu/xonotic/keybinder.qc:180
+#: qcsrc/menu/xonotic/keybinder.qc:177
 msgid "sandbox menu"
 msgstr "rajattu hiekkalaatikkovalikko"
 
-#: qcsrc/menu/xonotic/keybinder.qc:181
+#: qcsrc/menu/xonotic/keybinder.qc:178
 msgid "drag object (sandbox)"
 msgstr "raahaa kohde (hiekkalaatikko)"
 
-#: qcsrc/menu/xonotic/keybinder.qc:182
+#: qcsrc/menu/xonotic/keybinder.qc:179
 msgid "waypoint editor menu"
 msgstr "välietapin muokkausvalikko"
 

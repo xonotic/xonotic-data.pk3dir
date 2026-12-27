@@ -28,7 +28,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 07:22+0100\n"
+"POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
 "Last-Translator: Ihor <ihor@noleron.com>, 2021\n"
 "Language-Team: Ukrainian (http://app.transifex.com/team-xonotic/xonotic/"
@@ -187,15 +187,13 @@ msgid "^1Press ^3%s^1 to join"
 msgstr "^1Натисніть ^3%s^1 щоб приєднатися"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
-#: qcsrc/client/hud/panel/scoreboard.qc:2869 qcsrc/client/main.qc:1391
-#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
-#: qcsrc/common/notifications/all.qh:453
-#: qcsrc/common/vehicles/vehicle/racer.qc:649
-#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
-#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
-#: qcsrc/menu/xonotic/mutatortab.qc:374
-msgid "jump"
-msgstr "стрибок"
+msgid "join"
+msgstr ""
+
+#: qcsrc/client/hud/panel/infomessages.qc:141
+#: qcsrc/client/hud/panel/infomessages.qc:226
+msgid "team selection"
+msgstr "вибір команди"
 
 #: qcsrc/client/hud/panel/infomessages.qc:147
 #, c-format
@@ -266,11 +264,6 @@ msgstr "Команди не збалансовані!"
 #, c-format
 msgid "UNBALTEAMS^%s Press ^3%s%s to adjust"
 msgstr "%s Натисніть ^3%s%s для налаштування"
-
-#: qcsrc/client/hud/panel/infomessages.qc:226
-#: qcsrc/menu/xonotic/keybinder.qc:160
-msgid "team selection"
-msgstr "вибір команди"
 
 #: qcsrc/client/hud/panel/infomessages.qc:239
 msgid "^1Spectating this player:"
@@ -1189,45 +1182,55 @@ msgstr "^7Натисніть ^3%s^7, щоб приєднатися до обра
 msgid "^7Press ^3%s^7 to auto-select a team and join"
 msgstr "^7Натисніть ^3%s^7, щоб автоматично обрати команду"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2615
+#: qcsrc/client/hud/panel/scoreboard.qc:2623
 #, c-format
 msgid "^7Press ^3%s ^7to select a specific team"
 msgstr "^7Натисніть ^3%s ^7, щоб обрати команду"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2653
+#: qcsrc/client/hud/panel/scoreboard.qc:2661
 #, c-format
 msgid "^5%d^7/^5%d ^7players"
 msgstr "^5%d^7/^5%d ^7гравців"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2657 qcsrc/client/main.qc:1421
+#: qcsrc/client/hud/panel/scoreboard.qc:2665 qcsrc/client/main.qc:1421
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfotab.qc:42
 msgid "Map:"
 msgstr "Мапа:"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2824
+#: qcsrc/client/hud/panel/scoreboard.qc:2832
 #, c-format
 msgid "Speed award: %d%s ^7(%s^7)"
 msgstr "Нагорода за швидкість: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2828
+#: qcsrc/client/hud/panel/scoreboard.qc:2836
 #, c-format
 msgid "All-time fastest: %d%s ^7(%s^7)"
 msgstr "Рекорд швидкості за весь час: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2860
+#: qcsrc/client/hud/panel/scoreboard.qc:2868
 #, c-format
 msgid "^1Respawning in ^3%s^1..."
 msgstr "^1Відродження через ^3%s^1..."
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2865
+#: qcsrc/client/hud/panel/scoreboard.qc:2873
 #, c-format
 msgid "You are dead, wait ^3%s^7 before respawning"
 msgstr "Ви загинули, почекайте ще ^3%s^7 перед відродженням"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2869
+#: qcsrc/client/hud/panel/scoreboard.qc:2877
 #, c-format
 msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "Ви загинули, натисніть ^2%s^7 для відродження"
+
+#: qcsrc/client/hud/panel/scoreboard.qc:2877 qcsrc/client/main.qc:1391
+#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
+#: qcsrc/common/notifications/all.qh:453
+#: qcsrc/common/vehicles/vehicle/racer.qc:649
+#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
+#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
+#: qcsrc/menu/xonotic/mutatortab.qc:374
+msgid "jump"
+msgstr "стрибок"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
 #: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
@@ -7602,7 +7605,7 @@ msgstr "Жовтий"
 msgid "GENERATOR^Pink"
 msgstr "Рожевий"
 
-#: qcsrc/common/teams.qh:229 qcsrc/common/teams.qh:231
+#: qcsrc/common/teams.qh:220 qcsrc/common/teams.qh:222
 #, c-format
 msgid "%s team"
 msgstr "%s команди"
@@ -11821,7 +11824,7 @@ msgstr "Звук"
 msgid "User"
 msgstr "Користувач"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:164
+#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:161
 msgid "Misc"
 msgstr "Різне"
 
@@ -12474,7 +12477,6 @@ msgid "Decolorize:"
 msgstr "Знебарвити:"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:102
-#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "Teamplay"
 msgstr "В командних режимах"
 
@@ -13746,7 +13748,7 @@ msgid "pink"
 msgstr "рожева"
 
 #: qcsrc/menu/xonotic/dialog_teamselect.qc:44
-#: qcsrc/menu/xonotic/keybinder.qc:161
+#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "spectate"
 msgstr "спостерігати"
 
@@ -14470,43 +14472,47 @@ msgstr "увійти в консоль"
 msgid "quit"
 msgstr "вийти"
 
-#: qcsrc/menu/xonotic/keybinder.qc:159
+#: qcsrc/menu/xonotic/keybinder.qc:156
 msgid "auto-join team"
 msgstr "автовибір команди"
 
-#: qcsrc/menu/xonotic/keybinder.qc:165
+#: qcsrc/menu/xonotic/keybinder.qc:157
+msgid "join / team selection"
+msgstr ""
+
+#: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
 msgstr "викинути ключа/прапор, вийти з транспортного засобу"
 
-#: qcsrc/menu/xonotic/keybinder.qc:166
+#: qcsrc/menu/xonotic/keybinder.qc:163
 msgid "suicide / respawn"
 msgstr "самогубство / відродження"
 
-#: qcsrc/menu/xonotic/keybinder.qc:167
+#: qcsrc/menu/xonotic/keybinder.qc:164
 msgid "quick menu"
 msgstr "\"швидке\" меню"
 
-#: qcsrc/menu/xonotic/keybinder.qc:169
+#: qcsrc/menu/xonotic/keybinder.qc:166
 msgid "scoreboard user interface"
 msgstr "інтерфейс таблиці очок"
 
-#: qcsrc/menu/xonotic/keybinder.qc:172
+#: qcsrc/menu/xonotic/keybinder.qc:169
 msgid "User defined"
 msgstr "Визначені користувачем"
 
-#: qcsrc/menu/xonotic/keybinder.qc:179
+#: qcsrc/menu/xonotic/keybinder.qc:176
 msgid "Development"
 msgstr "Розробка"
 
-#: qcsrc/menu/xonotic/keybinder.qc:180
+#: qcsrc/menu/xonotic/keybinder.qc:177
 msgid "sandbox menu"
 msgstr "меню пісочниці"
 
-#: qcsrc/menu/xonotic/keybinder.qc:181
+#: qcsrc/menu/xonotic/keybinder.qc:178
 msgid "drag object (sandbox)"
 msgstr "потягнути об'єкт (у пісочниці)"
 
-#: qcsrc/menu/xonotic/keybinder.qc:182
+#: qcsrc/menu/xonotic/keybinder.qc:179
 msgid "waypoint editor menu"
 msgstr "меню редактора маршрутних точок"
 

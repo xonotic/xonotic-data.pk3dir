@@ -11,9 +11,9 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 07:22+0100\n"
+"POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: nin hum <ninhum@gmx.com>, 2024-2026\n"
+"Last-Translator: LegendGuard, 2020\n"
 "Language-Team: Galician (http://app.transifex.com/team-xonotic/xonotic/"
 "language/gl/)\n"
 "Language: gl\n"
@@ -165,15 +165,13 @@ msgid "^1Press ^3%s^1 to join"
 msgstr "^1Preme ^3%s^1 para unirte"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
-#: qcsrc/client/hud/panel/scoreboard.qc:2869 qcsrc/client/main.qc:1391
-#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
-#: qcsrc/common/notifications/all.qh:453
-#: qcsrc/common/vehicles/vehicle/racer.qc:649
-#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
-#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
-#: qcsrc/menu/xonotic/mutatortab.qc:374
-msgid "jump"
-msgstr "saltar"
+msgid "join"
+msgstr ""
+
+#: qcsrc/client/hud/panel/infomessages.qc:141
+#: qcsrc/client/hud/panel/infomessages.qc:226
+msgid "team selection"
+msgstr "escolla de equipo"
 
 #: qcsrc/client/hud/panel/infomessages.qc:147
 #, c-format
@@ -244,11 +242,6 @@ msgstr "Os equipos están descompensados!"
 #, c-format
 msgid "UNBALTEAMS^%s Press ^3%s%s to adjust"
 msgstr "Preme %s ^3 %s%s para axustar"
-
-#: qcsrc/client/hud/panel/infomessages.qc:226
-#: qcsrc/menu/xonotic/keybinder.qc:160
-msgid "team selection"
-msgstr "escolla de equipo"
 
 #: qcsrc/client/hud/panel/infomessages.qc:239
 msgid "^1Spectating this player:"
@@ -1170,45 +1163,55 @@ msgstr "^7Preme ^3%s^7 para unirse ao equipo seleccionado"
 msgid "^7Press ^3%s^7 to auto-select a team and join"
 msgstr "^7Preme ^3%s^7 para seleccionar automaticamente un equipo e unirse"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2615
+#: qcsrc/client/hud/panel/scoreboard.qc:2623
 #, c-format
 msgid "^7Press ^3%s ^7to select a specific team"
 msgstr "^7Preme ^3%s ^7para seleccionar un equipo específico"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2653
+#: qcsrc/client/hud/panel/scoreboard.qc:2661
 #, c-format
 msgid "^5%d^7/^5%d ^7players"
 msgstr "^5%d^7/^5%d ^7xogadores"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2657 qcsrc/client/main.qc:1421
+#: qcsrc/client/hud/panel/scoreboard.qc:2665 qcsrc/client/main.qc:1421
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfotab.qc:42
 msgid "Map:"
 msgstr "Mapa:"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2824
+#: qcsrc/client/hud/panel/scoreboard.qc:2832
 #, c-format
 msgid "Speed award: %d%s ^7(%s^7)"
 msgstr "Premio de velocidade: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2828
+#: qcsrc/client/hud/panel/scoreboard.qc:2836
 #, c-format
 msgid "All-time fastest: %d%s ^7(%s^7)"
 msgstr "O máis rápido de todos os tempos: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2860
+#: qcsrc/client/hud/panel/scoreboard.qc:2868
 #, c-format
 msgid "^1Respawning in ^3%s^1..."
 msgstr "^1 Aparecer de novo en ^3%s^1..."
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2865
+#: qcsrc/client/hud/panel/scoreboard.qc:2873
 #, c-format
 msgid "You are dead, wait ^3%s^7 before respawning"
 msgstr "Estás morto, espera ^3%s^7 antes de reaparecer"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2869
+#: qcsrc/client/hud/panel/scoreboard.qc:2877
 #, c-format
 msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "Estás morto, preme ^2%s^7 para reaparecer"
+
+#: qcsrc/client/hud/panel/scoreboard.qc:2877 qcsrc/client/main.qc:1391
+#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
+#: qcsrc/common/notifications/all.qh:453
+#: qcsrc/common/vehicles/vehicle/racer.qc:649
+#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
+#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
+#: qcsrc/menu/xonotic/mutatortab.qc:374
+msgid "jump"
+msgstr "saltar"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
 #: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
@@ -7692,7 +7695,7 @@ msgstr "Amarelo"
 msgid "GENERATOR^Pink"
 msgstr "Rosa"
 
-#: qcsrc/common/teams.qh:229 qcsrc/common/teams.qh:231
+#: qcsrc/common/teams.qh:220 qcsrc/common/teams.qh:222
 #, c-format
 msgid "%s team"
 msgstr "%s equipo"
@@ -11951,7 +11954,7 @@ msgstr "Audio"
 msgid "User"
 msgstr "Usuario"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:164
+#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:161
 msgid "Misc"
 msgstr "Misc"
 
@@ -12611,7 +12614,6 @@ msgid "Decolorize:"
 msgstr "Decolorar:"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:102
-#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "Teamplay"
 msgstr "Xogo en equipo"
 
@@ -13897,7 +13899,7 @@ msgid "pink"
 msgstr "rosa"
 
 #: qcsrc/menu/xonotic/dialog_teamselect.qc:44
-#: qcsrc/menu/xonotic/keybinder.qc:161
+#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "spectate"
 msgstr "observar"
 
@@ -14639,43 +14641,47 @@ msgstr "entrar na consola"
 msgid "quit"
 msgstr "sair"
 
-#: qcsrc/menu/xonotic/keybinder.qc:159
+#: qcsrc/menu/xonotic/keybinder.qc:156
 msgid "auto-join team"
 msgstr "unirse automaticamente ao equipo"
 
-#: qcsrc/menu/xonotic/keybinder.qc:165
+#: qcsrc/menu/xonotic/keybinder.qc:157
+msgid "join / team selection"
+msgstr ""
+
+#: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
 msgstr "soltar chave/bandeira, saír do vehículo"
 
-#: qcsrc/menu/xonotic/keybinder.qc:166
+#: qcsrc/menu/xonotic/keybinder.qc:163
 msgid "suicide / respawn"
 msgstr "suicidio / reaparición"
 
-#: qcsrc/menu/xonotic/keybinder.qc:167
+#: qcsrc/menu/xonotic/keybinder.qc:164
 msgid "quick menu"
 msgstr "menú rápido"
 
-#: qcsrc/menu/xonotic/keybinder.qc:169
+#: qcsrc/menu/xonotic/keybinder.qc:166
 msgid "scoreboard user interface"
 msgstr "interface de usuario do marcador"
 
-#: qcsrc/menu/xonotic/keybinder.qc:172
+#: qcsrc/menu/xonotic/keybinder.qc:169
 msgid "User defined"
 msgstr "Definido polo usuario"
 
-#: qcsrc/menu/xonotic/keybinder.qc:179
+#: qcsrc/menu/xonotic/keybinder.qc:176
 msgid "Development"
 msgstr "Desenvolvemento"
 
-#: qcsrc/menu/xonotic/keybinder.qc:180
+#: qcsrc/menu/xonotic/keybinder.qc:177
 msgid "sandbox menu"
 msgstr "menú área de proba"
 
-#: qcsrc/menu/xonotic/keybinder.qc:181
+#: qcsrc/menu/xonotic/keybinder.qc:178
 msgid "drag object (sandbox)"
 msgstr "arrastrar obxecto (área de proba)"
 
-#: qcsrc/menu/xonotic/keybinder.qc:182
+#: qcsrc/menu/xonotic/keybinder.qc:179
 msgid "waypoint editor menu"
 msgstr "menú do editor de puntos de encontro"
 

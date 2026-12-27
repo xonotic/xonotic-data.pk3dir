@@ -16,7 +16,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 07:22+0100\n"
+"POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
 "Last-Translator: Antonio <piuntn@gmail.com>, 2013-2026\n"
 "Language-Team: Italian (http://app.transifex.com/team-xonotic/xonotic/"
@@ -171,15 +171,13 @@ msgid "^1Press ^3%s^1 to join"
 msgstr "^1Premi ^3%s^1 per entrare"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
-#: qcsrc/client/hud/panel/scoreboard.qc:2869 qcsrc/client/main.qc:1391
-#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
-#: qcsrc/common/notifications/all.qh:453
-#: qcsrc/common/vehicles/vehicle/racer.qc:649
-#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
-#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
-#: qcsrc/menu/xonotic/mutatortab.qc:374
-msgid "jump"
-msgstr "salto"
+msgid "join"
+msgstr ""
+
+#: qcsrc/client/hud/panel/infomessages.qc:141
+#: qcsrc/client/hud/panel/infomessages.qc:226
+msgid "team selection"
+msgstr "selezione squadra"
 
 #: qcsrc/client/hud/panel/infomessages.qc:147
 #, c-format
@@ -250,11 +248,6 @@ msgstr "Le squadre sono sbilanciate!"
 #, c-format
 msgid "UNBALTEAMS^%s Press ^3%s%s to adjust"
 msgstr "%s Premi ^3%s%s per aggiustare"
-
-#: qcsrc/client/hud/panel/infomessages.qc:226
-#: qcsrc/menu/xonotic/keybinder.qc:160
-msgid "team selection"
-msgstr "selezione squadra"
 
 #: qcsrc/client/hud/panel/infomessages.qc:239
 msgid "^1Spectating this player:"
@@ -1178,45 +1171,55 @@ msgstr "^7Premi ^3%s^7 per unirti alla squadra selezionata"
 msgid "^7Press ^3%s^7 to auto-select a team and join"
 msgstr "^7Premi ^3%s^7 per auto-scegliere e unirti a una squadra"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2615
+#: qcsrc/client/hud/panel/scoreboard.qc:2623
 #, c-format
 msgid "^7Press ^3%s ^7to select a specific team"
 msgstr "^7Premi ^3%s^7 per selezionare una squadra specifica"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2653
+#: qcsrc/client/hud/panel/scoreboard.qc:2661
 #, c-format
 msgid "^5%d^7/^5%d ^7players"
 msgstr "^5%d^7/^5%d ^7giocatori"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2657 qcsrc/client/main.qc:1421
+#: qcsrc/client/hud/panel/scoreboard.qc:2665 qcsrc/client/main.qc:1421
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfotab.qc:42
 msgid "Map:"
 msgstr "Mappa:"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2824
+#: qcsrc/client/hud/panel/scoreboard.qc:2832
 #, c-format
 msgid "Speed award: %d%s ^7(%s^7)"
 msgstr "Premio velocità: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2828
+#: qcsrc/client/hud/panel/scoreboard.qc:2836
 #, c-format
 msgid "All-time fastest: %d%s ^7(%s^7)"
 msgstr "Più veloce di sempre: %d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2860
+#: qcsrc/client/hud/panel/scoreboard.qc:2868
 #, c-format
 msgid "^1Respawning in ^3%s^1..."
 msgstr "^1Rinascita in ^3%s^1..."
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2865
+#: qcsrc/client/hud/panel/scoreboard.qc:2873
 #, c-format
 msgid "You are dead, wait ^3%s^7 before respawning"
 msgstr "Sei morto, aspetta ^3%s^7 prima di rinascere"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2869
+#: qcsrc/client/hud/panel/scoreboard.qc:2877
 #, c-format
 msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "Sei morto, premi ^2%s^7 per rinascere"
+
+#: qcsrc/client/hud/panel/scoreboard.qc:2877 qcsrc/client/main.qc:1391
+#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
+#: qcsrc/common/notifications/all.qh:453
+#: qcsrc/common/vehicles/vehicle/racer.qc:649
+#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
+#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
+#: qcsrc/menu/xonotic/mutatortab.qc:374
+msgid "jump"
+msgstr "salto"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
 #: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
@@ -6123,7 +6126,7 @@ msgstr "^K2Non ti è consentito unirti a una squadra più forte!"
 
 #: qcsrc/common/notifications/all.inc:477
 msgid "^F2Teams have been balanced."
-msgstr ""
+msgstr "^F2Le squadre sono state bilanciate."
 
 #: qcsrc/common/notifications/all.inc:478
 msgid "^F4The teams are now locked."
@@ -7767,7 +7770,7 @@ msgstr "Giallo"
 msgid "GENERATOR^Pink"
 msgstr "Rosa"
 
-#: qcsrc/common/teams.qh:229 qcsrc/common/teams.qh:231
+#: qcsrc/common/teams.qh:220 qcsrc/common/teams.qh:222
 #, c-format
 msgid "%s team"
 msgstr "squadra %s"
@@ -8681,17 +8684,17 @@ msgstr "Spara %s colpi infliggendo %s di danno ognuno"
 #: qcsrc/common/weapons/all.qc:859
 #, c-format
 msgid "A direct hit does %s damage"
-msgstr "Un colpo diretto infligge %s di danno"
+msgstr "Un colpo diretto infligge %s danni"
 
 #: qcsrc/common/weapons/all.qc:860
 #, c-format
 msgid "The %s does %s damage"
-msgstr "Il %s infligge %s di danno"
+msgstr "Il %s infligge %s danni"
 
 #: qcsrc/common/weapons/all.qc:861
 #, c-format
 msgid "The %s does %s damage per second"
-msgstr "Il %s infligge %s di danno al secondo"
+msgstr "Il %s infligge %s danni al secondo"
 
 #: qcsrc/common/weapons/all.qc:862
 #, c-format
@@ -8707,6 +8710,7 @@ msgstr "Il %s spara fino a %s colpi infliggendo %s di danno ognuno"
 #, c-format
 msgid "The %s does %s damage then shoots %s shots doing %s damage each"
 msgstr ""
+"Il %s infligge %s danni, quindi spara %s colpi infliggendo %s danni per colpo"
 
 #: qcsrc/common/weapons/all.qc:865
 #, c-format
@@ -9427,7 +9431,7 @@ msgstr ""
 
 #: qcsrc/common/weapons/weapon/seeker.qh:50
 msgid "Seeker"
-msgstr ""
+msgstr "Seeker"
 
 #: qcsrc/common/weapons/weapon/shotgun.qc:420
 #, c-format
@@ -11837,7 +11841,7 @@ msgstr "Statistiche:"
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_termsofservice.qc:36
 #: qcsrc/menu/xonotic/dialog_termsofservice.qc:40
 msgid "Error reading terms of service"
-msgstr ""
+msgstr "Errore nella lettura dei termini di servizio"
 
 #: qcsrc/menu/xonotic/dialog_multiplayer_profile.qc:30
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:21
@@ -12019,7 +12023,7 @@ msgstr "Attrezzi Sandbox"
 
 #: qcsrc/menu/xonotic/dialog_settings.qc:16
 msgid "Graphics"
-msgstr ""
+msgstr "Grafica"
 
 #: qcsrc/menu/xonotic/dialog_settings.qc:17
 msgid "Game"
@@ -12033,7 +12037,7 @@ msgstr "Audio"
 msgid "User"
 msgstr "Utente"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:164
+#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:161
 msgid "Misc"
 msgstr "Vari"
 
@@ -12043,7 +12047,7 @@ msgstr "Cambia le impostazioni del gioco"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:29
 msgid "Volume"
-msgstr ""
+msgstr "Volume"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:32
 msgid "Master:"
@@ -12095,7 +12099,7 @@ msgstr "Muto quando non attivo"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:108
 msgid "Sound Settings"
-msgstr ""
+msgstr "Impostazioni suono"
 
 #: qcsrc/menu/xonotic/dialog_settings_audio.qc:110
 msgid "Frequency:"
@@ -12688,7 +12692,6 @@ msgid "Decolorize:"
 msgstr "Scolorisci:"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:102
-#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "Teamplay"
 msgstr "A squadre"
 
@@ -12772,11 +12775,11 @@ msgstr "Allinea a destra"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:94
 msgid "Swaying"
-msgstr ""
+msgstr "Oscillazione"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:98
 msgid "Bobbing"
-msgstr ""
+msgstr "Ondeggiamento"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_weapons.qc:111
 msgid "Apply team colors to weapon beam effects:"
@@ -13016,7 +13019,7 @@ msgstr "Distanza per cui le particelle non vengono mostrate"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:42
 msgid "Realtime"
-msgstr ""
+msgstr "In tempo reale"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qc:44
 msgid "Corona brightness:"
@@ -13115,7 +13118,7 @@ msgstr "Abilita l'uso di mappe di lucidezza sulle texture che le supportano"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_lighting.qh:7
 msgid "Lighting"
-msgstr ""
+msgstr "Illuminazione"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qc:24
 #: qcsrc/menu/xonotic/dialog_settings_graphics_perspective.qh:7
@@ -13169,7 +13172,7 @@ msgstr "Consenti attraversamento dei muri mentre si guarda"
 #: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:27
 #: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qh:7
 msgid "Rendering"
-msgstr ""
+msgstr "Rendering"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_rendering.qc:29
 msgid "Brightness:"
@@ -13453,7 +13456,7 @@ msgstr "Risoluzione:"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:52
 msgid "Display:"
-msgstr ""
+msgstr "Schermo:"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_video.qc:56
 msgid "Font/UI size:"
@@ -13977,7 +13980,7 @@ msgid "pink"
 msgstr "rosa"
 
 #: qcsrc/menu/xonotic/dialog_teamselect.qc:44
-#: qcsrc/menu/xonotic/keybinder.qc:161
+#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "spectate"
 msgstr "spettatore"
 
@@ -14723,43 +14726,47 @@ msgstr "apri console"
 msgid "quit"
 msgstr "esci"
 
-#: qcsrc/menu/xonotic/keybinder.qc:159
+#: qcsrc/menu/xonotic/keybinder.qc:156
 msgid "auto-join team"
 msgstr "auto-scegli squadra"
 
-#: qcsrc/menu/xonotic/keybinder.qc:165
+#: qcsrc/menu/xonotic/keybinder.qc:157
+msgid "join / team selection"
+msgstr ""
+
+#: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
 msgstr "butta chiave/bandiera, esci dal veicolo"
 
-#: qcsrc/menu/xonotic/keybinder.qc:166
+#: qcsrc/menu/xonotic/keybinder.qc:163
 msgid "suicide / respawn"
 msgstr "suicidati / rinasci"
 
-#: qcsrc/menu/xonotic/keybinder.qc:167
+#: qcsrc/menu/xonotic/keybinder.qc:164
 msgid "quick menu"
 msgstr "menu veloce"
 
-#: qcsrc/menu/xonotic/keybinder.qc:169
+#: qcsrc/menu/xonotic/keybinder.qc:166
 msgid "scoreboard user interface"
 msgstr "interfaccia utente tabella punteggi"
 
-#: qcsrc/menu/xonotic/keybinder.qc:172
+#: qcsrc/menu/xonotic/keybinder.qc:169
 msgid "User defined"
 msgstr "Definiti dall'utente"
 
-#: qcsrc/menu/xonotic/keybinder.qc:179
+#: qcsrc/menu/xonotic/keybinder.qc:176
 msgid "Development"
 msgstr "Sviluppo"
 
-#: qcsrc/menu/xonotic/keybinder.qc:180
+#: qcsrc/menu/xonotic/keybinder.qc:177
 msgid "sandbox menu"
 msgstr "menu sandbox"
 
-#: qcsrc/menu/xonotic/keybinder.qc:181
+#: qcsrc/menu/xonotic/keybinder.qc:178
 msgid "drag object (sandbox)"
 msgstr "trascina oggetto (sandbox)"
 
-#: qcsrc/menu/xonotic/keybinder.qc:182
+#: qcsrc/menu/xonotic/keybinder.qc:179
 msgid "waypoint editor menu"
 msgstr "menu waypoint editor"
 
@@ -14961,35 +14968,35 @@ msgstr "Vari cambiamenti divertenti alla fisica e al movimento."
 
 #: qcsrc/menu/xonotic/mutatortab.qc:477
 msgid "Dynamic respawn time"
-msgstr ""
+msgstr "Tempo di rinascita dinamico"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:494
 #: qcsrc/menu/xonotic/mutatortab.qc:500
 #, c-format
 msgid "%s:"
-msgstr ""
+msgstr "%s:"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:500
 #, c-format
 msgid "Maximum multiplier"
-msgstr ""
+msgstr "Massimo moltiplicatore"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:486
 msgid "Dynamic handicap"
-msgstr ""
+msgstr "Handicap dinamico"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:494
 #, c-format
 msgid "Minimum multiplier"
-msgstr ""
+msgstr "Minimo moltiplicatore"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:496
 msgid "Values less than 1 buff players with low scores"
-msgstr ""
+msgstr "Valori inferiori a 1 potenziano i giocatori con punteggio basso"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:507
 msgid "Options to dynamically balance players mid-match."
-msgstr ""
+msgstr "Opzioni per bilanciare dinamicamente i giocatori durante le partite."
 
 #: qcsrc/menu/xonotic/mutatortab.qh:33
 msgid "Weapon arena"
@@ -15009,7 +15016,7 @@ msgstr "Fisica personalizzata"
 
 #: qcsrc/menu/xonotic/mutatortab.qh:83
 msgid "Dynamic balancing"
-msgstr ""
+msgstr "Bilanciamento dinamico"
 
 #: qcsrc/menu/xonotic/playerlist.qc:115
 msgid "spectator"
@@ -15142,7 +15149,7 @@ msgstr "%s dB"
 
 #: qcsrc/menu/xonotic/slider_display.qc:12
 msgid "Display number"
-msgstr ""
+msgstr "Numero schermo"
 
 #: qcsrc/menu/xonotic/slider_picmip.qc:12
 msgid ""

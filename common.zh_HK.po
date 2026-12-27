@@ -20,7 +20,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Xonotic\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-29 07:22+0100\n"
+"POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
 "Last-Translator: 韬 刘 <jiegushijia@gmail.com>, 2019\n"
 "Language-Team: Chinese (Hong Kong) (http://app.transifex.com/team-xonotic/"
@@ -174,15 +174,13 @@ msgid "^1Press ^3%s^1 to join"
 msgstr "^1按 ^3%s^1 加入"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
-#: qcsrc/client/hud/panel/scoreboard.qc:2869 qcsrc/client/main.qc:1391
-#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
-#: qcsrc/common/notifications/all.qh:453
-#: qcsrc/common/vehicles/vehicle/racer.qc:649
-#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
-#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
-#: qcsrc/menu/xonotic/mutatortab.qc:374
-msgid "jump"
-msgstr "跳躍"
+msgid "join"
+msgstr ""
+
+#: qcsrc/client/hud/panel/infomessages.qc:141
+#: qcsrc/client/hud/panel/infomessages.qc:226
+msgid "team selection"
+msgstr "選擇團隊"
 
 #: qcsrc/client/hud/panel/infomessages.qc:147
 #, c-format
@@ -253,11 +251,6 @@ msgstr "隊伍不平衡！"
 #, c-format
 msgid "UNBALTEAMS^%s Press ^3%s%s to adjust"
 msgstr ""
-
-#: qcsrc/client/hud/panel/infomessages.qc:226
-#: qcsrc/menu/xonotic/keybinder.qc:160
-msgid "team selection"
-msgstr "選擇團隊"
 
 #: qcsrc/client/hud/panel/infomessages.qc:239
 msgid "^1Spectating this player:"
@@ -1165,45 +1158,55 @@ msgstr "^7按 ^3%s^7 加入所選隊伍"
 msgid "^7Press ^3%s^7 to auto-select a team and join"
 msgstr "^7按 ^3%s^7 自動選擇並加入隊伍"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2615
+#: qcsrc/client/hud/panel/scoreboard.qc:2623
 #, c-format
 msgid "^7Press ^3%s ^7to select a specific team"
 msgstr "^7按 ^3%s ^7 加入特定隊伍"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2653
+#: qcsrc/client/hud/panel/scoreboard.qc:2661
 #, c-format
 msgid "^5%d^7/^5%d ^7players"
 msgstr "^5%d^7 / ^5%d^7 位玩家"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2657 qcsrc/client/main.qc:1421
+#: qcsrc/client/hud/panel/scoreboard.qc:2665 qcsrc/client/main.qc:1421
 #: qcsrc/menu/xonotic/dialog_multiplayer_join_serverinfotab.qc:42
 msgid "Map:"
 msgstr "地圖："
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2824
+#: qcsrc/client/hud/panel/scoreboard.qc:2832
 #, c-format
 msgid "Speed award: %d%s ^7(%s^7)"
 msgstr "速度領先：%d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2828
+#: qcsrc/client/hud/panel/scoreboard.qc:2836
 #, c-format
 msgid "All-time fastest: %d%s ^7(%s^7)"
 msgstr "進度領先：%d%s ^7(%s^7)"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2860
+#: qcsrc/client/hud/panel/scoreboard.qc:2868
 #, c-format
 msgid "^1Respawning in ^3%s^1..."
 msgstr "^1在 ^3%s^1 後重生..."
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2865
+#: qcsrc/client/hud/panel/scoreboard.qc:2873
 #, c-format
 msgid "You are dead, wait ^3%s^7 before respawning"
 msgstr "你死了，等待 ^3%s^7 後重生"
 
-#: qcsrc/client/hud/panel/scoreboard.qc:2869
+#: qcsrc/client/hud/panel/scoreboard.qc:2877
 #, c-format
 msgid "You are dead, press ^2%s^7 to respawn"
 msgstr "你死了, 按下 ^2%s^7 重生"
+
+#: qcsrc/client/hud/panel/scoreboard.qc:2877 qcsrc/client/main.qc:1391
+#: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
+#: qcsrc/common/notifications/all.qh:453
+#: qcsrc/common/vehicles/vehicle/racer.qc:649
+#: qcsrc/menu/xonotic/guide/pages.qc:83 qcsrc/menu/xonotic/guide/pages.qc:84
+#: qcsrc/menu/xonotic/guide/pages.qc:95 qcsrc/menu/xonotic/guide/pages.qc:155
+#: qcsrc/menu/xonotic/mutatortab.qc:374
+msgid "jump"
+msgstr "跳躍"
 
 #: qcsrc/client/hud/panel/strafehud/extra.qc:115
 #: qcsrc/menu/xonotic/dialog_hudpanel_strafehud.qc:59
@@ -7245,7 +7248,7 @@ msgstr "黃"
 msgid "GENERATOR^Pink"
 msgstr "粉"
 
-#: qcsrc/common/teams.qh:229 qcsrc/common/teams.qh:231
+#: qcsrc/common/teams.qh:220 qcsrc/common/teams.qh:222
 #, c-format
 msgid "%s team"
 msgstr ""
@@ -11278,7 +11281,7 @@ msgstr "聲音"
 msgid "User"
 msgstr "用戶"
 
-#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:164
+#: qcsrc/menu/xonotic/dialog_settings.qc:22 qcsrc/menu/xonotic/keybinder.qc:161
 msgid "Misc"
 msgstr "雜項"
 
@@ -11926,7 +11929,6 @@ msgid "Decolorize:"
 msgstr "去掉顏色："
 
 #: qcsrc/menu/xonotic/dialog_settings_game_waypoints.qc:102
-#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "Teamplay"
 msgstr "團隊配合"
 
@@ -13158,7 +13160,7 @@ msgid "pink"
 msgstr "粉紅色"
 
 #: qcsrc/menu/xonotic/dialog_teamselect.qc:44
-#: qcsrc/menu/xonotic/keybinder.qc:161
+#: qcsrc/menu/xonotic/keybinder.qc:158
 msgid "spectate"
 msgstr "旁觀"
 
@@ -13815,43 +13817,47 @@ msgstr "進入控制枱"
 msgid "quit"
 msgstr "退出"
 
-#: qcsrc/menu/xonotic/keybinder.qc:159
+#: qcsrc/menu/xonotic/keybinder.qc:156
 msgid "auto-join team"
 msgstr "自動加入團隊"
 
-#: qcsrc/menu/xonotic/keybinder.qc:165
+#: qcsrc/menu/xonotic/keybinder.qc:157
+msgid "join / team selection"
+msgstr ""
+
+#: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
 msgstr "丟下鑰匙/旗幟，退出載具"
 
-#: qcsrc/menu/xonotic/keybinder.qc:166
+#: qcsrc/menu/xonotic/keybinder.qc:163
 msgid "suicide / respawn"
 msgstr "自殺 / 重生"
 
-#: qcsrc/menu/xonotic/keybinder.qc:167
+#: qcsrc/menu/xonotic/keybinder.qc:164
 msgid "quick menu"
 msgstr "快速選單"
 
-#: qcsrc/menu/xonotic/keybinder.qc:169
+#: qcsrc/menu/xonotic/keybinder.qc:166
 msgid "scoreboard user interface"
 msgstr "記分板用戶介面"
 
-#: qcsrc/menu/xonotic/keybinder.qc:172
+#: qcsrc/menu/xonotic/keybinder.qc:169
 msgid "User defined"
 msgstr "用戶自定義"
 
-#: qcsrc/menu/xonotic/keybinder.qc:179
+#: qcsrc/menu/xonotic/keybinder.qc:176
 msgid "Development"
 msgstr "開發"
 
-#: qcsrc/menu/xonotic/keybinder.qc:180
+#: qcsrc/menu/xonotic/keybinder.qc:177
 msgid "sandbox menu"
 msgstr "沙盒選單"
 
-#: qcsrc/menu/xonotic/keybinder.qc:181
+#: qcsrc/menu/xonotic/keybinder.qc:178
 msgid "drag object (sandbox)"
 msgstr "拖動物件（沙盒）"
 
-#: qcsrc/menu/xonotic/keybinder.qc:182
+#: qcsrc/menu/xonotic/keybinder.qc:179
 msgid "waypoint editor menu"
 msgstr "路徑點編輯選單"
 
