@@ -1,12 +1,11 @@
 #include "luck.qh"
 
 #ifdef SVQC
-float buff_Luck_CalculateDamage(float frag_damage)
+float buff_Luck_CalculateMultiplier()
 {
-	if (autocvar_g_buffs_luck_damagemultiplier > 0)
 	if (random() <= autocvar_g_buffs_luck_chance)
-		frag_damage *= autocvar_g_buffs_luck_damagemultiplier;
-	return frag_damage;
+		return autocvar_g_buffs_luck_min + (autocvar_g_buffs_luck_max - autocvar_g_buffs_luck_min) * random();
+	return 1;
 }
 #endif // SVQC
 #ifdef MENUQC

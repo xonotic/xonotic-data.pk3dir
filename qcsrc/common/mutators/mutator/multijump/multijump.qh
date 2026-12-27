@@ -3,3 +3,12 @@
 #ifdef GAMEQC
 REPLICATE_INIT(int, cvar_cl_multijump);
 #endif
+
+#ifdef CSQC
+REGISTER_MUTATOR(multijump, true);
+#elifdef SVQC
+REGISTER_MUTATOR(multijump, autocvar_g_multijump);
+
+void multijump_Physics(entity player);
+bool multijump_Jump(entity player, bool airjump);
+#endif

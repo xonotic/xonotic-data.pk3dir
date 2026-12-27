@@ -1,5 +1,13 @@
 #pragma once
 
+#ifdef CSQC
+REGISTER_MUTATOR(walljump, true);
+#elifdef SVQC
+REGISTER_MUTATOR(walljump, autocvar_g_walljump);
+
+bool walljump_Jump(entity player);
+#endif
+
 #ifdef MENUQC
 CLASS(MutatorWallJump, Mutator)
 	ATTRIB(MutatorWallJump, message, string, _("Wall jumping"));
