@@ -22,6 +22,30 @@ void HUD_Ammo_Export(int fh)
 	HUD_Write_Cvar("hud_panel_ammo_text");
 }
 
+vector HUD_Ammo_GetColor(int ammo, bool infinite, bool shadowed)
+{
+	if (infinite)
+		return '0.2 0.95 0';
+	else if (shadowed)
+		return '0 0 0';
+	else if (ammo < 10)
+		return '0.8 0.04 0';
+	return '1 1 1';
+}
+vector HUD_Ammo_GetColor_ForBar(Resource ammoType, vector textColor)
+{
+	return textColor * 0.2 + ammoType.m_color * (1 - 0.2);
+}
+vector HUD_Ammo_GetColor_ForText(Resource ammoType, vector textColor)
+{
+	return textColor * 0.6 + ammoType.m_color * (1 - 0.6);
+}
+
+string HUD_Ammo_GetText(int ammo, bool infinite)
+{
+	return infinite ? "\xE2\x88\x9E" : itos(ammo); // use infinity symbol (U+221E)
+}
+
 void DrawNadeProgressBar(vector myPos, vector mySize, float progress, vector color)
 {
 	HUD_Panel_DrawProgressBar(
@@ -71,11 +95,7 @@ void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent
 	bool isShadowed = (ammo <= 0 && !isCurrent && !isInfinite);
 
 	vector iconColor = isShadowed ? '0 0 0' : '1 1 1';
-	vector textColor;
-	if (isInfinite)       textColor = '0.2 0.95 0';
-	else if (isShadowed)  textColor = '0 0 0';
-	else if (ammo < 10)   textColor = '0.8 0.04 0';
-	else                  textColor = '1 1 1';
+	vector textColor = HUD_Ammo_GetColor(ammo, isInfinite, isShadowed);
 
 	float alpha;
 	if (isCurrent)
@@ -85,18 +105,19 @@ void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent
 	else
 		alpha = panel_fg_alpha * bound(0, autocvar_hud_panel_ammo_noncurrent_alpha, 1);
 
-	string text = isInfinite ? "\xE2\x88\x9E" : ftos(ammo); // Use infinity symbol (U+221E)
-
 	// Draw item
 
 	if (isCurrent)
 		drawpic_aspect_skin(myPos, "ammo_current_bg", mySize, '1 1 1', panel_fg_alpha, DRAWFLAG_NORMAL);
 
 	if (ammo > 0 && autocvar_hud_panel_ammo_progressbar)
-		HUD_Panel_DrawProgressBar(myPos + eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x, mySize - eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x, autocvar_hud_panel_ammo_progressbar_name, ammo / autocvar_hud_panel_ammo_maxammo, 0, 0, textColor * 0.2 + ammoType.m_color * 0.8, autocvar_hud_progressbar_alpha * alpha, DRAWFLAG_NORMAL);
+		HUD_Panel_DrawProgressBar(myPos + eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x, mySize - eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x, autocvar_hud_panel_ammo_progressbar_name, ammo / autocvar_hud_panel_ammo_maxammo, 0, 0, HUD_Ammo_GetColor_ForBar(ammoType, textColor), autocvar_hud_progressbar_alpha * alpha, DRAWFLAG_NORMAL);
 
 	if (autocvar_hud_panel_ammo_text)
-		drawstring_aspect(textPos, text, eX * (2/3) * mySize.x + eY * mySize.y, textColor * 0.6 + ammoType.m_color * 0.4, alpha, DRAWFLAG_NORMAL);
+	{
+		string text = HUD_Ammo_GetText(ammo, isInfinite);
+		drawstring_aspect(textPos, text, eX * (2/3) * mySize.x + eY * mySize.y, HUD_Ammo_GetColor_ForText(ammoType, textColor), alpha, DRAWFLAG_NORMAL);
+	}
 
 	drawpic_aspect_skin(iconPos, ammoType.m_icon, '1 1 0' * mySize.y, iconColor, alpha, DRAWFLAG_NORMAL);
 }

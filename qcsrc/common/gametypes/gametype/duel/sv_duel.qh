@@ -1,9 +1,15 @@
 #pragma once
 
 #include <common/mutators/base.qh>
+void Duel_Initialize();
+
 REGISTER_MUTATOR(duel, false)
 {
 	MUTATOR_STATIC();
+	MUTATOR_ONADD
+	{
+		Duel_Initialize();
+	}
 	return 0;
 }
 

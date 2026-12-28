@@ -14,4 +14,9 @@ string autocvar_hud_panel_ammo_progressbar_name;
 float autocvar_hud_panel_ammo_progressbar_xoffset;
 bool autocvar_hud_panel_ammo_text;
 
+vector HUD_Ammo_GetColor(int ammo, bool infinite, bool shadowed);
+vector HUD_Ammo_GetColor_ForBar(Resource ammoType, vector textColor);
+vector HUD_Ammo_GetColor_ForText(Resource ammoType, vector textColor);
+string HUD_Ammo_GetText(int ammo, bool infinite);
+
 void DrawNadeProgressBar(vector myPos, vector mySize, float progress, vector color);
