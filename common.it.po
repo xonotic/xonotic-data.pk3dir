@@ -172,7 +172,7 @@ msgstr "^1Premi ^3%s^1 per entrare"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
 msgid "join"
-msgstr ""
+msgstr "entra"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
 #: qcsrc/client/hud/panel/infomessages.qc:226
@@ -14732,7 +14732,7 @@ msgstr "auto-scegli squadra"
 
 #: qcsrc/menu/xonotic/keybinder.qc:157
 msgid "join / team selection"
-msgstr ""
+msgstr "entra / selezione squadra"
 
 #: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"

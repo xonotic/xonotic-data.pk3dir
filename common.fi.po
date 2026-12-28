@@ -27,7 +27,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: Oftox, 2023\n"
+"Last-Translator: Jaakko Muilu, 2025-2026\n"
 "Language-Team: Finnish (http://app.transifex.com/team-xonotic/xonotic/"
 "language/fi/)\n"
 "Language: fi\n"
@@ -1204,17 +1204,17 @@ msgstr "Kaikkien aikojen nopein: %d%s ^7(%s^7)"
 #: qcsrc/client/hud/panel/scoreboard.qc:2868
 #, c-format
 msgid "^1Respawning in ^3%s^1..."
-msgstr "^1Virkoaminen tapahtuu ^3%s^1..."
+msgstr "^1Uudelleensyntyminen tapahtuu ^3%s^1..."
 
 #: qcsrc/client/hud/panel/scoreboard.qc:2873
 #, c-format
 msgid "You are dead, wait ^3%s^7 before respawning"
-msgstr "Kuolit, odota ^3%s^7 ennen uudelleenvirkoamista"
+msgstr "Kuolit, odota ^3%s^7 ennen uudelleensyntymistä"
 
 #: qcsrc/client/hud/panel/scoreboard.qc:2877
 #, c-format
 msgid "You are dead, press ^2%s^7 to respawn"
-msgstr "Kuolit, virkoa uudelleen painamalla ^2%s^7"
+msgstr "Kuolit, uudelleensynny painamalla ^2%s^7"
 
 #: qcsrc/client/hud/panel/scoreboard.qc:2877 qcsrc/client/main.qc:1391
 #: qcsrc/common/mutators/mutator/walljump/walljump.qc:84
@@ -1565,7 +1565,7 @@ msgstr ""
 "%s on yleinen joukkuepohjainen kierrospohjainen pelimuoto, jossa pelaajat "
 "syntyvät peliin kaikki aseet saatavilla, täydellä terveydellä ja "
 "panssarilla, mutta heillä on vain yksi elämä kierrosta kohden. %s-kartalla "
-"ei ole saatavilla poimittavia esineitä, mikä tekee pelistä vauhdikkaan ja "
+"ei ole keräilyesineitä saatavilla, mikä tekee pelistä vauhdikkaan ja "
 "taisteluun keskittyvän."
 
 #: qcsrc/common/gametypes/gametype/clanarena/clanarena.qc:10
@@ -1732,6 +1732,10 @@ msgid ""
 "you respawn with only the starter weapons, so any you collected will have to "
 "be picked up again."
 msgstr ""
+"%s on yksinkertainen, kaikille avoin kuolemaan asti taistelu, jossa kaikki "
+"pelaavat kaikkia vastaan, ja voittaja saa eniten pisteitä. Lahdatuksi "
+"jouduttuaan syntyy uudelleen pelkkien aloitusaseiden kanssa, joten poimitut "
+"joutuu keräämään uudelleen."
 
 #: qcsrc/common/gametypes/gametype/deathmatch/deathmatch.qc:13
 msgid ""
@@ -1829,8 +1833,8 @@ msgid ""
 "health, so it is a good opportunity to search the map for them to pick up an "
 "easy frag and continue your streak."
 msgstr ""
-"Kun lahtaat vastustajasi, he syntyvät uudelleen parilla aseella ja "
-"rajoitetulla terveydellä, joten se on hyvä tilaisuus etsiä heitä kartalta "
+"Kun lahtaat vastustajasi, ne syntyvät uudelleen parilla aseella ja "
+"rajoitetulla terveydellä, joten se on hyvä tilaisuus etsiä niitä kartalta "
 "helppoa lahtaamista varten ja lahtausputken jatkamiseksi."
 
 #: qcsrc/common/gametypes/gametype/duel/duel.qc:17
@@ -1931,6 +1935,8 @@ msgid ""
 "%s is a free-for-all match where a ball spawns randomly on the map and the "
 "goal is to hold the ball for as long as possible."
 msgstr ""
+"%s on kaikille avoin ottelu, jossa pallo luodaan kartalle satunnaisesti ja "
+"tavoitteena on pitää pallo mahdollisimman kauan hallussa."
 
 #: qcsrc/common/gametypes/gametype/keepaway/keepaway.qc:11
 msgid ""
@@ -2020,6 +2026,11 @@ msgid ""
 "health and armor do not regenerate, similar to gametypes like %s. Similarly, "
 "item pickups don't spawn on the map."
 msgstr ""
+"%s on kaikille avoin pelimuoto, jossa pelaajat aloittavat tietyllä määrällä "
+"elämiä, ja heidät eliminoidaan ottelusta menettyään kaikki elämänsä. "
+"Pelaajat syntyvät kaikilla käytettävillä aseilla, enimmäisterveydellä ja "
+"-panssarilla, eikä terveys ja panssari palaudu, kuten pelimuodossa %s. "
+"Samaten keräilyesineitä ei luoda kartalle."
 
 #: qcsrc/common/gametypes/gametype/lms/lms.qc:13
 msgid ""
@@ -2057,7 +2068,7 @@ msgid ""
 "available weapons and maximum health and armor. There are no pickups enabled "
 "on maps, but buffs are still available."
 msgstr ""
-"%s on nopeatempoinen, avoin deathmatch, jossa pelaajat syntyvtä kaikilla "
+"%s on nopeatempoinen, avoin deathmatch, jossa pelaajat syntyvät kaikilla "
 "käytettävillä aseilla sekä enimmäisterveydellä ja -panssarilla. Kartoilla ei "
 "ole keräilyesineitä, mutta tehostuksia on edelleen saatavilla."
 
@@ -3186,8 +3197,8 @@ msgid ""
 "The %s buff increases your item pickup range, collecting nearby items for "
 "you while the buff is active."
 msgstr ""
-"%s-tehostus lisää poimintaetäisyyttä, mikä kerää läheisiä esineitä sinulle "
-"hetkeksi tehostuksen ollessa aktiivinen."
+"%s-tehostus lisää poimintaetäisyyttä, jolloin läheisiä esineitä kerätään "
+"sinulle hetkeksi tehostuksen ollessa aktiivinen."
 
 #: qcsrc/common/mutators/mutator/buffs/buff/magnet.qh:10
 msgid "Magnet"
@@ -3852,7 +3863,7 @@ msgid ""
 "where it detonated. It is useful for cases where you want to go back to some "
 "point on the map after you die."
 msgstr ""
-"%s räjähtää lyhyen viiveen jälkeen ja asettaa uudelleensyntymispisteen "
+"%s räjähtää lyhyen viiveen jälkeen ja asettaa syntymispisteesi "
 "räjähdyspaikkaan tilapäisesti. Se on hyödyllistä, kun haluat palata johonkin "
 "kohtaan kartalla kuoltuasi."
 
@@ -4042,7 +4053,7 @@ msgid ""
 msgstr ""
 "%s on muovaaja,  joka antaa kaikille pelaajille saman satunnaisesti valitun "
 "aseen. Kotvan kuluttua ase valitaan uudelleen, ja tämä toistuu loputtomiin. "
-"Keräiltävät aseet ja ammukset poistetaan myös kartalta."
+"Kerättävät aseet ja ammukset poistetaan myös kartalta."
 
 #: qcsrc/common/mutators/mutator/nix/nix.qh:5
 #: qcsrc/common/mutators/mutator/nix/ui_nix.qh:3 qcsrc/common/util.qc:297
@@ -4174,7 +4185,7 @@ msgid ""
 "heavily contested when it spawns in."
 msgstr ""
 "Koska sen luodit tekevät enemmän vahinkoa kuin %s-luodit, siitä usein "
-"kilpaillaan rankasti, kun se ilmaantuu."
+"kilpaillaan rankasti, kun se luodaan."
 
 #: qcsrc/common/mutators/mutator/overkill/okhmg.qh:35
 msgid "Overkill Heavy MachineGun"
@@ -8533,6 +8544,9 @@ msgid ""
 "in, but it's difficult to master when used over a medium to long range. "
 "Unlike other weapons, the %s can hit other projectiles directly."
 msgstr ""
+"%s on aina käytettävissä, joten sitä käytetään paljon, kun pelaajat syntyvät "
+"peliin, mutta sitä on vaikea hallita keskipitkällä tai pitkällä "
+"etäisyydellä. Toisin kuin muut aseet, %s voi osua suoraan muihin ammuksiin."
 
 #: qcsrc/common/weapons/weapon/blaster.qc:172
 #, c-format
@@ -9129,7 +9143,7 @@ msgid ""
 "The primary fire consumes %s ammo, although if you spawn in with the %s you "
 "will already have some."
 msgstr ""
-"Ensisijainen tulitus kuluttaa %s-ammuksia, vaikka jos synnyt %s kanssa, "
+"Ensisijainen tulitus kuluttaa %s-ammuksia, vaikka jos synnyt %s mukana, "
 "sinulla on jo vähän."
 
 #: qcsrc/common/weapons/weapon/shotgun.qh:34
@@ -10273,7 +10287,7 @@ msgstr "Alennettu"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_itemstime.qc:38
 msgid "Hide spawned items"
-msgstr "Piilota ilmestyneet esineet"
+msgstr "Piilota luodut esineet"
 
 #: qcsrc/menu/xonotic/dialog_hudpanel_itemstime.qc:40
 msgid "Hide big armor and health"
@@ -12178,7 +12192,7 @@ msgstr "Julkistajat"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_messages.qc:102
 msgid "Respawn countdown sounds"
-msgstr "Jälleensyntymisen laskentaäänet"
+msgstr "Uudelleensyntymisen laskentaäänet"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_messages.qc:105
 msgid "Killstreak sounds"
@@ -12506,7 +12520,7 @@ msgstr "Näytä 2D-päällisristikko zoomatessa"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:99
 msgid "Release zoom when you die or respawn"
-msgstr "Vapauta zoomaus kuollessa tai jälleensyntyessä"
+msgstr "Vapauta zoomaus kuollessa tai uudelleensyntyessä"
 
 #: qcsrc/menu/xonotic/dialog_settings_game_zooming.qc:103
 msgid "Release zoom when you switch weapons"
@@ -12643,7 +12657,7 @@ msgstr "Partikkelit"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:99
 msgid "Spawnpoint effects"
-msgstr "Syntypisteen tehosteet"
+msgstr "Syntymispisteen tehosteet"
 
 #: qcsrc/menu/xonotic/dialog_settings_graphics_dynamic.qc:100
 msgid "Particle effects at all spawn points and whenever a player spawns"
@@ -14427,11 +14441,11 @@ msgid ""
 "without weapon pickups on the map."
 msgstr ""
 "Pelaajille annetaan syntyessä asevalikoima sekä rajattomasti ammuksia, ilman "
-"asepoimintoja kartalla."
+"kerättäviä aseita kartalla."
 
 #: qcsrc/menu/xonotic/mutatortab.qc:300
 msgid "Enabled but pickups give no ammo"
-msgstr "Käytössä mutta poiminnat eivät anna ammuksia"
+msgstr "Käytössä mutta keräilyistä ei saa ammuksia"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:308
 msgid "Weapons stay on the map after they are picked up."
@@ -14525,7 +14539,7 @@ msgstr "Monia hauskoja muutoksia fysiikkaan ja liikkumiseen."
 
 #: qcsrc/menu/xonotic/mutatortab.qc:477
 msgid "Dynamic respawn time"
-msgstr "Dynaaminen jälleensyntymisaika"
+msgstr "Dynaaminen uudelleensyntymisaika"
 
 #: qcsrc/menu/xonotic/mutatortab.qc:480 qcsrc/menu/xonotic/mutatortab.qc:494
 #: qcsrc/menu/xonotic/mutatortab.qc:500

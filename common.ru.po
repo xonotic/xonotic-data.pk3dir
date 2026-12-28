@@ -14,6 +14,7 @@
 # Artem Vorotnikov <artem@vorotnikov.me>, 2015
 # berry, 2021,2023
 # Blueberr <igory.ygr200@gmail.com>, 2021,2023
+# Blueberr <igory.ygr200@gmail.com>, 2021,2023
 # Blueberr <igory.ygr200@gmail.com>, 2021
 # Blueberryy, 2021,2023
 # Blueberr <igory.ygr200@gmail.com>, 2021,2023
@@ -39,7 +40,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: 11fae04751cc88bf0b4daf15dbd7e33d_68cdff3, 2024\n"
+"Last-Translator: Andrei Stepanov, 2014-2026\n"
 "Language-Team: Russian (http://app.transifex.com/team-xonotic/xonotic/"
 "language/ru/)\n"
 "Language: ru\n"
@@ -195,7 +196,7 @@ msgstr "^1Для входа в игру — ^3%s"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
 msgid "join"
-msgstr ""
+msgstr "присоединиться"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
 #: qcsrc/client/hud/panel/infomessages.qc:226
@@ -14615,7 +14616,7 @@ msgstr "автовыбор команды"
 
 #: qcsrc/menu/xonotic/keybinder.qc:157
 msgid "join / team selection"
-msgstr ""
+msgstr "присоединиться / выбор команды"
 
 #: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
