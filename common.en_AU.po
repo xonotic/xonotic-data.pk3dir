@@ -20,7 +20,7 @@ msgstr ""
 "Report-Msgid-Bugs-To: \n"
 "POT-Creation-Date: 2026-12-27 07:22+0100\n"
 "PO-Revision-Date: 2013-09-12 16:53+0000\n"
-"Last-Translator: Stuart Young <cefiar@gmail.com>, 2016\n"
+"Last-Translator: k9er, 2024-2026\n"
 "Language-Team: English (Australia) (http://app.transifex.com/team-xonotic/"
 "xonotic/language/en_AU/)\n"
 "Language: en_AU\n"
@@ -173,7 +173,7 @@ msgstr "^1Press ^3%s^1 to join"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
 msgid "join"
-msgstr ""
+msgstr "join"
 
 #: qcsrc/client/hud/panel/infomessages.qc:141
 #: qcsrc/client/hud/panel/infomessages.qc:226
@@ -14501,7 +14501,7 @@ msgstr "auto-join team"
 
 #: qcsrc/menu/xonotic/keybinder.qc:157
 msgid "join / team selection"
-msgstr ""
+msgstr "join / team selection"
 
 #: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"

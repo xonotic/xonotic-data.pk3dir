@@ -3041,8 +3041,8 @@ msgid ""
 "%s is a mutator in which players below a certain health threshold (for "
 "example 25) will suffer blood loss."
 msgstr ""
-"%s on muovaaja, jossa tietyn ala-arvon (esim. 25) alittaneet pelaajat "
-"kärsivät verenhukasta."
+"%s on muovaaja, jossa tietyn terveyden ala-arvon (esim. 25) alittaneet "
+"pelaajat kärsivät verenhukasta."
 
 #: qcsrc/common/mutators/mutator/bloodloss/bloodloss.qc:77
 msgid ""
@@ -3358,8 +3358,8 @@ msgid ""
 "Enable buff pickups (random bonuses like %s and %s) on the maps that support "
 "them."
 msgstr ""
-"Kytke päälle kerättävät tehonlisäykset (satunnaisia bonuksia, kuten %s ja "
-"%s.) niitä tukevissa kartoissa."
+"Kytke päälle kerättävät tehostukset (satunnaisia bonuksia, kuten %s ja %s.) "
+"niitä tukevissa kartoissa."
 
 #: qcsrc/common/mutators/mutator/buffs/ui_buffs.qh:6 qcsrc/common/util.qc:311
 #: qcsrc/menu/xonotic/guide/guide.qh:15
@@ -4405,7 +4405,7 @@ msgid ""
 msgstr ""
 "Tehonlisäys %slisää liikkumisnopeutta, hyökkäysnopeutta ja terveyden "
 "palautumisnopeutta vahvistuksen ollessa päällä. Se kuitenkin tekee sinusta "
-"myös hieman alttiimman tuleville hyökkäyksille."
+"myös hieman alttiimman kohtituleville hyökkäyksille."
 
 #: qcsrc/common/mutators/mutator/powerups/powerup/speed.qh:48
 #: qcsrc/common/mutators/mutator/powerups/powerup/speed.qh:51
@@ -4613,9 +4613,9 @@ msgid ""
 "However, unlike the normal %s buff, when this mutator is enabled players' "
 "health can go way above the usual limit of 200."
 msgstr ""
-"Muovaaja %s antaa kaikille pelaajille pysyvän version tehonlisäyksestä %s. "
-"Toisin kuin normaali %s-tehonlisäys, kun tämä muovaaja on käytössä, "
-"pelaajien terveys voi mennä perusrajan 200 yli."
+"Muovaaja %s antaa kaikille pelaajille pysyvän version tehostuksesta %s. "
+"Toisin kuin normaali %s-tehostus, kun tämä muovaaja on käytössä, pelaajien "
+"terveys voi mennä perusrajan 200 yli."
 
 #: qcsrc/common/mutators/mutator/vampire/vampire.qc:12
 #, c-format
@@ -14304,7 +14304,7 @@ msgstr "liity joukkueeseen automaattisesti"
 
 #: qcsrc/menu/xonotic/keybinder.qc:157
 msgid "join / team selection"
-msgstr ""
+msgstr "liity / joukkuevalinta"
 
 #: qcsrc/menu/xonotic/keybinder.qc:162
 msgid "drop key/flag, exit vehicle"
