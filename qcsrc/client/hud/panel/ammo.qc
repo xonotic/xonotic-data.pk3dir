@@ -48,12 +48,9 @@ string HUD_Ammo_GetText(int ammo, bool infinite)
 
 void DrawNadeProgressBar(vector myPos, vector mySize, float progress, vector color)
 {
-	HUD_Panel_DrawProgressBar(
-		myPos + eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x,
-		mySize - eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x,
-		autocvar_hud_panel_ammo_progressbar_name,
-		progress, 0, 0, color,
-		autocvar_hud_progressbar_alpha * panel_fg_alpha, DRAWFLAG_NORMAL);
+	myPos.x  += autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x;
+	mySize.x -= autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x;
+	HUD_Panel_DrawProgressBar(myPos, mySize, autocvar_hud_panel_ammo_progressbar_name, progress, 0, 0, color, autocvar_hud_progressbar_alpha * panel_fg_alpha, DRAWFLAG_NORMAL);
 }
 
 void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent, bool isInfinite)
@@ -83,13 +80,15 @@ void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent
 	vector iconPos, textPos;
 	if (autocvar_hud_panel_ammo_iconalign)
 	{
-		iconPos = myPos + eX * 2 * mySize.y;
+		iconPos = myPos;
 		textPos = myPos;
+		iconPos.x += mySize.y * 2;
 	}
 	else
 	{
 		iconPos = myPos;
-		textPos = myPos + eX * mySize.y;
+		textPos = myPos;
+		textPos.x += mySize.y;
 	}
 
 	bool isShadowed = (ammo <= 0 && !isCurrent && !isInfinite);
@@ -111,15 +110,21 @@ void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent
 		drawpic_aspect_skin(myPos, "ammo_current_bg", mySize, '1 1 1', panel_fg_alpha, DRAWFLAG_NORMAL);
 
 	if (ammo > 0 && autocvar_hud_panel_ammo_progressbar)
-		HUD_Panel_DrawProgressBar(myPos + eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x, mySize - eX * autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x, autocvar_hud_panel_ammo_progressbar_name, ammo / autocvar_hud_panel_ammo_maxammo, 0, 0, HUD_Ammo_GetColor_ForBar(ammoType, textColor), autocvar_hud_progressbar_alpha * alpha, DRAWFLAG_NORMAL);
+	{
+		vector barPos  = myPos;
+		vector barSize = mySize;
+		barPos.x  += autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x;
+		barSize.x -= autocvar_hud_panel_ammo_progressbar_xoffset * mySize.x;
+		HUD_Panel_DrawProgressBar(barPos, barSize, autocvar_hud_panel_ammo_progressbar_name, ammo / autocvar_hud_panel_ammo_maxammo, 0, 0, HUD_Ammo_GetColor_ForBar(ammoType, textColor), autocvar_hud_progressbar_alpha * alpha, DRAWFLAG_NORMAL);
+	}
 
 	if (autocvar_hud_panel_ammo_text)
 	{
 		string text = HUD_Ammo_GetText(ammo, isInfinite);
-		drawstring_aspect(textPos, text, eX * (2/3) * mySize.x + eY * mySize.y, HUD_Ammo_GetColor_ForText(ammoType, textColor), alpha, DRAWFLAG_NORMAL);
+		drawstring_aspect(textPos, text, vec2(mySize.x * (2/3), mySize.y), HUD_Ammo_GetColor_ForText(ammoType, textColor), alpha, DRAWFLAG_NORMAL);
 	}
 
-	drawpic_aspect_skin(iconPos, ammoType.m_icon, '1 1 0' * mySize.y, iconColor, alpha, DRAWFLAG_NORMAL);
+	drawpic_aspect_skin(iconPos, ammoType.m_icon, vec2(mySize.y, mySize.y), iconColor, alpha, DRAWFLAG_NORMAL);
 }
 
 int nade_prevstatus;
@@ -134,7 +139,7 @@ void HUD_Ammo(bool should_draw)
 		return;
 	if (!autocvar__hud_configure)
 	{
-		if ((!autocvar_hud_panel_ammo) || (spectatee_status == -1))
+		if (!autocvar_hud_panel_ammo || spectatee_status == -1)
 			return;
 		if (STAT(HEALTH) <= 0 && autocvar_hud_panel_ammo_hide_ondeath)
 			return;
@@ -144,7 +149,7 @@ void HUD_Ammo(bool should_draw)
 
 	draw_beginBoldFont();
 
-	vector pos = panel_pos;
+	vector myPos = panel_pos;
 	vector mySize = panel_size;
 
 	if (autocvar_hud_panel_ammo_dynamichud)
@@ -154,38 +159,33 @@ void HUD_Ammo(bool should_draw)
 	HUD_Panel_DrawBg();
 	if (panel_bg_padding)
 	{
-		pos += '1 1 0' * panel_bg_padding;
+		myPos  += '1 1 0' * panel_bg_padding;
 		mySize -= '2 2 0' * panel_bg_padding;
 	}
 
-	int rows = 0, columns, row, column;
-	float nade_cnt = STAT(NADE_BONUS), nade_score = STAT(NADE_BONUS_SCORE);
+	int total_ammo_count = (autocvar_hud_panel_ammo_onlycurrent)
+		? 1
+		: AMMO_COUNT;
+
+	float nade_cnt = STAT(NADE_BONUS);
+	float nade_score = STAT(NADE_BONUS_SCORE);
 	bool draw_nades = (nade_cnt > 0 || nade_score > 0);
-	float nade_statuschange_elapsedtime;
-	int total_ammo_count;
-
-	vector ammo_size;
-	if (autocvar_hud_panel_ammo_onlycurrent)
-		total_ammo_count = 1;
-	else
-		total_ammo_count = AMMO_COUNT;
-
 	if (draw_nades)
 	{
 		++total_ammo_count;
-		if (nade_cnt != nade_prevframe)
+		if (nade_prevframe != nade_cnt)
 		{
-			nade_statuschange_time = time;
-			nade_prevstatus = nade_prevframe;
 			nade_prevframe = nade_cnt;
+			nade_prevstatus = nade_prevframe;
+			nade_statuschange_time = time;
 		}
 	}
 	else
 		nade_prevstatus = nade_prevframe = nade_statuschange_time = 0;
 
-	rows = HUD_GetRowCount(total_ammo_count, mySize, 3);
-	columns = ceil(total_ammo_count / rows);
-	ammo_size = vec2(mySize.x / columns, mySize.y / rows);
+	int rows = HUD_GetRowCount(total_ammo_count, mySize, 3);
+	int columns = ceil(total_ammo_count / rows);
+	vector ammo_size = vec2(mySize.x / columns, mySize.y / rows);
 
 	vector offset = '0 0 0';
 	float newSize;
@@ -193,35 +193,28 @@ void HUD_Ammo(bool should_draw)
 	{
 		newSize = 3 * ammo_size.y;
 		offset.x = ammo_size.x - newSize;
-		pos.x += offset.x * 0.5;
+		myPos.x += offset.x * 0.5;
 		ammo_size.x = newSize;
 	}
 	else
 	{
 		newSize = 1/3 * ammo_size.x;
 		offset.y = ammo_size.y - newSize;
-		pos.y += offset.y * 0.5;
+		myPos.y += offset.y * 0.5;
 		ammo_size.y = newSize;
 	}
 
 	entity wepent = viewmodels[0]; // TODO: unhardcode
 
 	Weapon wep = wepent.switchweapon;
-	int i;
 	bool infinite_ammo = (STAT(ITEMS) & IT_UNLIMITED_AMMO);
-	row = column = 0;
+	int row = 0, column = 0;
 	if (autocvar_hud_panel_ammo_onlycurrent)
 	{
 		if (autocvar__hud_configure)
-			DrawAmmoItem(pos, ammo_size, RES_ROCKETS, true, false);
+			DrawAmmoItem(myPos, ammo_size, RES_ROCKETS,   true, false);
 		else
-			DrawAmmoItem(
-				pos,
-				ammo_size,
-				wep.ammo_type,
-				true,
-				infinite_ammo
-			);
+			DrawAmmoItem(myPos, ammo_size, wep.ammo_type, true, infinite_ammo);
 
 		++row;
 		if (row >= rows)
@@ -236,7 +229,7 @@ void HUD_Ammo(bool should_draw)
 		IL_EACH(default_order_resources, it.instanceOfAmmoResource && !it.m_hidden,
 		{
 			DrawAmmoItem(
-				pos + vec2(column * (ammo_size.x + offset.x), row * (ammo_size.y + offset.y)),
+				myPos + vec2(column * (ammo_size.x + offset.x), row * (ammo_size.y + offset.y)),
 				ammo_size,
 				it,
 				(wep.ammo_type == it),
@@ -254,10 +247,8 @@ void HUD_Ammo(bool should_draw)
 
 	if (draw_nades)
 	{
-		nade_statuschange_elapsedtime = time - nade_statuschange_time;
-
-		float f = bound(0, nade_statuschange_elapsedtime * 2, 1);
-		DrawAmmoNades(pos + vec2(column * (ammo_size.x + offset.x), row * (ammo_size.y + offset.y)), ammo_size, nade_prevstatus < nade_cnt && nade_cnt != 0 && f < 1, f);
+		float f = bound(0, (time - nade_statuschange_time) * 2, 1);
+		DrawAmmoNades(myPos + vec2(column * (ammo_size.x + offset.x), row * (ammo_size.y + offset.y)), ammo_size, (nade_prevstatus < nade_cnt && nade_cnt != 0 && f < 1), f);
 	}
 
 	draw_endBoldFont();
