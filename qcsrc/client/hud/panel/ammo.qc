@@ -65,7 +65,7 @@ void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent
 	if (autocvar__hud_configure)
 	{
 		isCurrent = (ammoType == RES_ROCKETS); // Rockets always current
-		ammo = 60;
+		ammo = autocvar_hud_panel_ammo_maxammo;
 	}
 	else
 		ammo = getstati(GetAmmoStat(ammoType));
@@ -73,23 +73,16 @@ void DrawAmmoItem(vector myPos, vector mySize, Resource ammoType, bool isCurrent
 	if (!isCurrent)
 	{
 		float scale = bound(0.01, autocvar_hud_panel_ammo_noncurrent_scale, 1);
-		myPos += (mySize - mySize * scale) * 0.5;
+		myPos += mySize * (1 - scale) * 0.5;
 		mySize *= scale;
 	}
 
-	vector iconPos, textPos;
+	vector iconPos = myPos;
+	vector textPos = myPos;
 	if (autocvar_hud_panel_ammo_iconalign)
-	{
-		iconPos = myPos;
-		textPos = myPos;
 		iconPos.x += mySize.y * 2;
-	}
 	else
-	{
-		iconPos = myPos;
-		textPos = myPos;
 		textPos.x += mySize.y;
-	}
 
 	bool isShadowed = (ammo <= 0 && !isCurrent && !isInfinite);
 
@@ -185,70 +178,66 @@ void HUD_Ammo(bool should_draw)
 
 	int rows = HUD_GetRowCount(total_ammo_count, mySize, 3);
 	int columns = ceil(total_ammo_count / rows);
-	vector ammo_size = vec2(mySize.x / columns, mySize.y / rows);
 
-	vector offset = '0 0 0';
-	float newSize;
-	if (ammo_size.x / ammo_size.y > 3)
+	vector itemSize = vec2(mySize.x / columns, mySize.y / rows);
+
+	vector offset;
+	if (itemSize.x / itemSize.y > 3)
 	{
-		newSize = 3 * ammo_size.y;
-		offset.x = ammo_size.x - newSize;
+		float newSize = itemSize.y * 3;
+		offset = vec2(itemSize.x - newSize, 0);
 		myPos.x += offset.x * 0.5;
-		ammo_size.x = newSize;
+		itemSize.x = newSize;
 	}
 	else
 	{
-		newSize = 1/3 * ammo_size.x;
-		offset.y = ammo_size.y - newSize;
+		float newSize = itemSize.x * (1/3);
+		offset = vec2(0, itemSize.y - newSize);
 		myPos.y += offset.y * 0.5;
-		ammo_size.y = newSize;
+		itemSize.y = newSize;
 	}
+
+	vector itemPos = myPos;
+	offset += itemSize;
 
 	entity wepent = viewmodels[0]; // TODO: unhardcode
 
 	Weapon wep = wepent.switchweapon;
 	bool infinite_ammo = (STAT(ITEMS) & IT_UNLIMITED_AMMO);
-	int row = 0, column = 0;
+	int row = 0;
+#define AMMO_GO_TO_NEXT_POS() \
+	if (row == rows - 1) \
+	{ \
+		row = 0; \
+		itemPos.y  = myPos.y; \
+		itemPos.x += offset.x; \
+	} \
+	else \
+	{ \
+		++row; \
+		itemPos.y += offset.y; \
+	}
+
 	if (autocvar_hud_panel_ammo_onlycurrent)
 	{
 		if (autocvar__hud_configure)
-			DrawAmmoItem(myPos, ammo_size, RES_ROCKETS,   true, false);
+			DrawAmmoItem(itemPos, itemSize, RES_ROCKETS,   true, false);
 		else
-			DrawAmmoItem(myPos, ammo_size, wep.ammo_type, true, infinite_ammo);
-
-		++row;
-		if (row >= rows)
-		{
-			row = 0;
-			++column;
-		}
+			DrawAmmoItem(itemPos, itemSize, wep.ammo_type, true, infinite_ammo);
+		AMMO_GO_TO_NEXT_POS();
 	}
 	else
-	{
-		row = column = 0;
 		IL_EACH(default_order_resources, it.instanceOfAmmoResource && !it.m_hidden,
 		{
-			DrawAmmoItem(
-				myPos + vec2(column * (ammo_size.x + offset.x), row * (ammo_size.y + offset.y)),
-				ammo_size,
-				it,
-				(wep.ammo_type == it),
-				infinite_ammo
-			);
-
-			++row;
-			if (row >= rows)
-			{
-				row = 0;
-				++column;
-			}
+			DrawAmmoItem(itemPos, itemSize, it, (wep.ammo_type == it), infinite_ammo);
+			AMMO_GO_TO_NEXT_POS();
 		});
-	}
+#undef AMMO_GO_TO_NEXT_POS
 
 	if (draw_nades)
 	{
 		float f = bound(0, (time - nade_statuschange_time) * 2, 1);
-		DrawAmmoNades(myPos + vec2(column * (ammo_size.x + offset.x), row * (ammo_size.y + offset.y)), ammo_size, (nade_prevstatus < nade_cnt && nade_cnt != 0 && f < 1), f);
+		DrawAmmoNades(itemPos, itemSize, (nade_prevstatus < nade_cnt && nade_cnt != 0 && f < 1), f);
 	}
 
 	draw_endBoldFont();
