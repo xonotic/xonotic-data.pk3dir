@@ -420,7 +420,11 @@ void Weapons_Draw(
 
 	// draw the background, then change the virtual size of it to better fit other items inside
 	if (autocvar_hud_panel_weapons_dynamichud)
+	{
 		HUD_Scale_Enable();
+		if (hud_scale_current != '1 1 0' || hud_shift_current != '0 0 0')
+			offscreen = false; // dynamichud effects may bring the panel on screen
+	}
 	else
 		HUD_Scale_Disable();
 	HUD_Panel_DrawBg();
@@ -488,7 +492,7 @@ void Weapons_Draw(
 	// NOTE: it lags 1 frame behind because it gets drawn in the position calculated in the previous frame
 	// but it's unnoticeable with fps >= 60. Fixing it would require duplicating the main for loop just to calculate
 	// weapon_pos_current so I didn't (terencehill)
-	if (panel_switchweapon)
+	if (panel_switchweapon && !autocvar__hud_configure)
 		drawpic_aspect_skin(weapon_pos_current, "weapon_current_bg", weapon_size, '1 1 1', panel_fg_alpha, DRAWFLAG_NORMAL);
 
 	for (int i = 0; i <= WEP_LAST-WEP_FIRST; ++i)
@@ -537,6 +541,8 @@ void Weapons_Draw(
 			else if (weapon_ofs_current.x < weapon_ofs.x)
 				weapon_ofs_current.x = min(weapon_ofs.x, weapon_ofs_current.x + switch_speed * (weapon_ofs.x - weapon_ofs_current.x));
 			weapon_pos_current = panel_pos + weapon_ofs_current;
+			if (autocvar__hud_configure) // draw bg of the current weapon in the current frame so that it doesn't lag behind while dragging the panel
+				drawpic_aspect_skin(weapon_pos_current, "weapon_current_bg", weapon_size, '1 1 1', panel_fg_alpha, DRAWFLAG_NORMAL);
 		}
 		vector weapon_pos = panel_pos + weapon_ofs;
 
