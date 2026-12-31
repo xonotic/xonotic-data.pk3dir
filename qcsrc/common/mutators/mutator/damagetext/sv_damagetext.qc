@@ -1,4 +1,5 @@
 #include "sv_damagetext.qh"
+#include <common/mvdemo.qh>
 
 AUTOCVAR(sv_damagetext, int, 2, "\\\"0\\\" = disable damage text, \\\"1\\\" = show damage text to spectators, \\\"2\\\" = also to the attacker, \\\"3\\\" = show damage text to all players");
 
@@ -29,14 +30,26 @@ bool write_damagetext(entity this, entity client, int sf)
 	float health = this.dent_net_health;
 	float armor = this.dent_net_armor;
 	float potential_damage = this.dent_net_potential;
-	if (!(
-		(SV_DAMAGETEXT_ALL()) ||
-		(SV_DAMAGETEXT_PLAYERS() && client == attacker) ||
-		(SV_DAMAGETEXT_SPECTATORS_ONLY() && IS_SPEC(client) && client.enemy == attacker) ||
-		(SV_DAMAGETEXT_SPECTATORS_ONLY() && IS_OBSERVER(client))
-	)) return false;
+	if (IS_RECORDER(client))
+	{
+		// multiview demo recorder: every damage text, with what the playback client needs to apply
+		// the visibility rule above for the watched player
+		WriteMVPrefix(MSG_ENTITY);
+		WriteHeader(MSG_ENTITY, damagetext);
+		WriteShort(MSG_ENTITY, etof(attacker)); // MV block: attacker entnum, visibility mode
+		WriteByte(MSG_ENTITY, (SV_DAMAGETEXT_ALL() ? 1 : 0) | (SV_DAMAGETEXT_PLAYERS() ? 2 : 0) | (SV_DAMAGETEXT_SPECTATORS_ONLY() ? 4 : 0));
+	}
+	else
+	{
+		if (!(
+			(SV_DAMAGETEXT_ALL()) ||
+			(SV_DAMAGETEXT_PLAYERS() && client == attacker) ||
+			(SV_DAMAGETEXT_SPECTATORS_ONLY() && IS_SPEC(client) && client.enemy == attacker) ||
+			(SV_DAMAGETEXT_SPECTATORS_ONLY() && IS_OBSERVER(client))
+		)) return false;
 
-	WriteHeader(MSG_ENTITY, damagetext);
+		WriteHeader(MSG_ENTITY, damagetext);
+	}
 	WriteByte(MSG_ENTITY, etof(hit));
 	WriteInt24_t(MSG_ENTITY, deathtype);
 	WriteByte(MSG_ENTITY, flags);

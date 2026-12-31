@@ -8,7 +8,7 @@ MUTATOR_HOOKFUNCTION(cl_lms, DrawInfoMessages)
 {
 	if(!warmup_stage && ISGAMETYPE(LMS))
 	{
-		entity sk = playerslots[player_localnum];
+		entity sk = playerslots[View_SelfSlot()];
 		vector pos = M_ARGV(0, vector);
 		vector mySize = M_ARGV(1, vector);
 		vector fontsize = '0.2 0.2 0' * mySize.y;

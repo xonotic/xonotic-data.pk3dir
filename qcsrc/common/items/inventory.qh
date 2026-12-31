@@ -1,6 +1,7 @@
 #pragma once
 
 #include "all.qh"
+#include <common/mvdemo.qh>
 
 #ifdef GAMEQC
 CLASS(Inventory, Object)
@@ -38,6 +39,7 @@ STATIC_INIT(Inventory)
 
 #ifdef CSQC
 #include <client/hud/panel/pickup.qh>
+#include <client/mvdemo.qh>
 
 Inventory g_inventory;
 
@@ -47,11 +49,31 @@ void Inventory_remove(entity this)
         g_inventory = NULL;
 }
 
+/** reads the item groups; notify_pickup: report gains to the pickup panel */
+void Inventory_ReadBody(entity this, bool notify_pickup);
+
 NET_HANDLE(ENT_CLIENT_INVENTORY, bool isnew)
 {
     make_pure(this);
+    if (net_mv)
+    {
+        // multiview demo recorder copy: every player's inventory, tagged with the player
+        int owner = ReadByte();
+        MVD_Inventory_Attach(this, owner);
+        bool visible = MVD_OwnerVisible(owner);
+        Inventory_ReadBody(this, visible);
+        if (visible)
+            g_inventory = this;
+        return true;
+    }
     g_inventory = this;
     this.entremove = Inventory_remove;
+    Inventory_ReadBody(this, true);
+    return true;
+}
+
+void Inventory_ReadBody(entity this, bool notify_pickup)
+{
     const int majorBits = Readbits(Inventory_groups_major);
     for (int i = 0; i < Inventory_groups_major; ++i) {
         if (!(majorBits & BIT(i))) {
@@ -67,11 +89,11 @@ NET_HANDLE(ENT_CLIENT_INVENTORY, bool isnew)
             int prev = this.(fld);
             int next = this.(fld) = ReadByte();
 
-            Pickup_Update(it, next - prev);
+            if (notify_pickup)
+                Pickup_Update(it, next - prev);
             LOG_DEBUGF("%s: %.0f -> %.0f", it.m_name, prev, next);
         }
     }
-    return true;
 }
 
 NET_HANDLE(TE_CSQC_WEAPONPICKUP, bool isnew)
@@ -84,7 +106,9 @@ NET_HANDLE(TE_CSQC_WEAPONPICKUP, bool isnew)
 
 #ifdef SVQC
 int minorBitsArr[Inventory_groups_major];
-void Inventory_Write(Inventory data, Inventory store)
+/** Writes the items of data that differ from store. store may be NULL (all zeros);
+ * commit copies data into store (store must then be non-NULL). */
+void Inventory_Write_Ex(Inventory data, Inventory store, bool commit)
 {
     if (!data) {
         WriteShort(MSG_ENTITY, 0);
@@ -98,8 +122,9 @@ void Inventory_Write(Inventory data, Inventory store)
     int majorBits = 0;
     FOREACH(Items, true, {
         .int fld = inv_items[it.m_id];
-        const bool changed = store.(fld) != data.(fld);
-        store.(fld) = data.(fld);
+        const bool changed = (store ? store.(fld) : 0) != data.(fld);
+        if (commit)
+            store.(fld) = data.(fld);
         if (changed) {
 			int maj = G_MAJOR(it.m_id);
 			majorBits = BITSET(majorBits, BIT(maj), true);
@@ -125,15 +150,47 @@ void Inventory_Write(Inventory data, Inventory store)
 		}
 	}
 }
+
+void Inventory_Write(Inventory data, Inventory store) { Inventory_Write_Ex(data, store, true); }
 #endif
 
 #undef G_MAJOR
 #undef G_MINOR
 
 #ifdef SVQC
+void Inventory_clear(entity store);
+
+/** Delta base of the multiview demo recorder (on the networked Inventory, created lazily) */
+.Inventory mvd_inventory_store;
+
 bool Inventory_Send(Inventory this, Client to, int sf)
 {
     TC(Inventory, this);
+    if (IS_RECORDER(to))
+    {
+        // every player's inventory, tagged with the player, against a separate recorder delta base
+        entity mv_owner = this.owner.m_client; // this.owner is the PlayerState
+        if (!IS_CLIENT(mv_owner) || PS(mv_owner) != this.owner)
+            return false; // Inventory_customize normally filters these out already
+        WriteMVPrefix(MSG_ENTITY);
+        WriteHeader(MSG_ENTITY, ENT_CLIENT_INVENTORY);
+        WriteByte(MSG_ENTITY, etof(mv_owner)); // MV block: owner entnum
+        if (MVDEMO_KEYFRAME)
+            Inventory_Write_Ex(this, NULL, false); // fresh viewer: empty base, nothing committed
+        else
+        {
+            if (!this.mvd_inventory_store) // normally created by Inventory_MVStore outside SendEntity
+                this.mvd_inventory_store = NEW(Inventory);
+            if (this.mvd_inventory_store.mvd_store_session != mvdemo_session)
+            {
+                // new recording: start from an empty base
+                Inventory_clear(this.mvd_inventory_store);
+                this.mvd_inventory_store.mvd_store_session = mvdemo_session;
+            }
+            Inventory_Write_Ex(this, this.mvd_inventory_store, true);
+        }
+        return true;
+    }
     WriteHeader(MSG_ENTITY, ENT_CLIENT_INVENTORY);
     TC(PlayerState, this.owner);
     Inventory_Write(this, to.inventory_store);
@@ -142,8 +199,36 @@ bool Inventory_Send(Inventory this, Client to, int sf)
 
 bool Inventory_customize(entity this, entity client)
 {
+    if (IS_RECORDER(client))
+    {
+        // superset: the recorder gets the inventory of every connected player. Checked here and not in
+        // Inventory_Send: DP only calls SendEntity when SendFlags are set, so a "return false" there
+        // never removes the entity from the recorder's stream when its owner leaves. PlayerStates are
+        // not freed on disconnect (stock): an orphan keeps m_client = the edict, which a new occupant
+        // of the slot reuses, hence the PS() check.
+        entity mv_owner = this.owner.m_client; // this.owner is the PlayerState
+        return IS_CLIENT(mv_owner) && PS(mv_owner) == this.owner;
+    }
     // sends to spectators too!
     return (PS(client) && PS(client).inventory == this);
+}
+
+/** Creates the recorder delta base of an inventory. Must not happen lazily in Inventory_Send: spawn()
+ * inside the recorder's SendEntity pass can grow the engine edict array mid-pass (tick CPU spikes). */
+void Inventory_MVStore(Inventory inv)
+{
+    if (inv && !inv.mvd_inventory_store)
+        inv.mvd_inventory_store = NEW(Inventory);
+}
+/** The networked inventory a client owns, NULL if none (a spectator's PS is its spectatee's) */
+entity Inventory_OwnedBy(entity player)
+{
+    return (PS(player) && PS(player).m_client == player) ? PS(player).inventory : NULL;
+}
+/** Inventory_MVStore for the inventory a client owns (MVDemo_Frame) */
+void Inventory_MVStoreFor(entity player)
+{
+    Inventory_MVStore(Inventory_OwnedBy(player));
 }
 
 void Inventory_new(PlayerState this)
@@ -153,9 +238,16 @@ void Inventory_new(PlayerState this)
 	this.inventory = inv;
 	inv.owner = this;
 	Net_LinkEntity(inv, false, 0, Inventory_Send);
+	if (MVDEMO_RECORDING) // only while recording: with sv_mvdemo 0 the edict layout stays stock
+		Inventory_MVStore(inv);
 }
 
-void Inventory_delete(entity e) { delete(e.inventory); }
+void Inventory_delete(entity e)
+{
+    if (e.inventory.mvd_inventory_store)
+        delete(e.inventory.mvd_inventory_store);
+    delete(e.inventory);
+}
 void Inventory_update(entity e) { e.inventory.SendFlags = 0xFFFFFF; }
 
 void Inventory_pickupitem(Pickup this, entity player)

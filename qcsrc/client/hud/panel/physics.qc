@@ -66,7 +66,8 @@ void HUD_Physics(bool should_draw)
 	bool is_local = !(spectatee_status > 0 || isdemo());
 	entity strafeplayer = StrafeHUD_GetStrafeplayer(is_local);
 
-	if (!csqcplayer || !strafeplayer)
+	// multiview demos have no csqcplayer; strafeplayer is the POV and pmove_vel its velocity
+	if (!strafeplayer || (!mvd_active && !csqcplayer))
 		return;
 
 	// draw physics hud
@@ -82,7 +83,7 @@ void HUD_Physics(bool should_draw)
 		: min(autocvar_hud_panel_physics_text_scale, 1);
 
 	// compute speed
-	vector strafevelocity = csqcplayer.velocity;
+	vector strafevelocity = mvd_active ? pmove_vel : csqcplayer.velocity;
 	float conversion_factor = GetSpeedUnitFactor(autocvar_hud_speed_unit);
 	float speed, speed2d;
 	float max_speed = floor(autocvar_hud_panel_physics_speed_max * conversion_factor + 0.5);

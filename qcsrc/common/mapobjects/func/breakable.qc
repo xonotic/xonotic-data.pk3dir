@@ -1,4 +1,5 @@
 #include "breakable.qh"
+#include <common/mvdemo.qh>
 #ifdef SVQC
 
 #include <server/damage.qh>
@@ -187,7 +188,7 @@ void func_breakable_behave_restore(entity this)
 
 void func_breakable_init_for_player(entity this, entity player)
 {
-	if (this.noise1 && this.state == STATE_ALIVE && IS_REAL_CLIENT(player))
+	if (this.noise1 && this.state == STATE_ALIVE && (IS_REAL_CLIENT(player) || IS_RECORDER(player)))
 	{
 		msg_entity = player;
 		soundto (MSG_ONE, this, CH_TRIGGER_SINGLE, this.noise1, VOL_BASE, ATTEN_NORM, 0);

@@ -2,4 +2,5 @@
 
 #ifdef SVQC
 int autocvar_sv_itemstime;
+void Item_ItemsTime_SetTimesForPlayer(entity e);
 #endif

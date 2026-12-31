@@ -30,6 +30,7 @@
 #include <server/hook.qh>
 #include <server/main.qh>
 #include <server/mutators/_mod.qh>
+#include <server/mvdemo.qh>
 #include <server/portals.qh>
 #include <server/teamplay.qh>
 #include <server/weapons/accuracy.qh>
@@ -609,6 +610,7 @@ void PlayerDamage(entity this, entity inflictor, entity attacker, float damage, 
 			});
 		}
 		MUTATOR_CALLHOOK(PlayerDied, this, attacker);
+		MVDemo_PlayerDied(this, attacker);
 	}
 }
 

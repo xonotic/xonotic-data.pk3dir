@@ -1,4 +1,5 @@
 #include "spawnpoints.qh"
+#include <common/mvdemo.qh>
 
 #include <common/constants.qh>
 #include <common/gametypes/_mod.qh>
@@ -33,6 +34,10 @@ bool SpawnEvent_Send(entity this, entity to, int sf)
 {
 	float send;
 
+	// multiview demo recorder: the owner-only variant, tagged with the owner (the header follows the prefix)
+	bool mv = (!autocvar_g_spawn_alloweffects && IS_RECORDER(to));
+	if (mv)
+		WriteMVPrefix(MSG_ENTITY);
 	WriteHeader(MSG_ENTITY, ENT_CLIENT_SPAWNEVENT);
 
 	if(autocvar_g_spawn_alloweffects)
@@ -45,6 +50,12 @@ bool SpawnEvent_Send(entity this, entity to, int sf)
 	}
 	else if((to == this.owner) || (IS_SPEC(to) && (to.enemy == this.owner)) )
 	{
+		WriteByte(MSG_ENTITY, 0);
+		send = true;
+	}
+	else if (mv)
+	{
+		WriteByte(MSG_ENTITY, etof(this.owner)); // MV block: owner entnum
 		WriteByte(MSG_ENTITY, 0);
 		send = true;
 	}

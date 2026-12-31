@@ -1,6 +1,7 @@
 #include "main.qh"
 
 #include <client/command/cl_cmd.qh>
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
 #include <client/hud/_mod.qh>
 #include <client/hud/panel/centerprint.qh>
@@ -113,6 +114,8 @@ void CSQC_Init(float apilevel, string enginename, float engineversion)
 	// XONRELEASE: default values for <= 0.8.6 can be removed after next release
 	registercvar("hud_panel_checkpoints_pos", "0.700000 0.190000");
 	registercvar("hud_panel_checkpoints_size", "0.250000 0.170000");
+	registercvar("hud_panel_demotimeline_pos", "0.220000 0.120000");
+	registercvar("hud_panel_demotimeline_size", "0.440000 0.095000");
 
 	gametype = NULL;
 
@@ -157,11 +160,17 @@ void CSQC_Init(float apilevel, string enginename, float engineversion)
 
 	hud_skin_path = strzone(strcat("gfx/hud/", autocvar_hud_skin));
 	LoadMenuSkinValues();
+
+	Multiview_Init(); // last: may OR restored hooks into calledhooks
 }
 
 // CSQC_Shutdown : Called every time the CSQC code is shutdown (changing maps, quitting, etc)
 void Shutdown()
 {
+	Multiview_Shutdown(); // first: leaves the multiview free camera before camera_active is looked at below,
+	                      // and saves the held timeline keys for a seek's VM restart
+	DemoTimeline_Shutdown();
+
 	WarpZone_Shutdown();
 
 	delete(teams);
@@ -205,7 +214,7 @@ void Shutdown()
 			localcmd(strcat("cl_matchcount ", itos(gamecount + 1), "\n"));
 			//cvar_set("cl_matchcount", itos(gamecount + 1));
 		}
-		else
+		else if (!(cvar("cl_demo_multiview") && cvar("cl_demo_seeking"))) // not for a multiview seek's VM restart
 			localcmd("\ncl_hook_demoend\n");
 
 		calledhooks |= HOOK_END; // mark the hook as having fired
@@ -417,7 +426,7 @@ bool SetTeam(entity o, int Team)
 	return false;
 }
 
-void Playerchecker_Think(entity this)
+void Playerchecker_Update()
 {
 	int i;
 	entity e;
@@ -456,6 +465,11 @@ void Playerchecker_Think(entity this)
 			}
 		}
 	}
+}
+
+void Playerchecker_Think(entity this)
+{
+	Playerchecker_Update();
 	this.nextthink = time + 0.2;
 }
 
@@ -496,6 +510,12 @@ void Release_Common_Keys()
 float CSQC_InputEvent(int bInputType, float nPrimary, float nSecondary)
 {
 	TC(int, bInputType);
+	// multiview keys (players, free camera, legend, player list) before the generic demo timeline keys
+	if (Multiview_InputEvent(bInputType, nPrimary, nSecondary))
+		return true;
+	if (DemoTimeline_InputEvent(bInputType, nPrimary, nSecondary))
+		return true;
+
 	bool override = false;
 
 	override |= HUD_Scoreboard_InputEvent(bInputType, nPrimary, nSecondary);
@@ -700,9 +720,30 @@ void ignore_list_apply()
 		strfree(ignore_list);
 }
 
+void SpectateeStatus_Set(int newstatus)
+{
+	if(newstatus != spectatee_status)
+	{
+		hud_dynamic_shake_factor = -1;
+		spectatee_status_changed_time = time;
+	}
+	if (autocvar_hud_panel_healtharmor_progressbar_gfx)
+	{
+		if ( (spectatee_status == -1 && newstatus > 0) //before observing, now spectating
+		  || (spectatee_status > 0 && newstatus > 0 && spectatee_status != newstatus) //changed spectated player
+		)
+			prev_p_health = -1;
+		else if(spectatee_status && !newstatus) //before observing/spectating, now playing
+			prev_health = -1;
+	}
+	spectatee_status = newstatus;
+}
+
 NET_HANDLE(ENT_CLIENT_CLIENTDATA, bool isnew)
 {
 	make_pure(this);
+	if (net_mv)
+		return MVD_ClientData_Read(this); // multiview demo: a player's data, kept in that player's store
 	int newspectatee_status;
 
 	int f = ReadByte();
@@ -746,21 +787,10 @@ NET_HANDLE(ENT_CLIENT_CLIENTDATA, bool isnew)
 
 	return = true;
 
-	if(newspectatee_status != spectatee_status)
-	{
-		hud_dynamic_shake_factor = -1;
-		spectatee_status_changed_time = time;
-	}
-	if (autocvar_hud_panel_healtharmor_progressbar_gfx)
-	{
-		if ( (spectatee_status == -1 && newspectatee_status > 0) //before observing, now spectating
-		  || (spectatee_status > 0 && newspectatee_status > 0 && spectatee_status != newspectatee_status) //changed spectated player
-		)
-			prev_p_health = -1;
-		else if(spectatee_status && !newspectatee_status) //before observing/spectating, now playing
-			prev_health = -1;
-	}
-	spectatee_status = newspectatee_status;
+	// in multiview playback Multiview_Frame owns spectatee_status (POV entnum, or -1 in free camera)
+	mvd_base_spectatee_status = newspectatee_status;
+	if (!mvd_active)
+		SpectateeStatus_Set(newspectatee_status);
 
 	// we could get rid of spectatee_status, and derive it from player_localentnum and player_localnum
 
@@ -850,6 +880,8 @@ NET_HANDLE(ENT_CLIENT_RANDOMSEED, bool isnew)
 NET_HANDLE(ENT_CLIENT_ACCURACY, bool isnew)
 {
 	make_pure(this);
+	if (net_mv)
+		return MVD_Accuracy_Read(this); // multiview demo: a player's accuracy, kept in that player's store
 	int sf = ReadInt24_t();
 	if (sf == 0) {
 		for (int w = 0; w <= WEP_LAST - WEP_FIRST; ++w)
@@ -879,6 +911,18 @@ void CSQC_Ent_Update(entity this, bool isnew)
 {
 	this.sourceLoc = __FILE__":"STR(__LINE__);
 	int t = ReadByte();
+	// multiview demo recorder copy: [NET_MV_PREFIX][real id][guard][MV block][payload] (common/mvdemo.qh)
+	net_mv = false;
+	if (t == NET_MV_PREFIX)
+	{
+		net_mv = true;
+		mvd_stream = true;
+		t = ReadByte();
+#if !(NDEBUG)
+		if (!isdemo())
+			LOG_FATAL("MV prefix in live stream");
+#endif
+	}
 
 	// set up the "time" global for received entities to be correct for interpolation purposes
 	float savetime = time;
@@ -924,6 +968,7 @@ void CSQC_Ent_Update(entity this, bool isnew)
 		MUTATOR_CALLHOOK(Ent_Update, this, isnew);
 		break;
 	});
+	net_mv = false; // readers shared with temp entities (ReadWepent) must never see a stale value
 	time = savetime;
 	if (!done)
 	{
@@ -976,7 +1021,7 @@ void Gametype_Init()
 	{
 		if (!isdemo())
 			localcmd("\n_cl_hook_gamestart ", MapInfo_Type_ToString(gametype), "\n");
-		else
+		else if (!(mvd_active && cvar("cl_demo_seeking"))) // not again after a multiview seek's VM restart
 			localcmd("\ncl_hook_demostart\n");
 
 		calledhooks |= HOOK_START; // mark start hook as fired
@@ -987,6 +1032,14 @@ void Gametype_Init()
 void CSQC_Parse_StuffCmd(string strMessage)
 {
 	if (autocvar_developer_csqcentities) LOG_INFOF("CSQC_Parse_StuffCmd(\"%s\")", strMessage);
+	if (MVD_FilterActive())
+	{
+		// multiview demo: recorded per-player stuffcmds (name, seta, disconnect, ...) must not run
+		// on the viewer's machine; only an allowlist, rebuilt from tokens
+		strMessage = MVD_FilterStuffCmd(strMessage);
+		if (strMessage == "")
+			return;
+	}
 	localcmd(strMessage);
 }
 
@@ -994,6 +1047,9 @@ void CSQC_Parse_StuffCmd(string strMessage)
 void CSQC_Parse_Print(string strMessage)
 {
 	if (autocvar_developer_csqcentities) LOG_INFOF("CSQC_Parse_Print(\"%s\")", strMessage);
+	// multiview demo seek: no console spam from the skipped interval; chat lines (marker \{1}) stay
+	if (substring(strMessage, 0, 1) != "\{1}" && MVD_SeekingNow())
+		return;
 	print(ColorTranslateRGB(strMessage));
 }
 
@@ -1011,6 +1067,14 @@ bool CSQC_Parse_TempEntity()
 {
 	// Acquire TE ID
 	int nTEID = ReadByte();
+	// multiview demo recorder copy of an effect one player must not see: [0xFF][u16 hide entnum][real id]
+	net_mv_te_hide = 0;
+	if (nTEID == NET_MV_TE_PREFIX)
+	{
+		mvd_stream = true;
+		net_mv_te_hide = ReadShort();
+		nTEID = ReadByte();
+	}
 
 	FOREACH(TempEntities, it.m_id == nTEID, {
 		if (autocvar_developer_csqcentities)
@@ -1293,7 +1357,7 @@ NET_HANDLE(TE_CSQC_RACE, bool isNew)
 			// store new ranking
 			strcpy(grecordholder[pos-1], ReadString());
 			grecordtime[pos-1] = ReadInt24_t();
-			if(strdecolorize(grecordholder[pos-1]) == strdecolorize(entcs_GetName(player_localnum)))
+			if(strdecolorize(grecordholder[pos-1]) == strdecolorize(entcs_GetName(View_SelfSlot())))
 				race_myrank = pos;
 			break;
 		case RACE_NET_SERVER_STATUS:

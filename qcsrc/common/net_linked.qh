@@ -30,9 +30,22 @@ enum
 
 REGISTER_NET_LINKED(_ENT_CLIENT_INIT)
 #ifdef CSQC
+#include <client/mvdemo.qh>
 NET_HANDLE(_ENT_CLIENT_INIT, bool isNew)
 {
 	make_pure(this);
+	if (net_mv)
+	{
+		// multiview demo recorder: the stream marker
+		mvd_stream_qcversion = ReadByte();
+		mvd_stream_maxclients = ReadByte();
+		if (mvd_stream_qcversion > MVDEMO_QC_VERSION && !mvd_stream_warned)
+		{
+			mvd_stream_warned = true;
+			LOG_WARNF("This multiview demo was written by a newer game version (multiview data version %d, this client supports %d); some HUD data may be wrong.",
+				mvd_stream_qcversion, MVDEMO_QC_VERSION);
+		}
+	}
 	return true;
 }
 #endif

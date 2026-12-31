@@ -27,6 +27,24 @@ classfield(WaypointSprite) .float build_started;
 classfield(WaypointSprite) .float build_starthealth;
 classfield(WaypointSprite) .float build_finished;
 
+// multiview demo recorder copies: the server evaluates the per-viewer rules for
+// every player slot and sends masks; bit (e-1) % 24 of word (e-1) / 24 is entnum e
+const int MVD_WP_MASKINTS = 11; // 11 * 24 bits >= 255 player slots
+.bool mvd_wp_isrec;                // the sprite came with an MV block
+.bool mvd_has_vis;                 // mvd_vis has been received
+.int mvd_vis[MVD_WP_MASKINTS];     // visible for entnum
+.int mvd_rad[MVD_WP_MASKINTS];     // "radar only" for entnum
+.int mvd_ref;                      // entnum the sprite is "my own" for (radar only), 0 = none
+.float mvd_helpme;                 // helpme end time as a teammate of the owner saw it
+.int mvd_help_team;                // owner's server team
+.int mvd_help_owner;               // owner's entnum, 0 = not a client
+/** the sprite is shown (3D and radar) in the watched POV */
+bool MVD_WaypointVisible(entity wp);
+/** hideflags as the watched POV got them */
+int MVD_WaypointHideflags(entity wp);
+/** helpme end time as the watched POV saw it */
+float MVD_WaypointHelpme(entity wp);
+
 bool autocvar_cl_hidewaypoints;
 
 float autocvar_g_waypointsprite_alpha;
@@ -181,6 +199,18 @@ entity WaypointSprite_getviewentity(entity e);
 float WaypointSprite_isteammate(entity e, entity e2);
 
 bool WaypointSprite_Customize(entity this, entity client);
+
+// Multiview demo recorder (common/mvdemo.qh): the recorder gets every waypoint, with per-player
+// visibility and "radar only" masks, because the per-viewer rules cannot be evaluated on the client.
+const int MVD_MASKINTS = 11; // 11 * 24 bits >= 255 player slots
+.int mvd_wp_vis[MVD_MASKINTS];      // scratch: visibility per slot, computed by the last recorder customize call
+.int mvd_wp_vis_sent[MVD_MASKINTS]; // last visibility mask written to the recorder's base stream
+.int mvd_wp_session;                // mvdemo_session that mvd_wp_vis_sent and the *_sent below belong to
+.int mvd_wp_rad_sent[MVD_MASKINTS]; // "radar only" mask of the last bit 16 in the recorder's base stream
+.int mvd_wp_hf_sent;                // the hide_flags written to R in that send (viewer-neutral)
+.bool mvd_wp_hf_valid;              // the two above are set (a keyframe repeats them instead of recomputing)
+// First statement of every waypoint customize function: if (IS_RECORDER(client)) return WaypointSprite_RecorderCustomize(this);
+bool WaypointSprite_RecorderCustomize(entity wp);
 
 bool WaypointSprite_SendEntity(entity this, entity to, float sendflags);
 

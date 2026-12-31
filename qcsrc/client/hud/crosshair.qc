@@ -111,7 +111,7 @@ int TrueAimCheck(entity wepent)
 			break;
 	}
 
-	vector traceorigin = entcs_receiver(player_localentnum - 1).origin + (eZ * STAT(VIEWHEIGHT));
+	vector traceorigin = entcs_receiver(mvd_active ? View_SelfSlot() : player_localentnum - 1).origin + (eZ * STAT(VIEWHEIGHT));
 
 	traceline(traceorigin, traceorigin + view_forward * max_shot_distance, mv, ta);
 	vector trueaimpoint = trace_endpos;
@@ -206,6 +206,7 @@ LABEL(normalcolor)
 .entity tag_entity;
 void HUD_Crosshair_ApplyPlayerAlpha(float new_alpha)
 {
+	if (!csqcplayer) return; // NULL in multiview demos (no local player)
 	csqcplayer.alpha = new_alpha;
 	FOREACH_ENTITY_CLASS("ENT_CLIENT_MODEL", it.tag_entity == csqcplayer, it.alpha = new_alpha);
 }
@@ -231,7 +232,7 @@ void HUD_Crosshair(entity this)
 		if (!autocvar_crosshair_enabled) // main toggle for crosshair rendering
 			return;
 
-		if (spectatee_status > 0 && STAT(CAMERA_SPECTATOR) == 2)
+		if (!mvd_active && spectatee_status > 0 && STAT(CAMERA_SPECTATOR) == 2)
 			return;
 
 		if (hud != HUD_NORMAL)

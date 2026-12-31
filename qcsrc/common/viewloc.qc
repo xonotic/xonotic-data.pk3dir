@@ -96,7 +96,7 @@ vector CursorToWorldCoord(vector mpos)
 vector old_camera_angle = '0 0 0';
 void viewloc_SetViewLocation()
 {
-	entity view = CSQCModel_server2csqc(player_localentnum - 1);
+	entity view = View_POVEntity();
 	if (!view) return;
 	entity viewloc_ent = view.viewloc;
 	if(viewloc_ent && !wasfreed(viewloc_ent) && viewloc_ent.enemy && viewloc_ent.goalentity)

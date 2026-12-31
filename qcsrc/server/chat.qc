@@ -1,4 +1,5 @@
 #include "chat.qh"
+#include <server/mvdemo.qh>
 
 #include <common/gametypes/_mod.qh>
 #include <common/mapobjects/target/location.qh>
@@ -278,23 +279,35 @@ int Say(entity source, int teamsay, entity privatesay, string msgin, bool floodc
 
 	string event_log_msg = "";
 
+	// multiview demos: per-recipient sprints are copied into each recipient's slot (tee) by default;
+	// CHAT_MV_NOTEE turns that off for the rest of this message (restored below and before the early return)
+	float mv_tee_prev = sv_mvdemo_tee;
+	#define CHAT_MV_NOTEE(cond) MACRO_BEGIN \
+		if (MVDEMO_CAN_COPY && (cond)) sv_mvdemo_tee = MVDEMO_TEE_NONE; \
+	MACRO_END
+
 	if(sourcemsgstr != "" && ret != 0)
 	{
 		if(ret < 0) // faked message, because the player is muted
 		{
+			CHAT_MV_NOTEE(privatesay && !autocvar_sv_mvdemo_record_tells); // a muted tell must not be recorded either
 			sprint(source, sourcemsgstr);
 			if(sourcecmsgstr != "" && !privatesay)
 				centerprint(source, sourcecmsgstr);
 		}
 		else if(privatesay) // private message, between 2 people only
 		{
+			CHAT_MV_NOTEE(!autocvar_sv_mvdemo_record_tells); // tells must not end up in a downloadable demo
 			sprint(source, sourcemsgstr);
 			if (!autocvar_g_chat_tellprivacy)
 				dedicated_print(msgstr); // send to server console too if "tellprivacy" is disabled
 			if(!MUTATOR_CALLHOOK(ChatMessageTo, privatesay, source))
 			{
 				if(IS_REAL_CLIENT(source) && ignore_playerinlist(privatesay, source))
+				{
+					sv_mvdemo_tee = mv_tee_prev;
 					return -1; // source is ignored by privatesay, no sending to this player, thank you very much
+				}
 
 				sprint(privatesay, msgstr);
 				if(cmsgstr != "")
@@ -303,6 +316,7 @@ int Say(entity source, int teamsay, entity privatesay, string msgin, bool floodc
 		}
 		else if ( teamsay && CS(source).active_minigame )
 		{
+			CHAT_MV_NOTEE(true);
 			sprint(source, sourcemsgstr);
 			dedicated_print(msgstr); // send to server console too
 			FOREACH_CLIENT(IS_REAL_CLIENT(it) && it != source && CS(it).active_minigame == CS(source).active_minigame && !MUTATOR_CALLHOOK(ChatMessageTo, it, source), {
@@ -316,6 +330,7 @@ int Say(entity source, int teamsay, entity privatesay, string msgin, bool floodc
 		}
 		else if(teamsay > 0) // team message, only sent to teammates
 		{
+			CHAT_MV_NOTEE(!autocvar_sv_mvdemo_record_teamchat); // recorded: only in that team's slots
 			sprint(source, sourcemsgstr);
 			dedicated_print(msgstr); // send to server console too
 			if(sourcecmsgstr != "")
@@ -332,6 +347,7 @@ int Say(entity source, int teamsay, entity privatesay, string msgin, bool floodc
 		}
 		else if(teamsay < 0) // spectator message, only sent to spectators
 		{
+			CHAT_MV_NOTEE(true);
 			sprint(source, sourcemsgstr);
 			dedicated_print(msgstr); // send to server console too
 			FOREACH_CLIENT(!(IS_PLAYER(it) || INGAME(it)) && IS_REAL_CLIENT(it) && it != source && !MUTATOR_CALLHOOK(ChatMessageTo, it, source), {
@@ -344,6 +360,8 @@ int Say(entity source, int teamsay, entity privatesay, string msgin, bool floodc
 		}
 		else
 		{
+			// public chat: no per-slot copies, one copy in the multiview demo's base stream instead (below)
+			CHAT_MV_NOTEE(true);
 			if (source)
 			{
 				sprint(source, sourcemsgstr);
@@ -356,9 +374,13 @@ int Say(entity source, int teamsay, entity privatesay, string msgin, bool floodc
 
 				sprint(it, msgstr);
 			});
+			if (MVDEMO_CAN_COPY)
+				MVDEMO_TO_RECORDER({ WriteByte(MSG_ONE, SVC_PRINT); WriteString(MSG_ONE, msgstr); });
 			event_log_msg = sprintf(":chat:%d:%s", source.playerid, strreplace("\n", " ", msgin));
 		}
 	}
+	sv_mvdemo_tee = mv_tee_prev;
+	#undef CHAT_MV_NOTEE
 
 	if (autocvar_sv_eventlog && (event_log_msg != ""))
 		GameLogEcho(event_log_msg);

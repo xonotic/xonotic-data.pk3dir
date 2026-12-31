@@ -1,4 +1,5 @@
 #include "globalsound.qh"
+#include <common/mvdemo.qh>
 
 #include <common/ent_cs.qh>
 
@@ -431,10 +432,20 @@
 					}
 					else
 					{
-						FOREACH_CLIENT(IS_REAL_CLIENT(it), {
+						// a public event: no per-slot multiview demo copies, one copy for the recorder
+						// (as heard by a client with cl_autotaunt 1, not directional)
+						MVDEMO_NOTEE(FOREACH_CLIENT(IS_REAL_CLIENT(it), {
 							msg_entity = it;
 							X();
-						});
+						}));
+						if (MVDEMO_CAN_COPY)
+						{
+							MVDEMO_TO_RECORDER(
+								if (gs) globalsound(MSG_ONE, this, gs, r, chan, vol, ATTEN_NONE, thepitch);
+								else if (ps) playersound(MSG_ONE, this, ps, r, chan, vol, ATTEN_NONE, thepitch);
+								else soundto(MSG_ONE, this, chan, sample, vol, ATTEN_NONE, thepitch);
+							);
+						}
 					}
 					#undef X
 					break;

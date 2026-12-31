@@ -1,4 +1,5 @@
 #include "selection.qh"
+#include <common/mvdemo.qh>
 
 #include <common/constants.qh>
 #include <common/items/item.qh>
@@ -17,10 +18,20 @@
 /// Switch between weapons
 void Send_WeaponComplain(entity e, float wpn, float type)
 {
+	#define WEAPONCOMPLAIN_WRITE() MACRO_BEGIN \
+		WriteHeader(MSG_ONE, TE_CSQC_WEAPONCOMPLAIN); \
+		WriteByte(MSG_ONE, wpn); \
+		WriteByte(MSG_ONE, type); \
+	MACRO_END
+	if (IS_BOT_CLIENT(e))
+	{
+		// bots: only into the bot's slot of a multiview demo (never broadcast it live)
+		MVDEMO_PRIVONLY(e, WEAPONCOMPLAIN_WRITE());
+		return;
+	}
 	msg_entity = e;
-	WriteHeader(MSG_ONE, TE_CSQC_WEAPONCOMPLAIN);
-	WriteByte(MSG_ONE, wpn);
-	WriteByte(MSG_ONE, type);
+	WEAPONCOMPLAIN_WRITE();
+	#undef WEAPONCOMPLAIN_WRITE
 }
 
 void Weapon_whereis(Weapon this, entity cl)

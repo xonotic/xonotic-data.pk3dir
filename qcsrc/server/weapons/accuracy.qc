@@ -10,6 +10,7 @@
 #include <server/mutators/_mod.qh>
 #include <server/player.qh>
 #include <server/world.qh>
+#include <server/mvdemo.qh>
 
 // 0: haven't fired the weapon yet
 // 1-101: weapon accuracy + 1%
@@ -25,15 +26,34 @@ int accuracy_byte(float n, float d)
 
 bool accuracy_send(entity this, entity to, int sf)
 {
-	WriteHeader(MSG_ENTITY, ENT_CLIENT_ACCURACY);
-
-	entity a = this.owner;
-	if (IS_SPEC(a)) a = a.enemy;
-	a = CS(a).accuracy;
-
-	if (to != a.owner)
-		if (!autocvar_sv_accuracy_data_share && !CS_CVAR(a.owner).cvar_cl_accuracy_data_share)
+	entity a;
+	if (IS_RECORDER(to))
+	{
+		// multiview demo recorder: the owner's own accuracy (no spectate redirect), tagged with the owner
+		if (!IS_CLIENT(this.owner))
+			return false;
+		a = this;
+		WriteMVPrefix(MSG_ENTITY);
+		WriteHeader(MSG_ENTITY, ENT_CLIENT_ACCURACY);
+		WriteByte(MSG_ENTITY, etof(this.owner)); // MV block: owner entnum
+		if (autocvar_sv_mvdemo_record_accuracy <= 0)
 			sf = 0;
+		else if (autocvar_sv_mvdemo_record_accuracy == 1) // same privacy rule as for other live viewers
+			if (!autocvar_sv_accuracy_data_share && !CS_CVAR(this.owner).cvar_cl_accuracy_data_share)
+				sf = 0;
+	}
+	else
+	{
+		WriteHeader(MSG_ENTITY, ENT_CLIENT_ACCURACY);
+
+		a = this.owner;
+		if (IS_SPEC(a)) a = a.enemy;
+		a = CS(a).accuracy;
+
+		if (to != a.owner)
+			if (!autocvar_sv_accuracy_data_share && !CS_CVAR(a.owner).cvar_cl_accuracy_data_share)
+				sf = 0;
+	}
 	// note: zero sendflags can never be sent... so we can use that to say that we send no accuracy!
 	WriteInt24_t(MSG_ENTITY, sf);
 	if (sf == 0) return true;

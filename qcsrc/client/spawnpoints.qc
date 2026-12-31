@@ -42,6 +42,8 @@ NET_HANDLE(ENT_CLIENT_SPAWNEVENT, bool is_new)
 	// If entnum is 0, ONLY do the local spawn actions
 	// this way the server can disable the sending of
 	// spawn origin or such to clients if wanted.
+	// Multiview demo recorder copy of that owner-only variant: the owner entnum comes first.
+	int mv_owner = net_mv ? ReadByte() : 0;
 	float entnum = ReadByte();
 
 	if(entnum)
@@ -69,9 +71,16 @@ NET_HANDLE(ENT_CLIENT_SPAWNEVENT, bool is_new)
 	return = true;
 
 	// local spawn actions
-	if(is_new && (!entnum || (entnum == player_localentnum)))
+	bool local_spawn;
+	if (net_mv)
+		local_spawn = (mv_owner > 0 && mv_owner == MVD_POV()); // only the watched player's own spawn
+	else if (mvd_active)
+		local_spawn = (entnum && entnum == View_POVEntnum());
+	else
+		local_spawn = (!entnum || (entnum == player_localentnum));
+	if(is_new && local_spawn)
 	{
-		if(!spectatee_status)
+		if(!spectatee_status && !isdemo()) // never change the viewer's demo settings during playback
 		if(autocvar_cl_autodemo_delete_keepmatches >= 2 || (!warmup_stage && autocvar_cl_autodemo_delete_keepmatches == 1))
 		{
 			float del = autocvar_cl_autodemo_delete;
@@ -79,17 +88,22 @@ NET_HANDLE(ENT_CLIENT_SPAWNEVENT, bool is_new)
 			cvar_set("cl_autodemo_delete", ftos(del)); // don't delete demo where the player joined the match
 		}
 
-		if(autocvar_cl_spawnzoom && !autocvar_cl_lockview)
+		// a multiview seek replays spawn events without drawing frames: the zoom-in
+		// would never run and would undo the seek's view reset (View_ResetPOVState)
+		if(!MVD_SeekingNow())
 		{
-			zoomin_effect = 1;
-			current_viewzoom = (1 / bound(1, autocvar_cl_spawnzoom_factor, 16));
-		}
+			if(autocvar_cl_spawnzoom && !autocvar_cl_lockview)
+			{
+				zoomin_effect = 1;
+				current_viewzoom = (1 / bound(1, autocvar_cl_spawnzoom_factor, 16));
+			}
 
-		if(autocvar_cl_unpress_zoom_on_spawn)
-		{
-			localcmd("-zoom\n");
-			button_zoom = false;
+			if(autocvar_cl_unpress_zoom_on_spawn)
+			{
+				localcmd("-zoom\n");
+				button_zoom = false;
+			}
+			HUD_Radar_Hide_Maximized();
 		}
-		HUD_Radar_Hide_Maximized();
 	}
 }

@@ -1,4 +1,5 @@
 #include "scores.qh"
+#include <common/mvdemo.qh>
 
 #include <common/mapinfo.qh>
 #include <common/mutators/base.qh>
@@ -12,6 +13,7 @@
 #include <server/client.qh>
 #include <server/command/common.qh>
 #include <server/intermission.qh>
+#include <server/mvdemo.qh>
 #include <server/mutators/_mod.qh>
 #include <server/round_handler.qh>
 #include <server/world.qh>
@@ -222,7 +224,8 @@ bool ScoreInfo_SendEntity(entity this, entity to, int sf)
 	}
 	// prevent sending the welcome message again when score types are sent again because the scoring system has changed
 	// it can happen in some gametypes like Race when the qualyfing session ends and the race starts
-	bool welcome_msg_too = (!CS(to) || time < CS(to).jointime + 5);
+	// never for the multiview demo recorder (not a client)
+	bool welcome_msg_too = !IS_RECORDER(to) && (!CS(to) || time < CS(to).jointime + 5);
 	WriteByte(MSG_ENTITY, welcome_msg_too);
 	// welcome message is sent here because it needs to know the gametype
 	if (welcome_msg_too)
@@ -376,6 +379,7 @@ float PlayerScore_Add(entity player, PlayerScoreField scorefield, float score)
 	if(!warmup_stage)
 		PlayerStats_GameReport_Event_Player(s.owner, strcat(PLAYERSTATS_TOTAL, scores_label(scorefield)), score);
 	s.(scores(scorefield)) += score;
+	MVDemo_ScoreEvent(player, scores_label(scorefield), score);
 	MUTATOR_CALLHOOK(AddedPlayerScore, scorefield, score, player);
 	return s.(scores(scorefield));
 }

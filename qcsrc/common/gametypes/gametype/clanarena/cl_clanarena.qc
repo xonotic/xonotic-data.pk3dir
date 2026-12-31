@@ -13,7 +13,7 @@ REGISTER_MUTATOR(cl_ca, true);
 
 MUTATOR_HOOKFUNCTION(cl_ca, DrawInfoMessages)
 {
-	return (ISGAMETYPE(CA) && entcs_GetSpecState(player_localnum) == ENTCS_SPEC_IN_SCOREBOARD);
+	return (ISGAMETYPE(CA) && entcs_GetSpecState(View_SelfSlot()) == ENTCS_SPEC_IN_SCOREBOARD);
 }
 
 void DrawCAItem(vector myPos, vector mySize, float aspect_ratio, int layout, int i)
