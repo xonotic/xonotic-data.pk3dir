@@ -111,7 +111,7 @@ entity StrafeHUD_GetStrafeplayer(bool is_local)
 	// use the local csqcmodel entity if it's valid (i.e. is_local == true)
 	return is_local
 		? csqcplayer
-		: CSQCModel_server2csqc(player_localentnum - 1);
+		: View_POVEntity();
 }
 
 // check the player waterlevel without affecting the player entity, this way we can fetch waterlevel even if client prediction is disabled

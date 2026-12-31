@@ -1,0 +1,17 @@
+#pragma once
+#include "../panel.qh"
+
+// Demo timeline panel: time, length, speed, pause and seek state of the playing demo; click the bar to seek.
+// Only drawn during demo playback on an engine with the demo playback cvars (and in hud_configure).
+bool  autocvar_hud_panel_demotimeline = true;
+bool  autocvar_hud_panel_demotimeline_dynamichud = false;
+float autocvar_hud_panel_demotimeline_timeline_height = 0.35; // fraction of the panel height used by the bar (horizontal layout)
+float autocvar_hud_panel_demotimeline_fontscale = 1;
+bool  autocvar_hud_panel_demotimeline_showhelp = false;
+
+/** text centred vertically in a box, clipped to width */
+void DemoTimeline_DrawText(vector pos, float h, string s, float width, vector fontsize, float a);
+
+// multiview demos (client/mvdemo_hud.qc): the player list
+bool  autocvar_hud_panel_demotimeline_list = false;           // player list; off: one "Multiview: <player>" line
+int   autocvar_hud_panel_demotimeline_list_rows = 2;          // rows of player entries (horizontal layout)

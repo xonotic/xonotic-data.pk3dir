@@ -25,6 +25,7 @@
 #include "cl_model.qh"
 #include "common.qh"
 #include "interpolate.qh"
+#include <client/mvdemo.qh>
 
 float autocvar_cl_movement_errorcompensation = 0;
 bool autocvar_cl_movement_intermissionrunning = false;
@@ -217,6 +218,12 @@ float autocvar_cl_stairsmoothspeed = 200;
 float autocvar_cl_smoothviewheight = 0.05;
 float smooth_prevtime;
 float viewheightavg;
+void CSQCPlayer_ResetSmoothing()
+{
+	viewheightavg = STAT(VIEWHEIGHT);
+	smooth_prevtime = time;
+}
+
 vector CSQCPlayer_ApplySmoothing(entity this, vector v)
 {
 	float smoothtime = bound(0, time - smooth_prevtime, 0.1);
@@ -642,7 +649,7 @@ void CSQCPlayer_SetCamera()
 		setorigin(e, e.origin);
 	}
 
-	const entity view = CSQCModel_server2csqc(player_localentnum - 1);
+	const entity view = View_POVEntity();
 	if (view)
 	{
 		if (view != csqcplayer)
@@ -651,6 +658,13 @@ void CSQCPlayer_SetCamera()
 			view.view_ofs = '0 0 1' * vh;
 		}
 		CSQCPlayer_CalcRefdef(view);
+	}
+	else if (mvd_active && mvd_pov > 0)
+	{
+		// multiview demo whose POV model is not networked (yet): the engine fills pmove_org and
+		// view_angles from the watched player's POV record, so build the first-person view from them
+		setproperty(VF_ORIGIN, pmove_org + '0 0 1' * vh);
+		setproperty(VF_ANGLES, view_angles);
 	}
 	else
 	{
@@ -679,7 +693,7 @@ bool CSQCPlayer_PreUpdate(entity this)
 
 bool CSQCPlayer_PostUpdate(entity this)
 {
-	if (this.entnum != player_localnum + 1) return false;
+	if (!(this.isplayermodel & ISPLAYER_LOCAL)) return false; // set from psf before this runs
 	csqcplayer = this;
 	csqcplayer_status = CSQCPLAYERSTATUS_FROMSERVER;
 	if (cvar("cl_movement_replay"))

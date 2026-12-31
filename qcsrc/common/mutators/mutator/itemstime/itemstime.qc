@@ -1,4 +1,5 @@
 #include "itemstime.qh"
+#include <common/mvdemo.qh>
 
 #ifdef GAMEQC
 REGISTER_MUTATOR(itemstime, true);
@@ -7,7 +8,7 @@ REGISTER_NET_TEMP(itemstime)
 
 #ifdef SVQC
 void IT_Write(entity e, int i, float f) {
-	if (!IS_REAL_CLIENT(e))
+	if (!IS_REAL_CLIENT(e) && !IS_RECORDER(e))
 		return;
 	msg_entity = e;
 	WriteHeader(MSG_ONE, itemstime);
@@ -124,6 +125,8 @@ void Item_ItemsTime_SetTimesForAllPlayers()
 	FOREACH_CLIENT(IS_REAL_CLIENT(it) && (warmup_stage || !IS_PLAYER(it) || autocvar_sv_itemstime == 2),
 		Item_ItemsTime_SetTimesForPlayer(it);
 	);
+	if (MVDEMO_RECORDING) // multiview demo recorder: the playback client shows them as a spectator would see them
+		Item_ItemsTime_SetTimesForPlayer(sv_mvdemo_recorder);
 }
 
 float Item_ItemsTime_UpdateTime(entity e, float t)

@@ -1,4 +1,5 @@
 #include "waypointsprites.qh"
+#include <common/mvdemo.qh>
 
 #ifdef GAMEQC
 REGISTER_MUTATOR(waypointsprites, true);
@@ -6,8 +7,133 @@ REGISTER_NET_LINKED(waypointsprites)
 #endif
 
 #ifdef SVQC
+int mvd_wp_rad[MVD_MASKINTS]; // scratch for the "radar only" mask (no local arrays)
+
+// mask of MVD_MASKINTS 24-bit ints (bit = slot = entnum - 1) as u8 n + n bytes (bit slot % 8 of byte slot / 8)
+#define MVD_WP_WRITEMASK(maskexpr) MACRO_BEGIN \
+    int _mvd_n = floor((maxclients + 7) / 8); \
+    WriteByte(MSG_ENTITY, _mvd_n); \
+    for (int _mvd_j = 0; _mvd_j < _mvd_n; ++_mvd_j) \
+        WriteByte(MSG_ENTITY, (maskexpr[floor(_mvd_j / 3)] >> (8 * (_mvd_j % 3))) & 0xFF); \
+MACRO_END
+
+// MV block of a waypoint sent to the recorder, between the header and sendflags.
+// Returns the hide_flags to write (bit 16): the viewer-neutral flags. The SendWaypoint hook's
+// result for R itself is no real viewer's (R is a team 0 non-client: onslaught hides a free control
+// point's sprite from it), and playback can only add "radar only" per POV (mvd_rad), never clear it.
+int WaypointSprite_WriteRecorderBlock(entity this, int sendflags, int base_hide_flags, int hide_flags)
+{
+    bool key = MVDEMO_KEYFRAME;
+    if (this.mvd_wp_session != mvdemo_session) // nothing written in this file yet (customize resets it too)
+    {
+        for (int k = 0; k < MVD_MASKINTS; ++k)
+            this.mvd_wp_vis_sent[k] = -1;
+        this.mvd_wp_hf_valid = false;
+        this.mvd_wp_session = mvdemo_session;
+    }
+    bool vis_changed = false;
+    for (int k = 0; k < MVD_MASKINTS; ++k)
+        if (this.mvd_wp_vis[k] != this.mvd_wp_vis_sent[k])
+            vis_changed = true;
+
+    int mvf = 0;
+    if (key || (sendflags & 1) || vis_changed) mvf |= BIT(0);
+    if (sendflags & 16) mvf |= BIT(1);
+    if (key || (sendflags & 16)) mvf |= BIT(2);
+    if (sendflags & 32) mvf |= BIT(3);
+
+    if (mvf & BIT(1))
+    {
+        if (key && this.mvd_wp_hf_valid)
+        {
+            // what the live viewers have: their hide_flags only change when bit 16 is broadcast, and
+            // the rules behind them (e.g. onslaught control point health) change without it
+            for (int k = 0; k < MVD_MASKINTS; ++k)
+                mvd_wp_rad[k] = this.mvd_wp_rad_sent[k];
+            hide_flags = this.mvd_wp_hf_sent;
+        }
+        else
+        {
+            // "radar only" as each player would get it; only with bit 16, like a live viewer's hide_flags
+            hide_flags = base_hide_flags;
+            for (int k = 0; k < MVD_MASKINTS; ++k)
+                mvd_wp_rad[k] = 0;
+            FOREACH_CLIENT(true, {
+                int hf = base_hide_flags;
+                if (this.exteriormodeltoclient == it) hf |= 2; // my own
+                MUTATOR_CALLHOOK(SendWaypoint, this, it, sendflags | 16, hf);
+                if (M_ARGV(3, int) & 2)
+                    mvd_wp_rad[floor((etof(it) - 1) / 24)] |= BIT((etof(it) - 1) % 24);
+            });
+            if (!key)
+            {
+                for (int k = 0; k < MVD_MASKINTS; ++k)
+                    this.mvd_wp_rad_sent[k] = mvd_wp_rad[k];
+                this.mvd_wp_hf_sent = hide_flags;
+                this.mvd_wp_hf_valid = true;
+            }
+        }
+    }
+
+    WriteByte(MSG_ENTITY, mvf);
+    if (mvf & BIT(0))
+        MVD_WP_WRITEMASK(this.mvd_wp_vis);
+    if (mvf & BIT(1))
+        MVD_WP_WRITEMASK(mvd_wp_rad);
+    if (mvf & BIT(2))
+        WriteShort(MSG_ENTITY, (this.exteriormodeltoclient) ? etof(this.exteriormodeltoclient) : 0);
+    if (mvf & BIT(3))
+    {
+        WriteByte(MSG_ENTITY, bound(0, (this.waypointsprite_helpmetime - time) / 0.1, 255)); // as for a teammate
+        WriteByte(MSG_ENTITY, this.owner.team);
+        WriteByte(MSG_ENTITY, IS_CLIENT(this.owner) ? etof(this.owner) : 0);
+    }
+
+    if (!key && (mvf & BIT(0)))
+        for (int k = 0; k < MVD_MASKINTS; ++k)
+            this.mvd_wp_vis_sent[k] = this.mvd_wp_vis[k];
+    return hide_flags;
+}
+
+bool WaypointSprite_RecorderCustomize(entity wp)
+{
+    bool(entity, entity) cust = getcefc(wp);
+    if (!cust)
+        return true; // only called from a customize function; nothing to evaluate otherwise
+    if (wp.mvd_wp_session != mvdemo_session) // new recording: nothing has been sent yet
+    {
+        for (int k = 0; k < MVD_MASKINTS; ++k)
+            wp.mvd_wp_vis_sent[k] = -1;
+        wp.mvd_wp_hf_valid = false;
+        wp.mvd_wp_session = mvdemo_session;
+    }
+    for (int k = 0; k < MVD_MASKINTS; ++k)
+        wp.mvd_wp_vis[k] = 0;
+    // every customize function only reads state; called with players, so this branch is not re-entered
+    FOREACH_CLIENT(true, {
+        if (cust(wp, it))
+            wp.mvd_wp_vis[floor((etof(it) - 1) / 24)] |= BIT((etof(it) - 1) % 24);
+    });
+    if (!MVDEMO_KEYFRAME)
+    {
+        // a changed mask must reach the base stream; the keyframe pass only overwrites the scratch
+        for (int k = 0; k < MVD_MASKINTS; ++k)
+        {
+            if (wp.mvd_wp_vis[k] != wp.mvd_wp_vis_sent[k])
+            {
+                wp.SendFlags |= 1;
+                break;
+            }
+        }
+    }
+    return true; // superset: the recorder always has it
+}
+
 bool WaypointSprite_SendEntity(entity this, entity to, float sendflags)
 {
+    bool mv = IS_RECORDER(to);
+    if (mv)
+        WriteMVPrefix(MSG_ENTITY);
     WriteHeader(MSG_ENTITY, waypointsprites);
 
     sendflags &= 0x7F;
@@ -18,12 +144,15 @@ bool WaypointSprite_SendEntity(entity this, entity to, float sendflags)
     int hide_flags = 0;
     if(this.currentammo == 1) hide_flags |= 1; // hideable
     else if(this.currentammo == 2) hide_flags |= 2; // radar only
+    int base_hide_flags = hide_flags;
     if(this.exteriormodeltoclient == to) hide_flags |= 2; // my own
 
     MUTATOR_CALLHOOK(SendWaypoint, this, to, sendflags, hide_flags);
     sendflags = M_ARGV(2, int);
     hide_flags = M_ARGV(3, int);
 
+    if (mv)
+        hide_flags = WaypointSprite_WriteRecorderBlock(this, sendflags, base_hide_flags, hide_flags); // after the hook's results are saved
     WriteByte(MSG_ENTITY, sendflags);
     WriteByte(MSG_ENTITY, this.wp_extra);
 
@@ -87,6 +216,8 @@ bool WaypointSprite_SendEntity(entity this, entity to, float sendflags)
 #endif
 
 #ifdef CSQC
+#include <client/mvdemo.qh>
+
 void Ent_WaypointSprite(entity this, bool isnew);
 NET_HANDLE(waypointsprites, bool isnew)
 {
@@ -101,8 +232,79 @@ void Ent_RemoveWaypointSprite(entity this)
     strfree(this.netname3);
 }
 
+// n mask bytes into a 24-bit word field array (no field array parameters in QC)
+#define MVD_WP_READMASK(this, fld) MACRO_BEGIN \
+    int _n = ReadByte(); \
+    for (int _k = 0; _k < MVD_WP_MASKINTS; ++_k) \
+        this.fld[_k] = 0; \
+    for (int _j = 0; _j < _n; ++_j) \
+    { \
+        int _b = ReadByte(); \
+        if (_j < MVD_WP_MASKINTS * 3) \
+            this.fld[floor(_j / 3)] |= _b << (8 * (_j % 3)); \
+    } \
+MACRO_END
+
+#define MVD_WP_MASKBIT(this, fld, e) ((e) >= 1 && (e) <= MVD_WP_MASKINTS * 24 && (this.fld[floor(((e) - 1) / 24)] & BIT(((e) - 1) % 24)))
+
+bool MVD_WaypointVisible(entity wp)
+{
+    int pov = MVD_POV();
+    if (!wp.mvd_wp_isrec || pov == 0)
+        return true; // free camera: everything, with hideflags as received
+    if (wp.mvd_has_vis && !MVD_WP_MASKBIT(wp, mvd_vis, pov))
+        return false;
+    return true;
+}
+
+int MVD_WaypointHideflags(entity wp)
+{
+    int hf = wp.hideflags;
+    int pov = MVD_POV();
+    if (wp.mvd_wp_isrec && pov > 0 && (MVD_WP_MASKBIT(wp, mvd_rad, pov) || wp.mvd_ref == pov))
+        hf |= 2; // radar only, as that player got it
+    return hf;
+}
+
+float MVD_WaypointHelpme(entity wp)
+{
+    if (!wp.mvd_wp_isrec)
+        return wp.helpme;
+    int pov = MVD_POV();
+    bool show;
+    if (pov == 0)
+        show = true;
+    else if (teamplay)
+        show = (wp.mvd_help_team && wp.mvd_help_team == entcs_GetTeam(pov - 1) + 1);
+    else
+        show = (wp.mvd_help_owner == pov);
+    return show ? wp.mvd_helpme : 0;
+}
+
 void Ent_WaypointSprite(entity this, bool isnew)
 {
+    if (net_mv)
+    {
+        // MV block; a mask that is not sent keeps its previous value
+        this.mvd_wp_isrec = true;
+        int mvf = ReadByte();
+        if (mvf & BIT(0))
+        {
+            MVD_WP_READMASK(this, mvd_vis);
+            this.mvd_has_vis = true;
+        }
+        if (mvf & BIT(1))
+            MVD_WP_READMASK(this, mvd_rad);
+        if (mvf & BIT(2))
+            this.mvd_ref = ReadShort();
+        if (mvf & BIT(3))
+        {
+            float dt = ReadByte() * 0.1;
+            this.mvd_helpme = (dt > 0) ? servertime + dt : 0;
+            this.mvd_help_team = ReadByte();
+            this.mvd_help_owner = ReadByte();
+        }
+    }
     int sendflags = ReadByte();
     this.wp_extra = ReadByte();
 
@@ -457,18 +659,24 @@ void Draw_WaypointSprite(entity this)
     else
         this.alpha = 1;
 
-    if (this.hideflags & 2)
+    // multiview demo: visibility and hideflags as the watched player got them
+    if (!MVD_WaypointVisible(this))
+        return;
+    int hf = (mvd_stream ? MVD_WaypointHideflags(this) : this.hideflags);
+    float helpme_until = (mvd_stream ? MVD_WaypointHelpme(this) : this.helpme);
+
+    if (hf & 2)
         return; // radar only
 
     if (autocvar_cl_hidewaypoints >= 2)
         return;
 
-    if ((this.hideflags & 1) && autocvar_cl_hidewaypoints)
+    if ((hf & 1) && autocvar_cl_hidewaypoints)
         return; // fixed waypoint
 
     InterpolateOrigin_Do(this);
 
-    float t = entcs_GetTeam(player_localnum) + 1;
+    float t = entcs_GetTeam(View_SelfSlot()) + 1;
     string spriteimage = "";
 
     // choose the sprite
@@ -532,7 +740,7 @@ void Draw_WaypointSprite(entity this)
     float blink_time = (health_val >= 0) ? (health_val * 10) : time;
     if (blink_time - floor(blink_time) > 0.5)
     {
-        if (this.helpme && time < this.helpme)
+        if (helpme_until && time < helpme_until)
             a *= SPRITE_HELPME_BLINK;
         else if (!this.lifetime) // fading out waypoints don't blink
             a *= spritelookupblinkvalue(this, spriteimage);
@@ -668,7 +876,7 @@ void Draw_WaypointSprite(entity this)
     if (is_text)
     {
         txt = spritelookuptext(this, spriteimage);
-        if (this.helpme && time < this.helpme)
+        if (helpme_until && time < helpme_until)
             txt = sprintf(_("%s needing help!"), txt);
         if (autocvar_g_waypointsprite_uppercase)
             txt = strtoupper(txt);
@@ -1001,6 +1209,9 @@ float WaypointSprite_isteammate(entity e, entity e2)
 
 bool WaypointSprite_Customize(entity this, entity client)
 {
+    if (IS_RECORDER(client))
+        return WaypointSprite_RecorderCustomize(this);
+
     // this is not in SendEntity because it shall run every frame, not just every update
 
     // make spectators see what the player would see

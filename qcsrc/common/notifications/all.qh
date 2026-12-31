@@ -240,7 +240,8 @@ STATIC_INIT(g_notifications)
 }
 #endif
 
-#ifdef SVQC
+// shared with CSQC: multiview demos carry ORDINAL(broadcast) in the notification MV block
+#ifdef GAMEQC
 ENUMCLASS(NOTIF)
 	/** send to one client and their spectators */
 	CASE(NOTIF, ONE)
@@ -255,6 +256,9 @@ ENUMCLASS(NOTIF)
 	/** send to everyone except X person and their spectators */
 	CASE(NOTIF, ALL_EXCEPT)
 ENUMCLASS_END(NOTIF)
+#endif
+
+#ifdef SVQC
 
 string Get_Notif_BroadcastName(NOTIF broadcast)
 {

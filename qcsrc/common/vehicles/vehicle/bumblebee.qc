@@ -1,4 +1,5 @@
 #include "bumblebee.qh"
+#include <common/mvdemo.qh>
 
 #ifdef SVQC
 	#include <common/mutators/mutator/instagib/sv_instagib.qh>
@@ -274,6 +275,7 @@ void bumblebee_gunner_exit(entity this, int _exitflag)
 
 	gunner.phase = time + 5;
 	gunner.vehicle_hudmodel.viewmodelforclient = gunner;
+	MVDEMO_HIDE_FROM_RECORDER(gunner.vehicle_hudmodel); // vehicle HUD model
 
 	MUTATOR_CALLHOOK(VehicleExit, player, gunner);
 
@@ -346,6 +348,7 @@ bool bumblebee_gunner_enter(entity this, entity player)
 	}
 	gunner.vehicle_exit = bumblebee_gunner_exit;
 	gunner.vehicle_hudmodel.viewmodelforclient = player;
+	MVDEMO_HIDE_FROM_RECORDER(gunner.vehicle_hudmodel); // vehicle HUD model
 
 	if (IS_REAL_CLIENT(player))
 	{

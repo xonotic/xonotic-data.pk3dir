@@ -1,4 +1,5 @@
 #include "sv_nexball.qh"
+#include <common/mvdemo.qh>
 
 #include <server/client.qh>
 #include <server/command/vote.qh>
@@ -613,6 +614,7 @@ spawnfunc(nexball_football)
 
 bool nb_Goal_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client)) { return WaypointSprite_RecorderCustomize(this); } // per-player visibility masks
 	entity e = WaypointSprite_getviewentity(client);
 	entity wp_owner = this.owner;
 	if(SAME_TEAM(e, wp_owner)) { return false; }

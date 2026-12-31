@@ -25,6 +25,7 @@
 #include "common.qh"
 #include "interpolate.qh"
 #include <common/csqcmodel_settings.qh>
+#include <client/mvdemo.qh>
 
 float autocvar_cl_lerpanim_maxdelta_framegroups = 0.1;
 float autocvar_cl_nolerp = 0;
@@ -180,8 +181,10 @@ void CSQCModel_Draw(entity this)
 {
 	// some nice flags for CSQCMODEL_IF and the hooks
 	bool isplayer = (this.isplayermodel & ISPLAYER_CLIENT);
-	noref bool islocalplayer = (this.entnum == player_localnum + 1);
-	noref bool isnolocalplayer = (isplayer && (this.entnum != player_localnum + 1));
+	// the "local player" bit comes from the wire (psf & ISPLAYER_LOCAL, see ENT_CLIENT_MODEL), never from
+	// player_localnum: in multiview demos no player is the recorder's own entity
+	noref bool islocalplayer = boolean(this.isplayermodel & ISPLAYER_LOCAL);
+	noref bool isnolocalplayer = (isplayer && !islocalplayer);
 
 	// we don't do this for the local player as that one is already handled
 	// by CSQCPlayer_SetCamera()
@@ -193,7 +196,7 @@ void CSQCModel_Draw(entity this)
 
 	if(isplayer)
 	{
-		if(this.entnum == player_localentnum)
+		if(this.entnum == View_POVEntnum())
 			this.renderflags |= RF_EXTERNALMODEL;
 		else
 			this.renderflags &= ~RF_EXTERNALMODEL;
@@ -232,7 +235,11 @@ NET_HANDLE(ENT_CLIENT_MODEL, bool isnew)
 		CSQCModel_players[this.entnum - 1] = this;
 		this.entremove = CSQCModel_remove;
 	}
-	bool islocalplayer = (this.entnum == player_localnum + 1);
+	// The server sets ISPLAYER_LOCAL exactly when this model is the receiving client's own edict
+	// (sv_model.qc), and the anim_lower_* fields below are only on the wire when it is unset. Reading
+	// the bit keeps the parse correct regardless of which entnum the client believes is its own;
+	// for live play and single-client demos it equals (entnum == player_localnum + 1).
+	bool islocalplayer = boolean(psf & ISPLAYER_LOCAL);
 	noref bool isnolocalplayer = (isplayer && !islocalplayer);
 
 	this.isplayermodel = BITSET(this.isplayermodel, ISPLAYER_CLIENT, isplayer);
@@ -297,7 +304,7 @@ NET_HANDLE(ENT_CLIENT_MODEL, bool isnew)
 	setorigin(this, this.origin);
 
 	// set obvious render flags
-	if(this.entnum == player_localentnum)
+	if(this.entnum == View_POVEntnum())
 		this.renderflags |= RF_EXTERNALMODEL;
 	else
 		this.renderflags &= ~RF_EXTERNALMODEL;

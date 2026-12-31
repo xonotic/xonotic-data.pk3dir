@@ -25,6 +25,7 @@
 #include <server/intermission.qh>
 #include <server/ipban.qh>
 #include <server/mutators/_mod.qh>
+#include <server/mvdemo.qh>
 #include <server/player.qh>
 #include <server/scores_rules.qh>
 #include <server/teamplay.qh>
@@ -2089,6 +2090,8 @@ void GameCommand(string command)
 		return;                                        // handled by common/command/generic.qc
 	else if (GameCommand_macro_command(argc, command)) // continue as usual and scan for normal commands
 		return;                                        // handled by one of the above GameCommand_* functions
+	else if (MVDemo_ServerCommand(argc, command))
+		return;                                        // handled by server/mvdemo.qc
 
 	// nothing above caught the command, must be invalid
 	LOG_INFO(((command != "") ? strcat("Unknown server command \"", command, "\"") : "No command provided"), ". For a list of supported commands, try sv_cmd help.");

@@ -1,4 +1,5 @@
 #include "sv_onslaught.qh"
+#include <common/mvdemo.qh>
 #include "sv_controlpoint.qh"
 #include "sv_generator.qh"
 
@@ -42,6 +43,7 @@ float autocvar_g_onslaught_click_radius;
 
 bool ons_CaptureShield_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client)) { return false; } // per team, cannot carry its viewer
 	entity e = WaypointSprite_getviewentity(client);
 
 	if(!this.enemy.isshielded && (ons_ControlPoint_Attackable(this.enemy, e.team) > 0 || this.enemy.classname != "onslaught_controlpoint")) { return false; }

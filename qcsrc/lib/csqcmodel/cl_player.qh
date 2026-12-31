@@ -38,6 +38,8 @@ const int PMF_JUMP_HELD = 1;
 //const int PMF_ONGROUND = 8;
 
 void CSQCPlayer_SetCamera();
+/// re-seed the view height smoothing (view switched to another player)
+void CSQCPlayer_ResetSmoothing();
 float CSQCPlayer_PreUpdate(entity this);
 float CSQCPlayer_PostUpdate(entity this);
 float CSQCPlayer_IsLocalPlayer(entity this);

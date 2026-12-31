@@ -62,7 +62,7 @@ void turret_draw2d(entity this)
 		return;
 
 	float dist = vlen(this.origin - view_origin);
-	float t = entcs_GetTeam(player_localnum) + 1;
+	float t = entcs_GetTeam(View_SelfSlot()) + 1;
 
 	vector o;
 	string txt;

@@ -22,6 +22,7 @@
 #include <server/hook.qh>
 #include <server/ipban.qh>
 #include <server/mutators/_mod.qh>
+#include <server/mvdemo.qh>
 #include <server/spawnpoints.qh>
 #include <server/weapons/common.qh>
 #include <server/weapons/csqcprojectile.qh>
@@ -314,6 +315,8 @@ void StartFrame()
 	servertime = time;
 	serverframetime = frametime;
 
+	MVDemo_Frame();
+
 #ifdef PROFILING
 	if(time > client_cefc_accumulatortime + 1)
 	{
@@ -381,6 +384,9 @@ void StartFrame()
 			PlayerPostThink(it); // DP calls this for real clients only
 		PlayerFrame(it);
 	});
+	// the multiview demo recorder is not a client; its global HUD stats are recorded too
+	if (MVDEMO_RECORDING)
+		GlobalStats_update(sv_mvdemo_recorder);
 }
 
 .vector originjitter;

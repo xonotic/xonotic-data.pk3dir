@@ -2,6 +2,7 @@
 
 #if defined(CSQC)
 	#include <client/mutators/_mod.qh>
+	#include <client/mvdemo.qh>
 	#include <common/constants.qh>
 	#include <common/deathtypes/all.qh>
 	#include <common/gametypes/_mod.qh>
@@ -561,7 +562,13 @@ STATIC_INIT(compressShortVector)
 		l *= f;
 	}
 
-	if(cvar("developer") > 0)
+	bool verify = (cvar("developer") > 0);
+#ifdef CSQC
+	// a multiview demo seek restarts CSQC (developer 1: about 30 ms each time); the first VM verified the table
+	if (MVD_SeekingNow())
+		verify = false;
+#endif
+	if(verify)
 	{
 		LOG_TRACE("Verifying vector compression table...");
 		for(i = 0x0F00; i < 0xFFFF; ++i)
@@ -710,6 +717,10 @@ void get_mi_min_max(float mode)
 		// not specified
 		if(mode)
 		{
+		#ifdef CSQC
+			if (MVD_MiCacheGet(mi_shortname, mi, ma))
+				return;
+		#endif
 			// be clever
 			tracebox('1 0 0' * mi.x,
 					 '0 1 0' * mi.y + '0 0 1' * mi.z,
@@ -764,6 +775,9 @@ void get_mi_min_max(float mode)
 					 NULL);
 			if(!trace_startsolid)
 				mi_max.z = trace_endpos.z;
+		#ifdef CSQC
+			MVD_MiCachePut(mi_shortname, mi, ma);
+		#endif
 		}
 	}
 }

@@ -1,4 +1,5 @@
 #include "weaponsystem.qh"
+#include <common/mvdemo.qh>
 
 #include <common/animdecide.qh>
 #include <common/constants.qh>
@@ -674,6 +675,8 @@ void W_AttachToShotorg(entity actor, .entity weaponentity, entity flash, vector 
 	copyentity_qc(flash, xflash);
 
 	flash.viewmodelforclient = actor;
+	// first-person flash tagged to the never networked w_ent: garbage for the recorder (xflash is unaffected)
+	MVDEMO_HIDE_FROM_RECORDER(flash);
 
 	if (w_ent.oldorigin.x > 0)
 	{

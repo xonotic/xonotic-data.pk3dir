@@ -1,0 +1,106 @@
+#pragma once
+
+// Multiview server demos (DP_SV_MVDEMO), shared by SVQC and CSQC.
+// The engine records one omniscient pseudo-client R per match; see darkplaces doc/mvdemo/design.md.
+// Every server-side branch added for R is guarded by IS_RECORDER(), MVDEMO_RECORDING or
+// MVDEMO_KEYFRAME, which are all false while nothing is recorded, so live play is unchanged.
+
+// Prefix byte of CSQC entity messages that carry an MV block. Never a valid LinkedEntities id:
+// m_id = 1 + i (lib/net.qh). Wire: [0x00][real id][guard][MV block][original payload].
+const int NET_MV_PREFIX = 0;
+// Prefix of net_effect temp entity copies to R that one POV must not show. Never a valid
+// TempEntities id: m_id = 80 + i, at most 175 entries (lib/net.qh).
+// Wire: [SVC_TEMPENTITY][0xFF][u16 hide_entnum][u8 id][guard][body].
+const int NET_MV_TE_PREFIX = 255;
+// version of the MV blocks, sent once in the _ENT_CLIENT_INIT MV block
+const int MVDEMO_QC_VERSION = 1;
+
+#ifdef SVQC
+// sv_mvdemo_tee modes (engine resets the global to MVDEMO_TEE_DEFAULT every frame)
+const float MVDEMO_TEE_DEFAULT  = 0;
+const float MVDEMO_TEE_NONE     = 1;
+const float MVDEMO_TEE_PRIVONLY = 2;
+
+// set once in spawnfunc(worldspawn)
+bool mvdemo_have_ext; // engine has DP_SV_MVDEMO (builtins #644/#645 may be called)
+bool mvdemo_have_tee; // engine has DP_SV_MVDEMO_TEE (sv_mvdemo_tee is honoured)
+
+// recording session counter: bumped for every new file (MVDemo_RecorderJoin), so recorder-only
+// delta bases (Inventory, StatusEffects, waypoint masks) start empty in a new file
+int mvdemo_session;
+.int mvd_store_session;
+
+// developer check: number of MV writes made while nothing is recorded (must stay 0)
+int mvdemo_mvwrites_live;
+
+#define MVDEMO_RECORDING     (sv_mvdemo_recorder != NULL)
+#define IS_RECORDER(v)       (sv_mvdemo_recorder && (v) == sv_mvdemo_recorder)
+#define MVDEMO_KEYFRAME      (sv_mvdemo_keyframe != 0)
+#define MVDEMO_CAN_COPY      (MVDEMO_RECORDING && mvdemo_have_tee)   // class A copies to R
+
+// The MV prefix byte; also counts writes that happen while not recording (a bug).
+#define WriteMVPrefix(chan) MACRO_BEGIN \
+	if (!MVDEMO_RECORDING) ++mvdemo_mvwrites_live; \
+	WriteByte(chan, NET_MV_PREFIX); \
+MACRO_END
+
+// Use instead of WriteHeader(MSG_ENTITY, id) in every SendEntity that writes an MV block.
+#define WriteHeader_MV(viewer, id) MACRO_BEGIN \
+	if (IS_RECORDER(viewer)) WriteMVPrefix(MSG_ENTITY); \
+	WriteHeader(MSG_ENTITY, id); \
+MACRO_END
+
+// Temp-entity variant for copies to R that must be hidden in one POV (Send_Effect with `ignore`).
+// Wire: [SVC_TEMPENTITY][u8 255][u16 hide_entnum][u8 id][guard if !NDEBUG][body].
+#define WriteHeader_MVTE(chan, hide_entnum, id) MACRO_BEGIN \
+	if (!MVDEMO_RECORDING) ++mvdemo_mvwrites_live; \
+	WriteByte(chan, SVC_TEMPENTITY); \
+	WriteByte(chan, NET_MV_TE_PREFIX); \
+	WriteShort(chan, (hide_entnum)); \
+	WriteByte(chan, NET_##id.m_id); \
+	bool _net_valid = false; net_guard_marker(chan, _net_valid); \
+MACRO_END
+
+// customize function for entities that must never reach the recorder (first-person-only legacy
+// entities such as the weapon muzzle flash; E5 cannot carry their owner). Defined in server/mvdemo.qc.
+bool MVDemo_NotRecorder_Customize(entity this, entity client);
+// installed only while recording, so live entities get no extra customize call with sv_mvdemo 0
+#define MVDEMO_HIDE_FROM_RECORDER(e) MACRO_BEGIN \
+	if (MVDEMO_RECORDING) setcefc((e), MVDemo_NotRecorder_Customize); \
+MACRO_END
+
+// Rules for the three macros below: `statement` must not return, break out of the macro or
+// continue an enclosing loop, otherwise msg_entity / sv_mvdemo_tee are not restored.
+
+// Run `statement` once more with msg_entity = R (MSG_ONE then lands in R's stream).
+#define MVDEMO_TO_RECORDER(...) MACRO_BEGIN \
+	if (MVDEMO_RECORDING) { \
+		entity _mv_prev = msg_entity; \
+		msg_entity = sv_mvdemo_recorder; \
+		LAMBDA(__VA_ARGS__) \
+		msg_entity = _mv_prev; \
+	} \
+MACRO_END
+
+// Wrap a loop that sends the same bytes to every real client: no PRIV copies.
+#define MVDEMO_NOTEE(...) MACRO_BEGIN \
+	float _mv_tee = sv_mvdemo_tee; \
+	if (MVDEMO_RECORDING && mvdemo_have_tee) sv_mvdemo_tee = MVDEMO_TEE_NONE; \
+	LAMBDA(__VA_ARGS__) \
+	sv_mvdemo_tee = _mv_tee; \
+MACRO_END
+
+// Record `statement` (MSG_ONE to msg_entity = target) as a PRIV record only; nothing goes live.
+// Does nothing without engine tee support (it would broadcast a bot-targeted MSG_ONE live).
+#define MVDEMO_PRIVONLY(target, ...) MACRO_BEGIN \
+	if (MVDEMO_RECORDING && mvdemo_have_tee) { \
+		entity _mv_prev = msg_entity; float _mv_tee = sv_mvdemo_tee; \
+		msg_entity = (target); sv_mvdemo_tee = MVDEMO_TEE_PRIVONLY; \
+		LAMBDA(__VA_ARGS__) \
+		sv_mvdemo_tee = _mv_tee; msg_entity = _mv_prev; \
+	} \
+MACRO_END
+// Target check for WRITESPECTATABLE_MSG_ONE callers: real clients as before, and bots while a
+// multiview demo is recorded with tee support (the macro then records into the bot's slot only).
+#define MVDEMO_SPECTATABLE_TARGET(e) (IS_REAL_CLIENT(e) || (MVDEMO_CAN_COPY && IS_BOT_CLIENT(e)))
+#endif

@@ -1,0 +1,55 @@
+#pragma once
+
+// Per-player stores for owner-tagged recorder data.
+// A multiview recording carries every player's HUD data (ClientData, weapon entity, inventory,
+// status effects, accuracy), each message tagged with its owner's entnum in an MV block. The
+// readers keep it per owner here instead of in the single set of "my HUD" globals, and
+// Multiview_ApplyPOV() copies the watched player's store into those globals.
+// Without multiview (live play, ordinary demos) none of this is used: messages without the MV
+// prefix take the unchanged code paths.
+
+/** entnum whose private data is shown: the applied POV while multiview playback is active,
+ * otherwise 0 (free camera semantics, e.g. a multiview file played on an engine without support) */
+int MVD_POV();
+/** owner-tagged data of this entnum is shown right now */
+bool MVD_OwnerVisible(int owner);
+/** store of a player (1..maxclients), spawned on first use; any other owner gets a scratch store
+ * that is parsed into but never applied */
+entity MVD_Slot(int owner);
+/** called by Multiview_Frame when a slot's generation changes (slot reuse): drops stored data
+ * whose source entity is gone */
+void MVD_SlotStoreReset(int owner);
+/** remove all stores (CSQC shutdown) */
+void MVD_SlotStoresClear();
+
+/** owner entnum of a networked entity that carries owner-tagged data */
+.int mvd_owner;
+
+// MV readers, called right after the MV prefix was seen (net_mv); each reads the owner byte first
+bool MVD_ClientData_Read(entity this); // ENT_CLIENT_CLIENTDATA
+bool MVD_Accuracy_Read(entity this);   // ENT_CLIENT_ACCURACY
+void MVD_Inventory_Attach(entity this, int owner);     // ENT_CLIENT_INVENTORY
+void MVD_StatusEffects_Attach(entity this, int owner); // ENT_CLIENT_STATUSEFFECTS
+/** weapon entity store of a player's weapon slot; never NULL.
+ * src: the networked weapon entity that writes it (NULL for a temp entity) */
+entity MVD_WepentStore(int owner, int slot, entity src);
+/** entremove of an owner-tagged weapon entity: resets its store */
+void MVD_Wepent_Remove(entity this);
+
+// notifications
+/** b = ORDINAL(broadcast), r = recipient entnum (0 = none), t = recipient's server team byte */
+bool MVD_NotifVisible(int b, int r, int t);
+/** dropped while seeking: announcer sounds and console lines */
+bool MVD_NotifIsTransient(int net_type);
+int mvd_notif_delivered; // test counters (cl_cmd mvdemo stores)
+int mvd_notif_dropped;
+int mvd_dt_shown;   // damage texts of the recorder stream shown / dropped for the watched player
+int mvd_dt_dropped;
+
+/** copy the watched player's stores into the HUD globals;
+ * once per frame from Multiview_Frame and on every POV change. Does nothing unless the stream
+ * carries MV blocks (mvd_stream), so ordinary readers keep their globals. */
+void Multiview_ApplyPOV(int pov);
+
+/** "cl_cmd mvdemo stores": store contents and the applied globals */
+void MVD_PrintStores();
