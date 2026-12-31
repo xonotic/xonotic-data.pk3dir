@@ -2,6 +2,7 @@
 #include <client/announcer.qc>
 #include <client/bgmscript.qc>
 #include <client/csqcmodel_hooks.qc>
+#include <client/demotimeline.qc>
 #include <client/draw.qc>
 #include <client/main.qc>
 #include <client/player_skeleton.qc>

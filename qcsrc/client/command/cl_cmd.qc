@@ -5,6 +5,7 @@
 //  Last updated: December 28th, 2011
 // ==============================================
 
+#include <client/demotimeline.qh>
 #include <client/draw.qh>
 #include <client/hud/_mod.qh>
 #include <client/hud/panel/quickmenu.qh>
@@ -195,6 +196,73 @@ void LocalCommand_debugmodel(int request, int argc)
 		{
 			LOG_HELP("Usage:^3 cl_cmd debugmodel <model>");
 			LOG_HELP("  Where <model> is a string of the model name to use for the debug model.");
+			return;
+		}
+	}
+}
+
+void LocalCommand_demotimeline(int request, int argc)
+{
+	TC(int, request); TC(int, argc);
+	switch (request)
+	{
+		case CMD_REQUEST_COMMAND:
+		{
+			string cmd = argv(1);
+			if (cmd == "state")
+			{
+				DemoTimeline_PrintState();
+				return;
+			}
+			if (cmd != "" && !demotl_active)
+			{
+				LOG_INFO("demotimeline: not playing a demo, or the engine has no demo seeking");
+				return;
+			}
+			switch (cmd)
+			{
+				case "seek":
+				{
+					if (argc < 3) break;
+					DemoTimeline_Seek(stof(argv(2)));
+					return;
+				}
+				case "skip":
+				{
+					if (argc < 3) break;
+					float d = stof(argv(2));
+					if (d == 0) break;
+					DemoTimeline_Skip((d > 0) ? 1 : -1);
+					return;
+				}
+				case "click":
+				{
+					if (argc < 3) break;
+					// position [0..1] along the bar drawn in the last frame
+					vector p = demotl_rect_bar_pos + vec2(stof(argv(2)) * demotl_rect_bar_size.x, 0.5 * demotl_rect_bar_size.y);
+					DemoTimeline_Click(p);
+					return;
+				}
+				case "key":
+				{
+					if (argc < 3) break;
+					DemoTimeline_KeyCommand(argv(2));
+					return;
+				}
+			}
+			// fall through
+		}
+
+		default:
+		case CMD_REQUEST_USAGE:
+		{
+			LOG_HELP("Usage:^3 cl_cmd demotimeline <command>");
+			LOG_HELP("  Demo timeline control (the same actions as the panel and its keys):");
+			LOG_HELP("  seek <seconds> - seek to that demo time");
+			LOG_HELP("  skip <+1|-1>   - skip cl_demo_skipstep seconds forward / back");
+			LOG_HELP("  click <u>      - left click at the position u (0..1) along the timeline bar");
+			LOG_HELP("  key <keyname>  - press and release a key as if typed (e.g. key RIGHTARROW)");
+			LOG_HELP("  state          - print the demo timeline state");
 			return;
 		}
 	}
@@ -484,6 +552,7 @@ CLIENT_COMMAND(blurtest, "Feature for testing blur postprocessing") { LocalComma
 CLIENT_COMMAND(boxparticles, "Spawn particles manually") { LocalCommand_boxparticles(request, arguments); }
 CLIENT_COMMAND(create_scrshot_ent, "Create an entity at this location for automatic screenshots") { LocalCommand_create_scrshot_ent(request); }
 CLIENT_COMMAND(debugmodel, "Spawn a debug model manually") { LocalCommand_debugmodel(request, arguments); }
+CLIENT_COMMAND(demotimeline, "Demo timeline control (seek, skip, click the bar, keys, state)") { LocalCommand_demotimeline(request, arguments); }
 CLIENT_COMMAND(handlevote, "System to handle selecting a vote or option") { LocalCommand_handlevote(request, arguments); }
 CLIENT_COMMAND(hud, "Commands regarding/controlling the HUD system") { LocalCommand_hud(request, arguments); }
 CLIENT_COMMAND(localprint, "Create your own centerprint sent to yourself") { LocalCommand_localprint(request, arguments); }

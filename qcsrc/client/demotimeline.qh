@@ -1,0 +1,54 @@
+#pragma once
+
+// Demo timeline: playback controls for any demo (CSQC side; the panel is client/hud/panel/demotimeline.qc).
+// Time, length, speed, pause and seek state come from the engine's cl_demo_* cvars, sampled once per
+// frame by DemoTimeline_Frame(). Everything here is inert unless demotl_active (a demo plays on an engine
+// that has these cvars), so live play and demos on engines without them behave exactly as before.
+
+// ---- engine-derived, refreshed once per frame by DemoTimeline_Frame() ----
+bool  demotl_active;       // isdemo() and the engine has the demo playback cvars (cl_demo_length)
+float demotl_time;         // cl_demo_time
+float demotl_length;       // cl_demo_length, 0 = unknown (still indexing)
+float demotl_speed;        // cl_demo_speed
+bool  demotl_paused;       // cl_demo_paused
+bool  demotl_seeking;      // cl_demo_seeking
+float demotl_seektarget;   // cl_demo_seektarget while seeking, -1 otherwise
+
+// ---- input ----
+// keys the timeline handles; the bit is set on the swallowed press and cleared (and swallowed) on release
+const int DEMOTL_KB_MOUSE1    = BIT(0);  // only a press on the bar
+const int DEMOTL_KB_SPEEDUP   = BIT(1);  // '='
+const int DEMOTL_KB_KP_PLUS   = BIT(2);
+const int DEMOTL_KB_SPEEDDOWN = BIT(3);  // '-'
+const int DEMOTL_KB_KP_MINUS  = BIT(4);
+const int DEMOTL_KB_BACKSPACE = BIT(5);
+const int DEMOTL_KB_LEFT      = BIT(6);
+const int DEMOTL_KB_RIGHT     = BIT(7);
+const int DEMOTL_KB_SPACE     = BIT(8);
+const int DEMOTL_KB_PAUSE     = BIT(9);
+const int DEMOTL_KB_TIMELINE  = BIT(10); // 'h'
+int   demotl_keys_down;    // bitset of handled keys currently held (DEMOTL_KB_*)
+bool  demotl_drag;         // mouse1 held on the bar, seek on release
+float demotl_hover_time = -1; // demo time under the cursor on the bar, -1 = not over it
+float demotl_mousegrab_saved; // the user's cl_demo_mousegrab while the timeline has changed it
+bool  demotl_mousegrab_set;   // demotl_mousegrab_saved is valid
+
+// ---- rects cached by the last panel draw (click and hover hit tests, screen coordinates) ----
+vector demotl_rect_bar_pos, demotl_rect_bar_size;
+int   demotl_rect_frame = -10; // framecount of the last panel draw
+
+bool autocvar_cl_demo_timeline = true;
+bool autocvar_cl_demo_timeline_cursor = true;
+
+void  DemoTimeline_Frame();    // start of CSQC_UpdateView
+void  DemoTimeline_Shutdown(); // start of Shutdown()
+float DemoTimeline_InputEvent(int bInputType, float nPrimary, float nSecondary); // first in CSQC_InputEvent
+bool  DemoTimeline_Shown();    // the panel is drawn (not counting hud_configure)
+bool  DemoTimeline_WantsCursor();
+void  DemoTimeline_Mouse();    // from HUD_Mouse
+void  DemoTimeline_Seek(float t);
+void  DemoTimeline_Skip(int dir);
+float DemoTimeline_TimeAt(float x); // demo time under a screen x on the bar of the last panel draw
+void  DemoTimeline_Click(vector pos); // mouse1 press + release at a screen position, through the bar hit test
+void  DemoTimeline_KeyCommand(string keyname); // press and release a key through CSQC_InputEvent
+void  DemoTimeline_PrintState();
