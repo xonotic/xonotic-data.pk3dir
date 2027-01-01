@@ -1,4 +1,5 @@
 #include "spawn.qh"
+#include <common/mvdemo.qh>
 
 #ifdef SVQC
 void nade_spawn_boom(entity this)
@@ -10,6 +11,7 @@ void nade_spawn_boom(entity this)
 	set_movetype(spawnloc, MOVETYPE_NONE);
 	spawnloc.solid = SOLID_NOT;
 	spawnloc.drawonlytoclient = player;
+	MVDEMO_HIDE_FROM_RECORDER(spawnloc); // owner-only marker
 	spawnloc.effects = EF_STARDUST;
 	spawnloc.cnt = autocvar_g_nades_spawn_count;
 

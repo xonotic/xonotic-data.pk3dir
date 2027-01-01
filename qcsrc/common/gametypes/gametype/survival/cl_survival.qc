@@ -1,12 +1,56 @@
 #include "cl_survival.qh"
 
 #include <client/draw.qh>
+#include <client/mvdemo.qh>
 #include <client/hud/panel/modicons.qh>
+
+// Multiview demos: the recorder always gets the hunter list. It is kept here and
+// applied only while watching a hunter, who got it live; other POVs see every player as a survivor.
+const int MVD_SURV_BYTES = 32; // ceil(255 / 8)
+int mvd_survival_hunters[MVD_SURV_BYTES]; // bit (e-1) % 8 of byte (e-1) / 8: entnum e is a hunter
+bool mvd_survival_have; // a status message of a multiview recording was received
+
+void Survival_ColorPlayers();
+
+void MVD_Survival_Apply()
+{
+	if (!mvd_survival_have)
+		return;
+	int pov = MVD_POV();
+	bool hunter_view = (pov > 0 && pov <= MVD_SURV_BYTES * 8 && (mvd_survival_hunters[floor((pov - 1) / 8)] & BIT((pov - 1) % 8)));
+	for (int j = 0; j < maxclients && j < MVD_SURV_BYTES * 8; ++j)
+	{
+		entity e = playerslots[j];
+		if (!e) continue;
+		bool hunter = (hunter_view && (mvd_survival_hunters[floor(j / 8)] & BIT(j % 8)));
+		e.survival_status = (hunter ? SURV_STATUS_HUNTER : SURV_STATUS_PREY);
+	}
+	Survival_ColorPlayers();
+}
 
 NET_HANDLE(ENT_CLIENT_SURVIVALSTATUSES, bool isnew)
 {
 	make_pure(this);
 	int sf = ReadByte();
+	if (mvd_active || mvd_stream)
+	{
+		if (sf & BIT(0)) // round reset: everybody is a survivor
+			for (int k = 0; k < MVD_SURV_BYTES; ++k)
+				mvd_survival_hunters[k] = 0;
+		if (sf & BIT(1)) // hunter list
+		{
+			for (int i = 1; i <= maxclients; i += 8)
+			{
+				int f = ReadByte();
+				int idx = floor((i - 1) / 8);
+				if (idx < MVD_SURV_BYTES)
+					mvd_survival_hunters[idx] |= f;
+			}
+		}
+		mvd_survival_have = true;
+		MVD_Survival_Apply();
+		return true;
+	}
 	if (sf & BIT(0)) // make all players survivors
 	{
 		for (int j = 0; j < maxclients; ++j)
@@ -28,6 +72,12 @@ NET_HANDLE(ENT_CLIENT_SURVIVALSTATUSES, bool isnew)
 		}
 	}
 
+	Survival_ColorPlayers();
+	return true;
+}
+
+void Survival_ColorPlayers()
+{
 	// color all players
 	for (int i = 1; i <= maxclients; ++i)
 	{
@@ -40,8 +90,6 @@ NET_HANDLE(ENT_CLIENT_SURVIVALSTATUSES, bool isnew)
 
 		e.colormap = 1024 + plcolor; // override scoreboard and player model colors
 	}
-
-	return true;
 }
 
 void HUD_Mod_Survival(vector pos, vector mySize, bool should_draw)

@@ -1,4 +1,5 @@
 #include "casings.qh"
+#include <common/mvdemo.qh>
 
 #include <common/replicate.qh>
 #include <common/util.qh>
@@ -19,7 +20,8 @@ void SpawnCasing(vector vel, vector ang, int casingtype, entity casingowner, .en
 	vector org = casingowner.(weaponentity).spawnorigin;
 	org = casingowner.origin + casingowner.view_ofs + org.x * v_forward - org.y * v_right + org.z * v_up;
 
-	FOREACH_CLIENT(true, {
+	// per-client variants of a public event: no private multiview demo copies
+	MVDEMO_NOTEE(FOREACH_CLIENT(true, {
 		if (!(CS_CVAR(it).cvar_cl_casings))
 			continue;
 
@@ -46,7 +48,19 @@ void SpawnCasing(vector vel, vector ang, int casingtype, entity casingowner, .en
 		WriteByte(MSG_ONE, ang.x * 256 / 360);
 		WriteByte(MSG_ONE, ang.y * 256 / 360);
 		// weapons only have pitch and yaw, so no need to send ang.z
-	});
+	}));
+	// one third-person, audible copy for the multiview demo recorder (no PVS check)
+	if (MVDEMO_CAN_COPY)
+	{
+		MVDEMO_TO_RECORDER(
+			WriteHeader(MSG_ONE, casings);
+			WriteByte(MSG_ONE, casingtype & 0x3F);
+			WriteVector(MSG_ONE, org);
+			WriteShort(MSG_ONE, compressShortVector(vel));
+			WriteByte(MSG_ONE, ang.x * 256 / 360);
+			WriteByte(MSG_ONE, ang.y * 256 / 360);
+		);
+	}
 }
 #endif
 

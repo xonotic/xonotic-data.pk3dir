@@ -2,6 +2,7 @@
 
 #ifdef GAMEQC
 #include <common/mutators/base.qh>
+#include <common/mvdemo.qh>
 
 REGISTER_MUTATOR(status_effects, true);
 #endif
@@ -38,6 +39,8 @@ STATIC_INIT(StatusEffects)
 #endif
 
 #ifdef CSQC
+#include <client/mvdemo.qh>
+
 StatusEffect g_statuseffects;
 void StatusEffects_entremove(entity this)
 {
@@ -45,11 +48,29 @@ void StatusEffects_entremove(entity this)
         g_statuseffects = NULL;
 }
 
+void StatusEffects_ReadBody(entity this);
+
 NET_HANDLE(ENT_CLIENT_STATUSEFFECTS, bool isnew)
 {
     make_pure(this);
+    if (net_mv)
+    {
+        // multiview demo recorder copy: every player's status effects, tagged with the player
+        int owner = ReadByte();
+        MVD_StatusEffects_Attach(this, owner);
+        StatusEffects_ReadBody(this);
+        if (MVD_OwnerVisible(owner))
+            g_statuseffects = this;
+        return true;
+    }
     g_statuseffects = this;
     this.entremove = StatusEffects_entremove;
+    StatusEffects_ReadBody(this);
+    return true;
+}
+
+void StatusEffects_ReadBody(entity this)
+{
     const int majorBits = Readbits(StatusEffects_groups_major);
     for (int i = 0; i < StatusEffects_groups_major; ++i) {
         if (!(majorBits & BIT(i))) {
@@ -65,13 +86,14 @@ NET_HANDLE(ENT_CLIENT_STATUSEFFECTS, bool isnew)
             this.statuseffect_flags[it.m_id] = ReadByte();
         }
     }
-    return true;
 }
 #endif
 
 #ifdef SVQC
 int SEFminorBitsArr[StatusEffects_groups_major];
-void StatusEffects_Write(StatusEffect data, StatusEffect store)
+/** Writes the effects of data that differ from store. store may be NULL (time 0, flags 0);
+ * commit copies data into store (store must then be non-NULL). */
+void StatusEffects_Write_Ex(StatusEffect data, StatusEffect store, bool commit)
 {
     if (!data) {
         WriteShort(MSG_ENTITY, 0);
@@ -86,9 +108,14 @@ void StatusEffects_Write(StatusEffect data, StatusEffect store)
     FOREACH(StatusEffects, true, {
         .float fld = statuseffect_time[it.m_id];
         .int flg = statuseffect_flags[it.m_id];
-        const bool changed = (store.(fld) != data.(fld) || store.(flg) != data.(flg));
-        store.(fld) = data.(fld);
-        store.(flg) = data.(flg);
+        const bool changed = store
+            ? (store.(fld) != data.(fld) || store.(flg) != data.(flg))
+            : (data.(fld) != 0 || data.(flg) != 0);
+        if (commit)
+        {
+            store.(fld) = data.(fld);
+            store.(flg) = data.(flg);
+        }
         if (changed) {
 			int maj = G_MAJOR(it.m_id);
 			majorBits = BITSET(majorBits, BIT(maj), true);
@@ -115,15 +142,47 @@ void StatusEffects_Write(StatusEffect data, StatusEffect store)
 		}
 	}
 }
+
+void StatusEffects_Write(StatusEffect data, StatusEffect store) { StatusEffects_Write_Ex(data, store, true); }
 #endif
 
 #undef G_MAJOR
 #undef G_MINOR
 
 #ifdef SVQC
+void StatusEffects_clearall(entity store);
+
+/** Delta base of the multiview demo recorder (on the networked StatusEffect, created lazily) */
+.StatusEffect mvd_statuseffects_store;
+
 bool StatusEffects_Send(StatusEffect this, entity to, int sf)
 {
     TC(StatusEffect, this);
+    if (IS_RECORDER(to))
+    {
+        // every player's status effects, tagged with the player, against a separate recorder delta base
+        entity mv_owner = this.owner; // the client
+        if (!IS_CLIENT(mv_owner) || mv_owner.statuseffects != this)
+            return false; // StatusEffects_customize normally filters these out already
+        WriteMVPrefix(MSG_ENTITY);
+        WriteHeader(MSG_ENTITY, ENT_CLIENT_STATUSEFFECTS);
+        WriteByte(MSG_ENTITY, etof(mv_owner)); // MV block: owner entnum
+        if (MVDEMO_KEYFRAME)
+            StatusEffects_Write_Ex(this, NULL, false); // fresh viewer: empty base, nothing committed
+        else
+        {
+            if (!this.mvd_statuseffects_store) // normally created by StatusEffects_MVStore outside SendEntity
+                this.mvd_statuseffects_store = NEW(StatusEffect);
+            if (this.mvd_statuseffects_store.mvd_store_session != mvdemo_session)
+            {
+                // new recording: start from an empty base
+                StatusEffects_clearall(this.mvd_statuseffects_store);
+                this.mvd_statuseffects_store.mvd_store_session = mvdemo_session;
+            }
+            StatusEffects_Write_Ex(this, this.mvd_statuseffects_store, true);
+        }
+        return true;
+    }
     WriteHeader(MSG_ENTITY, ENT_CLIENT_STATUSEFFECTS);
     StatusEffects_Write(this, to.statuseffects_store);
     return true;
@@ -131,8 +190,24 @@ bool StatusEffects_Send(StatusEffect this, entity to, int sf)
 
 bool StatusEffects_customize(entity this, entity client)
 {
+    if (IS_RECORDER(client))
+    {
+        // superset: the recorder gets the status effects of every connected player. Checked here and not
+        // in StatusEffects_Send, which DP only calls when SendFlags are set (a "return false" there never
+        // removes the entity); the object of a client that left is not freed (stock), and its owner
+        // edict can get a new occupant.
+        return IS_CLIENT(this.owner) && this.owner.statuseffects == this;
+    }
     // sends to spectators too!
     return (client.statuseffects == this);
+}
+
+/** Creates the recorder delta base of a networked StatusEffect object, outside the recorder's
+ * SendEntity pass (spawn() there can grow the edict array mid-pass) */
+void StatusEffects_MVStore(entity eff)
+{
+    if (eff && !eff.mvd_statuseffects_store)
+        eff.mvd_statuseffects_store = NEW(StatusEffect);
 }
 
 void StatusEffects_new(entity this)
@@ -144,10 +219,18 @@ void StatusEffects_new(entity this)
     {
         setcefc(eff, StatusEffects_customize);
         Net_LinkEntity(eff, false, 0, StatusEffects_Send);
+        if (MVDEMO_RECORDING) // only while recording: with sv_mvdemo 0 the edict layout stays stock
+            StatusEffects_MVStore(eff);
     }
 }
 
-void StatusEffects_delete(entity e) { delete(e.statuseffects); e.statuseffects = NULL; }
+void StatusEffects_delete(entity e)
+{
+    if (e.statuseffects.mvd_statuseffects_store)
+        delete(e.statuseffects.mvd_statuseffects_store);
+    delete(e.statuseffects);
+    e.statuseffects = NULL;
+}
 // may be called on non-player entities, should be harmless!
 
 void StatusEffects_update(entity e) { e.statuseffects.SendFlags = 0xFFFFFF; }

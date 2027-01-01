@@ -1,0 +1,35 @@
+#pragma once
+
+// Multiview demo playback (CSQC side).
+// Everything here is inert unless the demo being played is a multiview recording, so live play and
+// ordinary demos behave exactly as before.
+
+#include <common/mvdemo.qh> // NET_MV_PREFIX, NET_MV_TE_PREFIX, MVDEMO_QC_VERSION (shared with the server)
+
+// ---- set by the stream itself (wire layout never depends on engine multiview state) ----
+bool  mvd_stream;          // a recorder-only (MV-prefixed) message was parsed: the file is a multiview recording
+bool  net_mv;              // the CSQC entity message being parsed carries an MV block (valid inside one CSQC_Ent_Update)
+int   net_mv_te_hide;      // entnum whose POV must not show the temp entity being parsed (0 = none)
+int   mvd_stream_qcversion;  // MVDEMO_QC_VERSION of the server QC that wrote the stream (0 = unknown)
+int   mvd_stream_maxclients; // maxclients of the recording server (0 = unknown)
+bool  mvd_stream_warned;     // "newer version" warning printed
+
+// ---- engine-derived ----
+bool  mvd_active;          // isdemo() && cvar("cl_demo_multiview") >= 1
+int   mvd_pov;             // cvar("cl_demo_pov_active") sampled at frame start; 0 = freecam
+const int MVD_MAXSLOTS = 255; // engine maxclients cap
+
+// cvars
+bool  autocvar_cl_mvdemo_notify_as_player = false;
+
+// API
+bool   MVD_Detect();
+// a multiview seek is running right now (cvar read at call time: messages parsed before the first
+// Multiview_Frame of a seek, or between CSQC_Init and the first frame after its VM restart, count too)
+bool   MVD_SeekingNow();
+// stuffcmd filter of multiview playback: the allowed lines rebuilt from their tokens
+string MVD_FilterStuffCmd(string msg);
+bool   MVD_FilterActive(); // CSQC_Parse_StuffCmd filters, CSQC_Parse_Print may drop lines
+
+// ---- per-slot stores of owner-tagged recorder data (client/mvdemo_slots.qc) ----
+#include "mvdemo_slots.qh"

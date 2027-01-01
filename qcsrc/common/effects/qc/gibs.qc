@@ -1,4 +1,5 @@
 #include "gibs.qh"
+#include <common/mvdemo.qh>
 
 REGISTER_NET_TEMP(net_gibsplash)
 
@@ -46,7 +47,10 @@ void Violence_GibSplash_At(vector org, vector dir, float type, float amount, ent
 
 	e.oldorigin_x = compressShortVector(e.velocity);
 
-	FOREACH_CLIENT(IS_REAL_CLIENT(it), Violence_GibSplash_SendEntity(e, it, 0));
+	// the same bytes for every client: no private multiview demo copies, one copy for the recorder instead
+	MVDEMO_NOTEE(FOREACH_CLIENT(IS_REAL_CLIENT(it), Violence_GibSplash_SendEntity(e, it, 0)));
+	if (MVDEMO_CAN_COPY)
+		MVDEMO_TO_RECORDER(Violence_GibSplash_SendEntity(e, sv_mvdemo_recorder, 0));
 	delete(e);
 }
 

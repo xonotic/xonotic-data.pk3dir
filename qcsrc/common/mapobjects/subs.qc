@@ -1,4 +1,5 @@
 #include "subs.qh"
+#include <common/mvdemo.qh>
 
 void SUB_NullThink(entity this) { }
 
@@ -450,6 +451,13 @@ bool LOD_customize(entity this, entity client)
 			this.modelindex = this.lodmodelindex1;
 		else // if(d == 3)
 			this.modelindex = this.lodmodelindex2;
+		return true;
+	}
+
+	if(IS_RECORDER(client))
+	{
+		// the recorder has no meaningful origin: always the highest detail
+		this.modelindex = this.lodmodelindex0;
 		return true;
 	}
 

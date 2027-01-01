@@ -1,4 +1,5 @@
 #include "all.qh"
+#include <common/mvdemo.qh>
 #ifndef WEAPONS_ALL_C
 #define WEAPONS_ALL_C
 
@@ -553,20 +554,29 @@ NET_HANDLE(wframe, bool isNew)
 #endif
 
 #ifdef SVQC
+#define WFRAME_WRITE(channel) MACRO_BEGIN \
+	WriteHeader(channel, wframe); \
+	WriteByte(channel, wepframe); \
+	WriteFloat(channel, attackrate); \
+	WriteByte(channel, weaponslot(weaponentity.weaponentity_fld)); \
+	WriteByte(channel, restartanim); \
+	WriteByte(channel, weaponentity.state); \
+	WriteFloat(channel, weaponentity.weapon_nextthink); \
+MACRO_END
 void wframe_send(entity actor, entity weaponentity, int wepframe, float attackrate, bool restartanim)
 {
 	if (!IS_REAL_CLIENT(actor))
+	{
+		// bots: only into the bot's slot of a multiview demo (first-person weapon animation)
+		if (IS_BOT_CLIENT(actor))
+			MVDEMO_PRIVONLY(actor, WFRAME_WRITE(MSG_ONE));
 		return;
+	}
 	int channel = MSG_ONE;
 	msg_entity = actor;
-	WriteHeader(channel, wframe);
-	WriteByte(channel, wepframe);
-	WriteFloat(channel, attackrate);
-	WriteByte(channel, weaponslot(weaponentity.weaponentity_fld));
-	WriteByte(channel, restartanim);
-	WriteByte(channel, weaponentity.state);
-	WriteFloat(channel, weaponentity.weapon_nextthink);
+	WFRAME_WRITE(channel);
 }
+#undef WFRAME_WRITE
 #endif
 
 REGISTER_NET_C2S(w_whereis)
@@ -705,17 +715,24 @@ void W_MuzzleFlash(Weapon thiswep, entity actor, .entity weaponentity, vector sh
 		}
 	}
 
+	#define W_MUZZLEFLASH_WRITE(channel) MACRO_BEGIN \
+		WriteHeader(channel, w_muzzleflash); \
+		WriteRegistered(Weapons, channel, thiswep); \
+		WriteByte(channel, weaponslot(weaponentity)); \
+		WriteVector(channel, shotorg); \
+	MACRO_END
 	FOREACH_CLIENT(it == actor || (IS_SPEC(it) && it.enemy == actor),
 	{
 		if (!IS_REAL_CLIENT(it))
 			continue;
 		int channel = MSG_ONE;
 		msg_entity = it;
-		WriteHeader(channel, w_muzzleflash);
-		WriteRegistered(Weapons, channel, thiswep);
-		WriteByte(channel, weaponslot(weaponentity));
-		WriteVector(channel, shotorg);
+		W_MUZZLEFLASH_WRITE(channel);
 	});
+	// bots: only into the bot's slot of a multiview demo (first-person muzzle flash)
+	if (IS_BOT_CLIENT(actor))
+		MVDEMO_PRIVONLY(actor, W_MUZZLEFLASH_WRITE(MSG_ONE));
+	#undef W_MUZZLEFLASH_WRITE
 }
 #elif defined(CSQC)
 NET_HANDLE(w_muzzleflash, bool isNew)

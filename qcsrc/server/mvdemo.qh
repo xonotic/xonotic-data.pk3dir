@@ -1,0 +1,41 @@
+#pragma once
+
+// Multiview server demos: server-side QC (engine extension DP_SV_MVDEMO).
+// Shared constants and macros are in common/mvdemo.qh.
+
+#include <common/mvdemo.qh>
+
+// DP protocol constants used for copies written to the recorder (not networked registries)
+const int SVC_PRINT = 8;
+const int SVC_STUFFTEXT = 9;
+
+bool autocvar_sv_mvdemo_record_tells;
+bool autocvar_sv_mvdemo_record_teamchat;
+int autocvar_sv_mvdemo_record_accuracy;
+float autocvar_sv_mvdemo_tail;
+bool autocvar_sv_mvdemo_announce;
+string autocvar_sv_mvdemo_url;
+
+// called from spawnfunc(worldspawn) right after matchid is set
+void MVDemo_WorldInit();
+// called from StartFrame, before its early returns
+void MVDemo_Frame();
+
+// server console commands of this module (sv_cmd mvdemo_*); returns true if handled
+bool MVDemo_ServerCommand(int argc, string command);
+
+// Engine callback (DP_SV_MVDEMO), called with the recorder at the start of a file (iskeyframe 0)
+// and inside every keyframe (iskeyframe 1): replays the join state that ClientConnect sends to a
+// connecting client. Defining it opts this QC into the engine's omniscient mode (sv_mvdemo_omniscient -1).
+void MVDemo_RecorderJoin(entity recorder, float iskeyframe);
+
+// called at the end of MatchEnd (server/world.qc): stop recording sv_mvdemo_tail seconds later
+void MVDemo_MatchEnd();
+bool MVDemo_StopBeforeBotsLeave(); // bot_serverframe: true = the file closes this frame, drop the bots next frame
+// called at the end of ClientConnect: repeat the demo URL to clients joining during intermission
+void MVDemo_ClientConnect(entity this);
+
+// file announcement state
+float mvdemo_stop_at;          // time at which "stop" is issued; 0 = nothing scheduled
+string mvdemo_closing;         // path returned by "stop"; "" = not waiting for the file to close
+string mvdemo_last_url;       // last announced download URL, for clients connecting during intermission

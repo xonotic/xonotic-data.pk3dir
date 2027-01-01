@@ -25,6 +25,7 @@
 #include <server/damage.qh>
 #include <server/items/items.qh>
 #include <server/mutators/_mod.qh>
+#include <server/mvdemo.qh>
 #include <server/race.qh>
 #include <server/scores_rules.qh>
 #include <server/teamplay.qh>
@@ -693,6 +694,8 @@ void bot_serverframe()
 		FOREACH_CLIENT(IS_REAL_CLIENT(it), { ++realplayers; });
 		if (!realplayers)
 		{
+			if (MVDemo_StopBeforeBotsLeave())
+				return; // the multiview demo ends before the bots leave
 			FOREACH_CLIENT(IS_BOT_CLIENT(it), { dropclient(it); });
 			currentbots = 0;
 		}

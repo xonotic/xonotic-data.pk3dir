@@ -1,4 +1,5 @@
 #include "portals.qh"
+#include <common/mvdemo.qh>
 
 #include <common/constants.qh>
 #include <common/deathtypes/all.qh>
@@ -510,6 +511,11 @@ void Portal_Think(entity this)
 
 bool Portal_Customize(entity this, entity client)
 {
+	if(IS_RECORDER(client))
+	{
+		this.modelindex = this.savemodelindex; // superset: the recorder sees every portal
+		return true;
+	}
 	if(IS_SPEC(client))
 		client = client.enemy;
 	if(client == this.aiment)
