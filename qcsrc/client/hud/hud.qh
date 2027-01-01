@@ -196,7 +196,7 @@ bool autocvar_hud_dock_color_team;
 string autocvar_hud_panel_bg;
 float autocvar_hud_panel_bg_alpha;
 float autocvar_hud_panel_bg_border;
-vector autocvar_hud_panel_bg_color;
+string autocvar_hud_panel_bg_color; // can be a vector or "shirt" or "pants"
 float autocvar_hud_panel_bg_color_team;
 float autocvar_hud_panel_bg_padding;
 float autocvar_hud_panel_fg_alpha;
@@ -312,6 +312,7 @@ REGISTER_HUD_PANEL(CHECKPOINTS,     HUD_Checkpoints,    PANEL_CONFIG_MAIN | PANE
 	/* we probably want to see a background in config mode at all times... */ \
 MACRO_END
 
+vector HUD_Panel_GetBgColor(string s);
 /// Get value for panel_bg_color: if "" fetch default, else use panel_bg_color. Convert pants, shirt or teamcolor into a vector.
 #define HUD_Panel_GetColor() MACRO_BEGIN \
 	if (teamplay && panel_bg_color_team > 0) \
@@ -323,16 +324,8 @@ MACRO_END
 	else \
 	{ \
 		if (panel_bg_color_str == "") \
-			panel_bg_color = autocvar_hud_panel_bg_color; \
-		else \
-		{ \
-			if (panel_bg_color_str == "shirt") \
-				panel_bg_color = colormapPaletteColor(floor(entcs_GetClientColors(current_player) / 16), 0); \
-			else if (panel_bg_color_str == "pants") \
-				panel_bg_color = colormapPaletteColor(entcs_GetClientColors(current_player) % 16, 1); \
-			else \
-				panel_bg_color = stov(panel_bg_color_str); \
-		} \
+			panel_bg_color_str = autocvar_hud_panel_bg_color; \
+		panel_bg_color = HUD_Panel_GetBgColor(panel_bg_color_str); \
 	} \
 MACRO_END
 
