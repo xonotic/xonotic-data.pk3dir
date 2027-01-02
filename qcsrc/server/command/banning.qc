@@ -280,6 +280,12 @@ void BanCommand_unmute(int request, int argc)
 					cvar_set("g_chatban_list", tmp_string);
 					LOG_INFO(strcat("Unmuting player ", GetCallerName(client), " (", original_arg, ")."));
 					CS(client).muted = false;
+					if (CS(client).muted_namecmd)
+					{
+						// apply the last name change that was blocked while muted
+						clientcommand(client, CS(client).muted_namecmd);
+						strfree(CS(client).muted_namecmd);
+					}
 
 					return;
 				}

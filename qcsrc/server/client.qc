@@ -1300,6 +1300,7 @@ void ClientDisconnect(entity this)
 
 	MUTATOR_CALLHOOK(ClientDisconnect, this);
 
+	strfree(CS(this).muted_namecmd);
 	strfree(CS(this).netname_previous); // needs to be before the CS entity is removed!
 	strfree(CS_CVAR(this).weaponorder_byimpulse);
 	ClientState_detach(this);

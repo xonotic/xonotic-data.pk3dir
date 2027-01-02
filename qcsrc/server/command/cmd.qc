@@ -1236,7 +1236,11 @@ void SV_ParseClientCommand(entity this, string command)
 		// on connection, client sends all of these
 		case "name":
 			if(IS_CLIENT(this) && CS(this).muted)
-				return; // muted players' name changes are not forwarded, so they can't be broadcast to others
+			{
+				// muted players' name changes are not forwarded, so they can't be broadcast to others
+				strcpy(CS(this).muted_namecmd, command); // applied when unmuted
+				return;
+			}
 		case "rate": case "rate_burstsize": case "playermodel": case "playerskin": case "clientversion":
 			if(!IS_CLIENT(this)) break;
 			// else fall through to default: flood control
