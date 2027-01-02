@@ -83,7 +83,8 @@ void KillIndicator_Think(entity this)
 float clientkilltime;
 void ClientKill_TeamChange(entity this, float targetteam) // 0 = don't change, -1 = auto, -2 = spec
 {
-	if (game_stopped)
+	// between rounds only clients who aren't playing may choose a team (to join)
+	if (game_stopped && (intermission_running || IS_PLAYER(this) || INGAME(this)))
 		return;
 
 	float killtime = autocvar_g_balance_kill_delay;
