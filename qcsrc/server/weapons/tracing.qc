@@ -484,7 +484,8 @@ void fireBullet_falloff(entity this, .entity weaponentity, vector start, vector 
 					dealt_force  *= ExponentialFalloff(falloff_mindist, falloff_maxdist, falloff_forcehalflife, dist);
 			}
 
-			Damage(hit, this, this, dealt_damage, dtype, weaponentity, start, dealt_force);
+			if (hit.takedamage)
+				Damage(hit, this, this, dealt_damage, dtype, weaponentity, start, dealt_force);
 
 			// calculate hits for ballistic weapons
 			if (gooddamage)
