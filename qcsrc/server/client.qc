@@ -872,7 +872,7 @@ void PutClientInServer(entity this)
 		WriteByte(MSG_ONE, SVC_SETVIEW);
 		WriteEntity(MSG_ONE, this);
 	}
-	if (game_stopped)
+	if (intermission_running) // not game_stopped: clients can join between rounds
 		TRANSMUTE(Observer, this);
 
 	bool use_spawnpoint = (!this.enemy); // check this.enemy here since SetSpectatee will clear it
@@ -2131,6 +2131,16 @@ void Join(entity this, bool queued_join)
 
 	Kill_Notification(NOTIF_ONE_ONLY, this, MSG_CENTER, CPID_PREVENT_JOIN);
 
+	// Mutators may prevent spawning until the next round (so PutPlayerInServer() won't be called)
+	// but the player must be on a team already, the balancing code depends on it.
+	if (teamplay && this.team <= 0)
+	{
+		if (this.wants_join > 0)
+			SetPlayerTeam(this, this.wants_join, TEAM_CHANGE_MANUAL);
+		else
+			TeamBalance_JoinBestTeam(this);
+	}
+
 	TRANSMUTE(Player, this);
 	PutClientInServer(this);
 
@@ -2144,7 +2154,7 @@ void Join(entity this, bool queued_join)
 			Send_Notification(NOTIF_ONE_ONLY, this, MSG_CENTER, APP_TEAM_NUM(this.team, CENTER_JOIN_PLAY_TEAM_QUEUECONFLICT), player_with_dibs.netname);
 		else
 		{
-			if (this.wants_join && game_starttime < time && !warmup_stage) // No countdown running && not returning to warmup via ReadyRestart_force
+			if (this.wants_join && game_starttime < time && !warmup_stage && !game_stopped) // No countdown running && not between rounds && not returning to warmup via ReadyRestart_force
 				Send_Notification(NOTIF_ONE_ONLY, this, MSG_ANNCE, ANNCE_BEGIN); // Get queued player's attention
 			Send_Notification(NOTIF_ONE_ONLY, this, MSG_CENTER, APP_TEAM_NUM(this.team, CENTER_JOIN_PLAY_TEAM));
 		}
